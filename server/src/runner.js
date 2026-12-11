@@ -1,6 +1,31 @@
 import { spawn } from 'node:child_process';
 import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
 import { appendProjectLog } from './projects.js';
+
+function resolveAgyBinary() {
+  if (process.env.AGY_CMD) return process.env.AGY_CMD;
+  if (process.platform !== 'win32') return 'agy';
+
+  const localApp = process.env.LOCALAPPDATA || '';
+  const appData = process.env.APPDATA || '';
+  const userProf = process.env.USERPROFILE || '';
+  const candidates = [
+    path.join(localApp, 'agy', 'bin', 'agy.exe'),
+    path.join(appData, 'npm', 'agy.cmd'),
+    path.join(appData, 'npm', 'agy.exe'),
+    path.join(localApp, 'Programs', 'Antigravity', 'bin', 'agy.cmd'),
+    path.join(localApp, 'Programs', 'Antigravity', 'resources', 'app', 'bin', 'agy.cmd'),
+    path.join(localApp, 'Programs', 'antigravity', 'agy.exe'),
+    path.join(userProf, '.antigravity', 'bin', 'agy.exe'),
+    path.join(userProf, '.local', 'bin', 'agy.exe'),
+  ];
+  for (const p of candidates) {
+    if (p && fs.existsSync(p)) return p;
+  }
+  return 'agy';
+}
 
 const READ_PROMPT_REGEX =
   /\b(audit|review|read|baca|cek|check|inspect|research|cari|jelaskan|explain|status|list)\b/i;
@@ -41,18 +66,24 @@ export function createCommandRunner(projectStore, broadcast) {
   function finishRun(project, runId, exitCode, errorMessage = null) {
     const active = activeProcesses.get(project.id);
     const startedAt = active?.startedAt ?? Date.now();
+    const agentKey = project.activeRun?.agentKey ?? null;
     activeProcesses.delete(project.id);
 
     project.activeRun = null;
     project.status = 'idle';
+    project.lastRunExitCode = exitCode ?? 0;
+    project.lastRunError = errorMessage;
     project.statusReason = errorMessage
-      ? `Command failed: ${errorMessage}`
-      : `Finished (exit ${exitCode ?? 0})`;
+      ? `Gagal: ${errorMessage}`
+      : (exitCode && exitCode !== 0)
+        ? `Gagal (kode ${exitCode})`
+        : 'Selesai · Aman';
     project.lastActivityAt = new Date().toISOString();
 
     broadcast({
       type: 'command:end',
       projectId: project.id,
+      agentKey,
       runId,
       exitCode,
       error: errorMessage,
@@ -73,8 +104,9 @@ export function createCommandRunner(projectStore, broadcast) {
    * Start a command for a project.
    * @param {string} projectId
    * @param {string} prompt
+   * @param {string|null} [agentKey]
    */
-  function runCommand(projectId, prompt) {
+  function runCommand(projectId, prompt, agentKey = null) {
     const project = projectStore.get(projectId);
     if (!project) {
       return { ok: false, statusCode: 404, error: `Unknown projectId: ${projectId}` };
@@ -94,15 +126,29 @@ export function createCommandRunner(projectStore, broadcast) {
       };
     }
 
+    const isShellCmd = prompt.startsWith('!');
+    const shellCommand = isShellCmd ? prompt.slice(1).trim() : null;
+    if (isShellCmd && !shellCommand) {
+      return { ok: false, statusCode: 400, error: 'Perintah setelah ! tidak boleh kosong' };
+    }
+
     const runId = crypto.randomUUID();
     const startedAtIso = new Date().toISOString();
     const activeStatus = inferCommandStatus(prompt);
-    const cliBin = process.env.AGY_CMD || 'agy';
-    const quotedPrompt = `"${prompt.replace(/"/g, '\\"')}"`;
+    const cliBin = isShellCmd ? 'shell' : resolveAgyBinary();
+    const isReadOnly = activeStatus === 'reading';
+    const args = ['--add-dir', project.path];
+    if (isReadOnly) {
+      args.push('--sandbox', '--dangerously-skip-permissions');
+    } else if (process.env.AGY_HEADLESS_PERMS !== 'manual') {
+      args.push('--dangerously-skip-permissions');
+    }
+    args.push('--print', prompt);
 
     project.activeRun = {
       runId,
       prompt,
+      agentKey,
       startedAt: startedAtIso,
       command: cliBin,
     };
@@ -113,6 +159,7 @@ export function createCommandRunner(projectStore, broadcast) {
     broadcast({
       type: 'command:start',
       projectId: project.id,
+      agentKey,
       runId,
       prompt,
       command: cliBin,
@@ -127,12 +174,38 @@ export function createCommandRunner(projectStore, broadcast) {
       lastActivityAt: project.lastActivityAt,
     });
 
-    const child = spawn(`${cliBin} ${quotedPrompt}`, {
-      cwd: project.path,
-      shell: true,
-      windowsHide: true,
-      env: process.env,
-    });
+    emitLog(
+      project,
+      runId,
+      'system',
+      isShellCmd
+        ? `Menjalankan shell: ${shellCommand}`
+        : `Menjalankan: ${cliBin} --print (${isReadOnly ? 'read-only sandbox' : 'workspace edit'})`
+    );
+
+    const isWin = process.platform === 'win32';
+    let child;
+    if (isShellCmd) {
+      child = spawn(shellCommand, {
+        cwd: project.path,
+        shell: true,
+        windowsHide: true,
+        env: process.env,
+      });
+    } else {
+      const spawnArgs = isWin
+        ? args.map((arg) => `"${String(arg).replace(/"/g, '\\"')}"`)
+        : args;
+
+      const spawnTarget = isWin && cliBin.includes(' ') ? `"${cliBin}"` : cliBin;
+
+      child = spawn(spawnTarget, spawnArgs, {
+        cwd: project.path,
+        shell: isWin,
+        windowsHide: true,
+        env: process.env,
+      });
+    }
 
     activeProcesses.set(projectId, { child, runId, startedAt: Date.now() });
 
@@ -170,7 +243,11 @@ export function createCommandRunner(projectStore, broadcast) {
     child.on('close', (code) => {
       if (finalized) return;
       finalized = true;
-      finishRun(project, runId, code ?? 0);
+      const exitCode = code ?? 0;
+      if (exitCode !== 0) {
+        emitLog(project, runId, 'stderr', `Proses keluar dengan kode ${exitCode}`);
+      }
+      finishRun(project, runId, exitCode);
     });
 
     return {
