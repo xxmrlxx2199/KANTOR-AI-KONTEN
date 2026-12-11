@@ -1,0 +1,1500 @@
+{
+  "schemaVersion": "1.0",
+  "project": "buatkan-konten-untuk-kantah-jakp",
+  "role": "Meja 4 · Sound Engineer (VO & SFX)",
+  "fps": 30,
+  "sampleRateHz": 48000,
+  "totalDurationSec": 60.5,
+  "totalFrames": 1815,
+  "ttsEngine": {
+    "requestedDefault": "gemini-api-cli (Gemini TTS)",
+    "requestedStatus": "unavailable_in_env (gemini-api binary not installed & GEMINI_API_KEY unset; ELEVENLABS_API_KEY returned HTTP 401 Unauthorized)",
+    "activeEngine": "edge-tts (Microsoft Neural TTS fallback)",
+    "voice": "id-ID-ArdiNeural",
+    "tuning": {
+      "rate": "+8%",
+      "pitch": "-5Hz"
+    },
+    "voiceProcessing": "HPF 75Hz, +2.5dB warmth @135Hz, -1.5dB mud @320Hz, +1.8dB presence @3.2kHz, 2.8:1 gentle compression, -16 LUFS VO stem",
+    "replaceCommandGeminiCli": "gemini-api tts -f script-vo.txt -v Charon --language id-ID --out audio/voiceover-full.wav"
+  },
+  "files": {
+    "voiceoverFull": "audio/voiceover-full.wav",
+    "musicBed": "audio/music-bed.wav",
+    "sfxStem": "audio/sfx-stem.wav",
+    "masterMixWav": "audio/master-mix.wav",
+    "masterMixAac": "audio/master-mix.m4a",
+    "studioSfxLibrary": "C:\\KANTOR AI\\studio\\assets\\sfx",
+    "projectSfxDir": "audio/sfx"
+  },
+  "loudnessVerification": {
+    "targetMasterLufs": -14.0,
+    "targetTruePeakDbTp": -1.0,
+    "masterMeasured": {
+      "integratedLufs": -14.0,
+      "truePeakDbTp": -1.72,
+      "lra": 3.3
+    },
+    "musicBedMeasured": {
+      "integratedLufs": -26.0,
+      "truePeakDbTp": -10.25,
+      "duckUnderSpeechDb": -4.0
+    }
+  },
+  "keySyncAnchorsSec": {
+    "networkRevealStart": 48.38,
+    "closingPin": 52.595,
+    "musicSilenceCut": 57.548,
+    "titleGlitch": 57.798,
+    "fadeToBlackStart": 59.9,
+    "filmEnd": 60.5
+  },
+  "scenes": [
+    {
+      "sceneNumber": 1,
+      "id": "scene_01_year_card",
+      "title": "Cold Open: Paradoks Nama Benhil",
+      "beatTags": [
+        "YEAR_CARD"
+      ],
+      "audioFile": "audio/vo-scene-01.wav",
+      "wordCount": 13,
+      "estimatedStartSec": 0.0,
+      "estimatedEndSec": 4.5,
+      "estimatedDurationSec": 4.5,
+      "actualStartSec": 0.0,
+      "actualEndSec": 5.448,
+      "actualDurationSec": 5.448,
+      "verifiedFileDurationSec": 5.448,
+      "speechDurationSec": 4.962,
+      "actualFrames30fps": 163,
+      "deltaVsEstimateSec": 0.948
+    },
+    {
+      "sceneNumber": 2,
+      "id": "scene_02_kali_krukut_connect",
+      "title": "Menelusuri Aliran Kali Krukut",
+      "beatTags": [
+        "CONNECT",
+        "NAME_TAG"
+      ],
+      "audioFile": "audio/vo-scene-02.wav",
+      "wordCount": 19,
+      "estimatedStartSec": 4.5,
+      "estimatedEndSec": 13.5,
+      "estimatedDurationSec": 9.0,
+      "actualStartSec": 5.448,
+      "actualEndSec": 13.409,
+      "actualDurationSec": 7.961,
+      "verifiedFileDurationSec": 7.961,
+      "speechDurationSec": 7.186,
+      "actualFrames30fps": 239,
+      "deltaVsEstimateSec": -1.039
+    },
+    {
+      "sceneNumber": 3,
+      "id": "scene_03_vintage_sepia_intertitle",
+      "title": "Kilas Balik Sepia: Bendungan Kolonial ke Pejompongan",
+      "beatTags": [
+        "VINTAGE_2D_INSERT",
+        "INTERTITLE"
+      ],
+      "audioFile": "audio/vo-scene-03.wav",
+      "wordCount": 18,
+      "estimatedStartSec": 13.5,
+      "estimatedEndSec": 22.5,
+      "estimatedDurationSec": 9.0,
+      "actualStartSec": 13.409,
+      "actualEndSec": 21.222,
+      "actualDurationSec": 7.813,
+      "verifiedFileDurationSec": 7.813,
+      "speechDurationSec": 7.035,
+      "actualFrames30fps": 234,
+      "deltaVsEstimateSec": -1.187
+    },
+    {
+      "sceneNumber": 4,
+      "id": "scene_04_pejompongan_asian_games",
+      "title": "Pejompongan & Plot Twist Kandidat Asian Games 1962",
+      "beatTags": [
+        "REVEAL_PHOTO",
+        "NAME_TAG"
+      ],
+      "audioFile": "audio/vo-scene-04.wav",
+      "wordCount": 21,
+      "estimatedStartSec": 22.5,
+      "estimatedEndSec": 31.0,
+      "estimatedDurationSec": 8.5,
+      "actualStartSec": 21.222,
+      "actualEndSec": 29.335,
+      "actualDurationSec": 8.113,
+      "verifiedFileDurationSec": 8.113,
+      "speechDurationSec": 7.336,
+      "actualFrames30fps": 243,
+      "deltaVsEstimateSec": -0.387
+    },
+    {
+      "sceneNumber": 5,
+      "id": "scene_05_sk_gubernur_1966",
+      "title": "Berkas Kunci: SK Gubernur 12 Agustus 1966",
+      "beatTags": [
+        "DOC_FOCUS",
+        "HIGHLIGHT_LINE",
+        "STAMP"
+      ],
+      "audioFile": "audio/vo-scene-05.wav",
+      "wordCount": 24,
+      "estimatedStartSec": 31.0,
+      "estimatedEndSec": 42.0,
+      "estimatedDurationSec": 11.0,
+      "actualStartSec": 29.335,
+      "actualEndSec": 38.849,
+      "actualDurationSec": 9.514,
+      "verifiedFileDurationSec": 9.514,
+      "speechDurationSec": 8.736,
+      "actualFrames30fps": 285,
+      "deltaVsEstimateSec": -1.486
+    },
+    {
+      "sceneNumber": 6,
+      "id": "scene_06_pasar_benhil_mrt",
+      "title": "Transformasi: Pasar Benhil ke Koridor Emas MRT",
+      "beatTags": [
+        "REVEAL_PHOTO",
+        "CONNECT",
+        "NAME_TAG"
+      ],
+      "audioFile": "audio/vo-scene-06.wav",
+      "wordCount": 21,
+      "estimatedStartSec": 42.0,
+      "estimatedEndSec": 50.0,
+      "estimatedDurationSec": 8.0,
+      "actualStartSec": 38.849,
+      "actualEndSec": 48.38,
+      "actualDurationSec": 9.531,
+      "verifiedFileDurationSec": 9.531,
+      "speechDurationSec": 8.748,
+      "actualFrames30fps": 286,
+      "deltaVsEstimateSec": 1.531
+    },
+    {
+      "sceneNumber": 7,
+      "id": "scene_07_network_reveal",
+      "title": "Network Reveal & Closing Pin",
+      "beatTags": [
+        "NETWORK_REVEAL"
+      ],
+      "audioFile": "audio/vo-scene-07.wav",
+      "wordCount": 14,
+      "estimatedStartSec": 50.0,
+      "estimatedEndSec": 55.0,
+      "estimatedDurationSec": 5.0,
+      "actualStartSec": 48.38,
+      "actualEndSec": 53.839,
+      "actualDurationSec": 5.459,
+      "verifiedFileDurationSec": 5.459,
+      "speechDurationSec": 4.676,
+      "actualFrames30fps": 164,
+      "deltaVsEstimateSec": 0.459
+    },
+    {
+      "sceneNumber": 8,
+      "id": "scene_08_thesis_title_glitch",
+      "title": "Tesis & Title Glitch Penutup",
+      "beatTags": [
+        "THESIS",
+        "TITLE_GLITCH"
+      ],
+      "audioFile": "audio/vo-scene-08.wav",
+      "wordCount": 4,
+      "estimatedStartSec": 55.0,
+      "estimatedEndSec": 60.0,
+      "estimatedDurationSec": 5.0,
+      "actualStartSec": 53.839,
+      "actualEndSec": 60.5,
+      "actualDurationSec": 6.661,
+      "verifiedFileDurationSec": 6.661,
+      "speechDurationSec": 3.169,
+      "actualFrames30fps": 200,
+      "deltaVsEstimateSec": 1.661
+    }
+  ],
+  "sfxCues": [
+    {
+      "scene": 1,
+      "t": 0.0,
+      "frame30fps": 0,
+      "cue": "warm_flash_whoosh",
+      "projectFile": "audio/sfx/warm-flash-whoosh.wav",
+      "studioLibraryFile": "C:\\KANTOR AI\\studio\\assets\\sfx\\warm-flash-whoosh.wav",
+      "targetLufs": -22
+    },
+    {
+      "scene": 1,
+      "t": 0.15,
+      "frame30fps": 4,
+      "cue": "odometer_click_soft",
+      "projectFile": "audio/sfx/odometer-click-soft.wav",
+      "studioLibraryFile": "C:\\KANTOR AI\\studio\\assets\\sfx\\odometer-click-soft.wav",
+      "targetLufs": -24
+    },
+    {
+      "scene": 2,
+      "t": 7.331,
+      "frame30fps": 220,
+      "cue": "pin_tap_soft",
+      "projectFile": "audio/sfx/pin-tap-soft.wav",
+      "studioLibraryFile": "C:\\KANTOR AI\\studio\\assets\\sfx\\pin-tap-soft.wav",
+      "targetLufs": -22
+    },
+    {
+      "scene": 2,
+      "t": 7.451,
+      "frame30fps": 224,
+      "cue": "typewriter_click_burst",
+      "projectFile": "audio/sfx/typewriter-click-burst.wav",
+      "studioLibraryFile": "C:\\KANTOR AI\\studio\\assets\\sfx\\typewriter-click-burst.wav",
+      "targetLufs": -23
+    },
+    {
+      "scene": 2,
+      "t": 9.169,
+      "frame30fps": 275,
+      "cue": "pin_tap_soft",
+      "projectFile": "audio/sfx/pin-tap-soft.wav",
+      "studioLibraryFile": "C:\\KANTOR AI\\studio\\assets\\sfx\\pin-tap-soft.wav",
+      "targetLufs": -22
+    },
+    {
+      "scene": 2,
+      "t": 9.419,
+      "frame30fps": 283,
+      "cue": "string_zip",
+      "projectFile": "audio/sfx/string-zip.wav",
+      "studioLibraryFile": "C:\\KANTOR AI\\studio\\assets\\sfx\\string-zip.wav",
+      "targetLufs": -22
+    },
+    {
+      "scene": 2,
+      "t": 12.028,
+      "frame30fps": 361,
+      "cue": "pin_tap_soft",
+      "projectFile": "audio/sfx/pin-tap-soft.wav",
+      "studioLibraryFile": "C:\\KANTOR AI\\studio\\assets\\sfx\\pin-tap-soft.wav",
+      "targetLufs": -21
+    },
+    {
+      "scene": 2,
+      "t": 12.128,
+      "frame30fps": 364,
+      "cue": "marker_squeak_circle",
+      "projectFile": "audio/sfx/marker-squeak-circle.wav",
+      "studioLibraryFile": "C:\\KANTOR AI\\studio\\assets\\sfx\\marker-squeak-circle.wav",
+      "targetLufs": -21
+    },
+    {
+      "scene": 3,
+      "t": 13.409,
+      "frame30fps": 402,
+      "cue": "iris_whoosh_soft",
+      "projectFile": "audio/sfx/iris-whoosh-soft.wav",
+      "studioLibraryFile": "C:\\KANTOR AI\\studio\\assets\\sfx\\iris-whoosh-soft.wav",
+      "targetLufs": -22
+    },
+    {
+      "scene": 3,
+      "t": 13.659,
+      "frame30fps": 410,
+      "cue": "projector_rattle_loop",
+      "projectFile": "audio/sfx/projector-rattle-loop.wav",
+      "studioLibraryFile": "C:\\KANTOR AI\\studio\\assets\\sfx\\projector-rattle-loop.wav",
+      "targetLufs": -23
+    },
+    {
+      "scene": 3,
+      "t": 17.179,
+      "frame30fps": 515,
+      "cue": "sparse_piano_note",
+      "projectFile": "audio/sfx/sparse-piano-note.wav",
+      "studioLibraryFile": "C:\\KANTOR AI\\studio\\assets\\sfx\\sparse-piano-note.wav",
+      "targetLufs": -22
+    },
+    {
+      "scene": 3,
+      "t": 20.872,
+      "frame30fps": 626,
+      "cue": "iris_whoosh_soft",
+      "projectFile": "audio/sfx/iris-whoosh-soft.wav",
+      "studioLibraryFile": "C:\\KANTOR AI\\studio\\assets\\sfx\\iris-whoosh-soft.wav",
+      "targetLufs": -22
+    },
+    {
+      "scene": 4,
+      "t": 21.544,
+      "frame30fps": 646,
+      "cue": "paper_drop_slide",
+      "projectFile": "audio/sfx/paper-drop-slide.wav",
+      "studioLibraryFile": "C:\\KANTOR AI\\studio\\assets\\sfx\\paper-drop-slide.wav",
+      "targetLufs": -21
+    },
+    {
+      "scene": 4,
+      "t": 21.724,
+      "frame30fps": 652,
+      "cue": "typewriter_click_burst",
+      "projectFile": "audio/sfx/typewriter-click-burst.wav",
+      "studioLibraryFile": "C:\\KANTOR AI\\studio\\assets\\sfx\\typewriter-click-burst.wav",
+      "targetLufs": -23
+    },
+    {
+      "scene": 4,
+      "t": 24.174,
+      "frame30fps": 725,
+      "cue": "whip_whoosh",
+      "projectFile": "audio/sfx/whip-whoosh.wav",
+      "studioLibraryFile": "C:\\KANTOR AI\\studio\\assets\\sfx\\whip-whoosh.wav",
+      "targetLufs": -20
+    },
+    {
+      "scene": 4,
+      "t": 24.424,
+      "frame30fps": 733,
+      "cue": "paper_drop_slide",
+      "projectFile": "audio/sfx/paper-drop-slide.wav",
+      "studioLibraryFile": "C:\\KANTOR AI\\studio\\assets\\sfx\\paper-drop-slide.wav",
+      "targetLufs": -21
+    },
+    {
+      "scene": 4,
+      "t": 28.278,
+      "frame30fps": 848,
+      "cue": "string_zip",
+      "projectFile": "audio/sfx/string-zip.wav",
+      "studioLibraryFile": "C:\\KANTOR AI\\studio\\assets\\sfx\\string-zip.wav",
+      "targetLufs": -22
+    },
+    {
+      "scene": 5,
+      "t": 29.335,
+      "frame30fps": 880,
+      "cue": "whip_whoosh",
+      "projectFile": "audio/sfx/whip-whoosh.wav",
+      "studioLibraryFile": "C:\\KANTOR AI\\studio\\assets\\sfx\\whip-whoosh.wav",
+      "targetLufs": -20
+    },
+    {
+      "scene": 5,
+      "t": 29.685,
+      "frame30fps": 891,
+      "cue": "typewriter_click_burst",
+      "projectFile": "audio/sfx/typewriter-click-burst.wav",
+      "studioLibraryFile": "C:\\KANTOR AI\\studio\\assets\\sfx\\typewriter-click-burst.wav",
+      "targetLufs": -23
+    },
+    {
+      "scene": 5,
+      "t": 30.803,
+      "frame30fps": 924,
+      "cue": "marker_squeak_underline",
+      "projectFile": "audio/sfx/marker-squeak-underline.wav",
+      "studioLibraryFile": "C:\\KANTOR AI\\studio\\assets\\sfx\\marker-squeak-underline.wav",
+      "targetLufs": -21
+    },
+    {
+      "scene": 5,
+      "t": 36.542,
+      "frame30fps": 1096,
+      "cue": "marker_squeak_circle",
+      "projectFile": "audio/sfx/marker-squeak-circle.wav",
+      "studioLibraryFile": "C:\\KANTOR AI\\studio\\assets\\sfx\\marker-squeak-circle.wav",
+      "targetLufs": -21
+    },
+    {
+      "scene": 5,
+      "t": 37.838,
+      "frame30fps": 1135,
+      "cue": "stamp_thud_heavy",
+      "projectFile": "audio/sfx/stamp-thud-heavy.wav",
+      "studioLibraryFile": "C:\\KANTOR AI\\studio\\assets\\sfx\\stamp-thud-heavy.wav",
+      "targetLufs": -19
+    },
+    {
+      "scene": 6,
+      "t": 40.549,
+      "frame30fps": 1216,
+      "cue": "paper_drop_slide",
+      "projectFile": "audio/sfx/paper-drop-slide.wav",
+      "studioLibraryFile": "C:\\KANTOR AI\\studio\\assets\\sfx\\paper-drop-slide.wav",
+      "targetLufs": -21
+    },
+    {
+      "scene": 6,
+      "t": 43.95,
+      "frame30fps": 1318,
+      "cue": "paper_drop_slide",
+      "projectFile": "audio/sfx/paper-drop-slide.wav",
+      "studioLibraryFile": "C:\\KANTOR AI\\studio\\assets\\sfx\\paper-drop-slide.wav",
+      "targetLufs": -21
+    },
+    {
+      "scene": 6,
+      "t": 46.137,
+      "frame30fps": 1384,
+      "cue": "string_zip",
+      "projectFile": "audio/sfx/string-zip.wav",
+      "studioLibraryFile": "C:\\KANTOR AI\\studio\\assets\\sfx\\string-zip.wav",
+      "targetLufs": -22
+    },
+    {
+      "scene": 7,
+      "t": 52.595,
+      "frame30fps": 1578,
+      "cue": "closing_pin_tap",
+      "projectFile": "audio/sfx/pin-tap-soft.wav",
+      "studioLibraryFile": "C:\\KANTOR AI\\studio\\assets\\sfx\\pin-tap-soft.wav",
+      "targetLufs": -20
+    },
+    {
+      "scene": 8,
+      "t": 54.752,
+      "frame30fps": 1643,
+      "cue": "marker_strike_through",
+      "projectFile": "audio/sfx/marker-strike-through.wav",
+      "studioLibraryFile": "C:\\KANTOR AI\\studio\\assets\\sfx\\marker-strike-through.wav",
+      "targetLufs": -21
+    },
+    {
+      "scene": 8,
+      "t": 57.798,
+      "frame30fps": 1734,
+      "cue": "digital_glitch_burst_and_low_boom",
+      "projectFile": "audio/sfx/digital-glitch-boom.wav",
+      "studioLibraryFile": "C:\\KANTOR AI\\studio\\assets\\sfx\\digital-glitch-boom.wav",
+      "targetLufs": -16
+    }
+  ],
+  "remappedEvents": [
+    {
+      "t": 0.0,
+      "beat": "YEAR_CARD",
+      "small": "12 AGUSTUS",
+      "from": "1960",
+      "to": "1966",
+      "word": "Semua"
+    },
+    {
+      "t": 5.448,
+      "do": "cam",
+      "move": "push",
+      "to": "map_hulu_krukut",
+      "zoom": 1.45
+    },
+    {
+      "t": 7.331,
+      "do": "pin",
+      "item": "map_hulu_krukut",
+      "tag": "KALI KRUKUT · JAKARTA PUSAT",
+      "word": "Kali Krukut"
+    },
+    {
+      "t": 7.731,
+      "do": "route",
+      "from": "map_hulu_krukut",
+      "to": "map_karet_tengsin",
+      "dashed": true
+    },
+    {
+      "t": 9.169,
+      "do": "pin",
+      "item": "map_karet_tengsin",
+      "tag": "ERA KOLONIAL · SISTEM BANJIR",
+      "word": "Hindia Belanda"
+    },
+    {
+      "t": 9.569,
+      "do": "route",
+      "from": "map_karet_tengsin",
+      "to": "map_benhil",
+      "dashed": true
+    },
+    {
+      "t": 12.028,
+      "do": "pin",
+      "item": "map_benhil",
+      "tag": "POSISI HILIR · TANAH ABANG",
+      "word": "hilir"
+    },
+    {
+      "t": 12.128,
+      "do": "circle",
+      "item": "map_benhil",
+      "word": "hilir"
+    },
+    {
+      "t": 13.409,
+      "beat": "VINTAGE_2D_INSERT",
+      "label": "BENDUNGAN PENGENDALI BANJIR",
+      "irisFrames": 14,
+      "word": "sistem bendungan"
+    },
+    {
+      "t": 17.179,
+      "beat": "INTERTITLE",
+      "headline": "Era 1950-an.",
+      "sub": "PEJOMPONGAN — JAKARTA PUSAT",
+      "body": "Sebelum nama Benhil resmi berdiri.",
+      "word": "lima puluhan"
+    },
+    {
+      "t": 21.222,
+      "do": "cam",
+      "move": "iris_return",
+      "to": "ex_01_pejompongan",
+      "zoom": 0.72
+    },
+    {
+      "t": 21.544,
+      "beat": "REVEAL_PHOTO",
+      "item": "ex_01_pejompongan",
+      "word": "Perumahan dinas"
+    },
+    {
+      "t": 24.174,
+      "do": "cam",
+      "move": "whip",
+      "to": "ex_02_asian_games",
+      "zoom": 0.72
+    },
+    {
+      "t": 24.424,
+      "beat": "REVEAL_PHOTO",
+      "item": "ex_02_asian_games",
+      "word": "Tahun enam dua"
+    },
+    {
+      "t": 26.913,
+      "do": "data_overlay",
+      "item": "ex_02_asian_games",
+      "text": "±300 HA KANDIDAT → SENAYAN",
+      "word": "Asian Games"
+    },
+    {
+      "t": 28.278,
+      "do": "string",
+      "from": "ex_02_asian_games",
+      "to": "map_senayan",
+      "word": "Senayan"
+    },
+    {
+      "t": 29.335,
+      "do": "cam",
+      "move": "whip",
+      "to": "ex_03_sk_1966",
+      "zoom": 0.48
+    },
+    {
+      "t": 29.685,
+      "beat": "DOC_FOCUS",
+      "item": "ex_03_sk_1966",
+      "typeRateCps": 25
+    },
+    {
+      "t": 30.803,
+      "do": "underline",
+      "item": "ex_03_sk_1966",
+      "target": "sub",
+      "word": "dua belas Agustus"
+    },
+    {
+      "t": 36.542,
+      "do": "circle",
+      "item": "ex_03_sk_1966",
+      "line": 1,
+      "word": "Kelurahan Bendungan Hilir"
+    },
+    {
+      "t": 37.838,
+      "do": "stamp",
+      "item": "ex_03_sk_1966",
+      "text": "TERCATAT",
+      "shakePx": 6,
+      "word": "tercatat"
+    },
+    {
+      "t": 38.849,
+      "do": "cam",
+      "move": "glide",
+      "to": "ex_04_pasar_benhil",
+      "zoom": 0.72
+    },
+    {
+      "t": 40.549,
+      "beat": "REVEAL_PHOTO",
+      "item": "ex_04_pasar_benhil",
+      "word": "Pasar Benhil"
+    },
+    {
+      "t": 43.232,
+      "do": "cam",
+      "move": "glide",
+      "to": "ex_05_mrt_sudirman",
+      "zoom": 0.72
+    },
+    {
+      "t": 43.95,
+      "beat": "REVEAL_PHOTO",
+      "item": "ex_05_mrt_sudirman",
+      "word": "seratus lima puluh delapan"
+    },
+    {
+      "t": 44.933,
+      "do": "data_overlay",
+      "item": "ex_05_mrt_sudirman",
+      "text": "158 HA · 4 KORIDOR UTAMA",
+      "word": "hektarenya"
+    },
+    {
+      "t": 46.137,
+      "do": "string",
+      "from": "ex_05_mrt_sudirman",
+      "to": "map_sudirman",
+      "word": "Sudirman"
+    },
+    {
+      "t": 48.38,
+      "beat": "NETWORK_REVEAL",
+      "pulloutSec": 3.8
+    },
+    {
+      "t": 52.595,
+      "do": "closing_pin",
+      "item": "map_benhil",
+      "freezeShadowBand": true,
+      "word": "Jakarta Pusat"
+    },
+    {
+      "t": 53.839,
+      "beat": "THESIS",
+      "strike": "BENDUNGANNYA HILANG.",
+      "strikeT": 54.752,
+      "line": "SEJARAHNYA TERCATAT",
+      "redDotT": 57.348,
+      "word": "hilang"
+    },
+    {
+      "t": 57.798,
+      "beat": "TITLE_GLITCH",
+      "glitchFrames": 5,
+      "title": "BENDUNGAN HILIR",
+      "sub": "ARSIP JAKPUS #01 · KANTAH JAKARTA PUSAT",
+      "meta": "12 AGUSTUS 1966 · 158 HEKTARE",
+      "fadeOutSec": 0.6
+    }
+  ],
+  "wordTimestamps": [
+    {
+      "word": "Semua",
+      "startSec": 0.0982,
+      "endSec": 0.3991,
+      "durationSec": 0.3009
+    },
+    {
+      "word": "orang",
+      "startSec": 0.3991,
+      "endSec": 0.6421,
+      "durationSec": 0.243
+    },
+    {
+      "word": "mengenal",
+      "startSec": 0.6421,
+      "endSec": 0.9315,
+      "durationSec": 0.2893
+    },
+    {
+      "word": "Benhil",
+      "startSec": 0.9315,
+      "endSec": 1.2903,
+      "durationSec": 0.3588
+    },
+    {
+      "word": "dari",
+      "startSec": 1.2903,
+      "endSec": 1.4523,
+      "durationSec": 0.162
+    },
+    {
+      "word": "takjil",
+      "startSec": 1.4523,
+      "endSec": 1.9037,
+      "durationSec": 0.4514
+    },
+    {
+      "word": "dan",
+      "startSec": 1.9037,
+      "endSec": 2.0889,
+      "durationSec": 0.1852
+    },
+    {
+      "word": "gedung",
+      "startSec": 2.0889,
+      "endSec": 2.3204,
+      "durationSec": 0.2315
+    },
+    {
+      "word": "Sudirman",
+      "startSec": 2.3204,
+      "endSec": 2.957,
+      "durationSec": 0.6366
+    },
+    {
+      "word": "Tapi",
+      "startSec": 3.7296,
+      "endSec": 4.0537,
+      "durationSec": 0.3241
+    },
+    {
+      "word": "di",
+      "startSec": 4.0537,
+      "endSec": 4.1347,
+      "durationSec": 0.081
+    },
+    {
+      "word": "mana",
+      "startSec": 4.1347,
+      "endSec": 4.343,
+      "durationSec": 0.2083
+    },
+    {
+      "word": "bendungannya",
+      "startSec": 4.343,
+      "endSec": 5.0606,
+      "durationSec": 0.7176
+    },
+    {
+      "word": "Jawabannya",
+      "startSec": 5.8352,
+      "endSec": 6.437,
+      "durationSec": 0.6018
+    },
+    {
+      "word": "tersembunyi",
+      "startSec": 6.437,
+      "endSec": 6.9926,
+      "durationSec": 0.5555
+    },
+    {
+      "word": "di",
+      "startSec": 6.9926,
+      "endSec": 7.0852,
+      "durationSec": 0.0926
+    },
+    {
+      "word": "aliran",
+      "startSec": 7.0852,
+      "endSec": 7.3977,
+      "durationSec": 0.3125
+    },
+    {
+      "word": "Kali",
+      "startSec": 7.3977,
+      "endSec": 7.5828,
+      "durationSec": 0.1852
+    },
+    {
+      "word": "Krukut",
+      "startSec": 7.5829,
+      "endSec": 8.0921,
+      "durationSec": 0.5092
+    },
+    {
+      "word": "Pada",
+      "startSec": 8.8773,
+      "endSec": 9.0741,
+      "durationSec": 0.1968
+    },
+    {
+      "word": "era",
+      "startSec": 9.0741,
+      "endSec": 9.2361,
+      "durationSec": 0.162
+    },
+    {
+      "word": "Hindia",
+      "startSec": 9.2361,
+      "endSec": 9.4908,
+      "durationSec": 0.2546
+    },
+    {
+      "word": "Belanda",
+      "startSec": 9.4908,
+      "endSec": 10.0463,
+      "durationSec": 0.5555
+    },
+    {
+      "word": "sistem",
+      "startSec": 10.3125,
+      "endSec": 10.6366,
+      "durationSec": 0.3241
+    },
+    {
+      "word": "pengendali",
+      "startSec": 10.6366,
+      "endSec": 10.9491,
+      "durationSec": 0.3125
+    },
+    {
+      "word": "banjir",
+      "startSec": 10.9491,
+      "endSec": 11.2847,
+      "durationSec": 0.3356
+    },
+    {
+      "word": "dibangun",
+      "startSec": 11.2847,
+      "endSec": 11.713,
+      "durationSec": 0.4283
+    },
+    {
+      "word": "di",
+      "startSec": 11.713,
+      "endSec": 11.7824,
+      "durationSec": 0.0695
+    },
+    {
+      "word": "bagian",
+      "startSec": 11.7824,
+      "endSec": 12.0949,
+      "durationSec": 0.3125
+    },
+    {
+      "word": "hilir",
+      "startSec": 12.0949,
+      "endSec": 12.3611,
+      "durationSec": 0.2662
+    },
+    {
+      "word": "sungai",
+      "startSec": 12.3611,
+      "endSec": 12.6158,
+      "durationSec": 0.2546
+    },
+    {
+      "word": "ini",
+      "startSec": 12.6158,
+      "endSec": 13.0208,
+      "durationSec": 0.4051
+    },
+    {
+      "word": "Dari",
+      "startSec": 13.7982,
+      "endSec": 14.0296,
+      "durationSec": 0.2315
+    },
+    {
+      "word": "sistem",
+      "startSec": 14.0296,
+      "endSec": 14.3305,
+      "durationSec": 0.3009
+    },
+    {
+      "word": "bendungan",
+      "startSec": 14.3305,
+      "endSec": 14.7356,
+      "durationSec": 0.4051
+    },
+    {
+      "word": "di",
+      "startSec": 14.7357,
+      "endSec": 14.8051,
+      "durationSec": 0.0694
+    },
+    {
+      "word": "sisi",
+      "startSec": 14.8051,
+      "endSec": 15.0481,
+      "durationSec": 0.243
+    },
+    {
+      "word": "hilir",
+      "startSec": 15.0482,
+      "endSec": 15.3491,
+      "durationSec": 0.3009
+    },
+    {
+      "word": "itulah",
+      "startSec": 15.3491,
+      "endSec": 15.6963,
+      "durationSec": 0.3472
+    },
+    {
+      "word": "namanya",
+      "startSec": 15.6963,
+      "endSec": 15.9972,
+      "durationSec": 0.3009
+    },
+    {
+      "word": "lahir",
+      "startSec": 15.9972,
+      "endSec": 16.4602,
+      "durationSec": 0.463
+    },
+    {
+      "word": "Memasuki",
+      "startSec": 17.2454,
+      "endSec": 17.662,
+      "durationSec": 0.4167
+    },
+    {
+      "word": "era",
+      "startSec": 17.662,
+      "endSec": 17.8125,
+      "durationSec": 0.1505
+    },
+    {
+      "word": "lima",
+      "startSec": 17.8125,
+      "endSec": 17.9977,
+      "durationSec": 0.1852
+    },
+    {
+      "word": "puluhan",
+      "startSec": 17.9977,
+      "endSec": 18.5301,
+      "durationSec": 0.5324
+    },
+    {
+      "word": "kawasan",
+      "startSec": 18.831,
+      "endSec": 19.1551,
+      "durationSec": 0.3241
+    },
+    {
+      "word": "ini",
+      "startSec": 19.1551,
+      "endSec": 19.3634,
+      "durationSec": 0.2083
+    },
+    {
+      "word": "dikenal",
+      "startSec": 19.3634,
+      "endSec": 19.6991,
+      "durationSec": 0.3357
+    },
+    {
+      "word": "sebagai",
+      "startSec": 19.6991,
+      "endSec": 20.0463,
+      "durationSec": 0.3472
+    },
+    {
+      "word": "Pejompongan",
+      "startSec": 20.0463,
+      "endSec": 20.8333,
+      "durationSec": 0.787
+    },
+    {
+      "word": "Perumahan",
+      "startSec": 21.6107,
+      "endSec": 22.0273,
+      "durationSec": 0.4167
+    },
+    {
+      "word": "dinas",
+      "startSec": 22.0273,
+      "endSec": 22.282,
+      "durationSec": 0.2546
+    },
+    {
+      "word": "era",
+      "startSec": 22.282,
+      "endSec": 22.4555,
+      "durationSec": 0.1736
+    },
+    {
+      "word": "Soekarno",
+      "startSec": 22.4555,
+      "endSec": 22.8838,
+      "durationSec": 0.4283
+    },
+    {
+      "word": "tumbuh",
+      "startSec": 22.8838,
+      "endSec": 23.1731,
+      "durationSec": 0.2893
+    },
+    {
+      "word": "di",
+      "startSec": 23.1732,
+      "endSec": 23.2542,
+      "durationSec": 0.081
+    },
+    {
+      "word": "sini",
+      "startSec": 23.2542,
+      "endSec": 23.7055,
+      "durationSec": 0.4514
+    },
+    {
+      "word": "Tahun",
+      "startSec": 24.4907,
+      "endSec": 24.7222,
+      "durationSec": 0.2315
+    },
+    {
+      "word": "enam",
+      "startSec": 24.7222,
+      "endSec": 24.9305,
+      "durationSec": 0.2083
+    },
+    {
+      "word": "dua",
+      "startSec": 24.9305,
+      "endSec": 25.3588,
+      "durationSec": 0.4283
+    },
+    {
+      "word": "kawasan",
+      "startSec": 25.6482,
+      "endSec": 25.9838,
+      "durationSec": 0.3356
+    },
+    {
+      "word": "ini",
+      "startSec": 25.9838,
+      "endSec": 26.1921,
+      "durationSec": 0.2083
+    },
+    {
+      "word": "sempat",
+      "startSec": 26.1921,
+      "endSec": 26.4583,
+      "durationSec": 0.2662
+    },
+    {
+      "word": "jadi",
+      "startSec": 26.4583,
+      "endSec": 26.6551,
+      "durationSec": 0.1968
+    },
+    {
+      "word": "kandidat",
+      "startSec": 26.6551,
+      "endSec": 26.9792,
+      "durationSec": 0.3241
+    },
+    {
+      "word": "Asian",
+      "startSec": 26.9792,
+      "endSec": 27.257,
+      "durationSec": 0.2778
+    },
+    {
+      "word": "Games",
+      "startSec": 27.257,
+      "endSec": 27.5347,
+      "durationSec": 0.2777
+    },
+    {
+      "word": "sebelum",
+      "startSec": 27.5347,
+      "endSec": 27.8356,
+      "durationSec": 0.3009
+    },
+    {
+      "word": "ditetapkan",
+      "startSec": 27.8357,
+      "endSec": 28.287,
+      "durationSec": 0.4514
+    },
+    {
+      "word": "ke",
+      "startSec": 28.287,
+      "endSec": 28.3449,
+      "durationSec": 0.0579
+    },
+    {
+      "word": "Senayan",
+      "startSec": 28.3449,
+      "endSec": 28.9467,
+      "durationSec": 0.6018
+    },
+    {
+      "word": "Tonggak",
+      "startSec": 29.7241,
+      "endSec": 29.9903,
+      "durationSec": 0.2662
+    },
+    {
+      "word": "resminya",
+      "startSec": 29.9903,
+      "endSec": 30.3954,
+      "durationSec": 0.4051
+    },
+    {
+      "word": "tiba",
+      "startSec": 30.3954,
+      "endSec": 30.6732,
+      "durationSec": 0.2778
+    },
+    {
+      "word": "pada",
+      "startSec": 30.6732,
+      "endSec": 30.8699,
+      "durationSec": 0.1968
+    },
+    {
+      "word": "dua",
+      "startSec": 30.8699,
+      "endSec": 31.0088,
+      "durationSec": 0.1389
+    },
+    {
+      "word": "belas",
+      "startSec": 31.0088,
+      "endSec": 31.2403,
+      "durationSec": 0.2315
+    },
+    {
+      "word": "Agustus",
+      "startSec": 31.2403,
+      "endSec": 31.6801,
+      "durationSec": 0.4398
+    },
+    {
+      "word": "seribu",
+      "startSec": 31.6801,
+      "endSec": 31.9347,
+      "durationSec": 0.2546
+    },
+    {
+      "word": "sembilan",
+      "startSec": 31.9347,
+      "endSec": 32.224,
+      "durationSec": 0.2893
+    },
+    {
+      "word": "ratus",
+      "startSec": 32.2241,
+      "endSec": 32.5134,
+      "durationSec": 0.2893
+    },
+    {
+      "word": "enam",
+      "startSec": 32.5134,
+      "endSec": 32.7217,
+      "durationSec": 0.2083
+    },
+    {
+      "word": "puluh",
+      "startSec": 32.7218,
+      "endSec": 32.8954,
+      "durationSec": 0.1736
+    },
+    {
+      "word": "enam",
+      "startSec": 32.8954,
+      "endSec": 33.3005,
+      "durationSec": 0.4051
+    },
+    {
+      "word": "Lewat",
+      "startSec": 34.0857,
+      "endSec": 34.3518,
+      "durationSec": 0.2662
+    },
+    {
+      "word": "Keputusan",
+      "startSec": 34.3518,
+      "endSec": 34.7685,
+      "durationSec": 0.4167
+    },
+    {
+      "word": "Gubernur",
+      "startSec": 34.7685,
+      "endSec": 35.1736,
+      "durationSec": 0.4051
+    },
+    {
+      "word": "dari",
+      "startSec": 35.1736,
+      "endSec": 35.3357,
+      "durationSec": 0.162
+    },
+    {
+      "word": "pemekaran",
+      "startSec": 35.3357,
+      "endSec": 35.7292,
+      "durationSec": 0.3935
+    },
+    {
+      "word": "Palmerah",
+      "startSec": 35.7292,
+      "endSec": 36.331,
+      "durationSec": 0.6018
+    },
+    {
+      "word": "Kelurahan",
+      "startSec": 36.6088,
+      "endSec": 36.9907,
+      "durationSec": 0.382
+    },
+    {
+      "word": "Bendungan",
+      "startSec": 36.9907,
+      "endSec": 37.3148,
+      "durationSec": 0.3241
+    },
+    {
+      "word": "Hilir",
+      "startSec": 37.3148,
+      "endSec": 37.6273,
+      "durationSec": 0.3125
+    },
+    {
+      "word": "resmi",
+      "startSec": 37.6273,
+      "endSec": 37.9051,
+      "durationSec": 0.2777
+    },
+    {
+      "word": "tercatat",
+      "startSec": 37.9051,
+      "endSec": 38.4606,
+      "durationSec": 0.5555
+    },
+    {
+      "word": "Sejak",
+      "startSec": 39.238,
+      "endSec": 39.5736,
+      "durationSec": 0.3357
+    },
+    {
+      "word": "tujuh",
+      "startSec": 39.5736,
+      "endSec": 39.8167,
+      "durationSec": 0.243
+    },
+    {
+      "word": "puluhan",
+      "startSec": 39.8167,
+      "endSec": 40.3375,
+      "durationSec": 0.5208
+    },
+    {
+      "word": "Pasar",
+      "startSec": 40.6153,
+      "endSec": 40.9046,
+      "durationSec": 0.2893
+    },
+    {
+      "word": "Benhil",
+      "startSec": 40.9046,
+      "endSec": 41.2518,
+      "durationSec": 0.3472
+    },
+    {
+      "word": "menghidupkan",
+      "startSec": 41.2518,
+      "endSec": 41.7958,
+      "durationSec": 0.544
+    },
+    {
+      "word": "ruang",
+      "startSec": 41.7958,
+      "endSec": 42.0042,
+      "durationSec": 0.2083
+    },
+    {
+      "word": "warga",
+      "startSec": 42.0042,
+      "endSec": 42.5134,
+      "durationSec": 0.5092
+    },
+    {
+      "word": "Kini",
+      "startSec": 43.2986,
+      "endSec": 43.75,
+      "durationSec": 0.4514
+    },
+    {
+      "word": "seratus",
+      "startSec": 44.0162,
+      "endSec": 44.4097,
+      "durationSec": 0.3935
+    },
+    {
+      "word": "lima",
+      "startSec": 44.4097,
+      "endSec": 44.5717,
+      "durationSec": 0.162
+    },
+    {
+      "word": "puluh",
+      "startSec": 44.5718,
+      "endSec": 44.7222,
+      "durationSec": 0.1505
+    },
+    {
+      "word": "delapan",
+      "startSec": 44.7222,
+      "endSec": 45.0,
+      "durationSec": 0.2778
+    },
+    {
+      "word": "hektarenya",
+      "startSec": 45.0,
+      "endSec": 45.4167,
+      "durationSec": 0.4167
+    },
+    {
+      "word": "berdiri",
+      "startSec": 45.4167,
+      "endSec": 45.8102,
+      "durationSec": 0.3935
+    },
+    {
+      "word": "di",
+      "startSec": 45.8102,
+      "endSec": 45.9027,
+      "durationSec": 0.0926
+    },
+    {
+      "word": "jantung",
+      "startSec": 45.9028,
+      "endSec": 46.2037,
+      "durationSec": 0.3009
+    },
+    {
+      "word": "Sudirman",
+      "startSec": 46.2037,
+      "endSec": 46.6898,
+      "durationSec": 0.4861
+    },
+    {
+      "word": "hingga",
+      "startSec": 46.6898,
+      "endSec": 46.9676,
+      "durationSec": 0.2777
+    },
+    {
+      "word": "Stasiun",
+      "startSec": 46.9676,
+      "endSec": 47.3958,
+      "durationSec": 0.4283
+    },
+    {
+      "word": "MRT",
+      "startSec": 47.3958,
+      "endSec": 47.9861,
+      "durationSec": 0.5903
+    },
+    {
+      "word": "Bendungannya",
+      "startSec": 48.7732,
+      "endSec": 49.2592,
+      "durationSec": 0.4861
+    },
+    {
+      "word": "memang",
+      "startSec": 49.2593,
+      "endSec": 49.4907,
+      "durationSec": 0.2315
+    },
+    {
+      "word": "tak",
+      "startSec": 49.4907,
+      "endSec": 49.5949,
+      "durationSec": 0.1042
+    },
+    {
+      "word": "lagi",
+      "startSec": 49.5949,
+      "endSec": 49.7685,
+      "durationSec": 0.1736
+    },
+    {
+      "word": "terlihat",
+      "startSec": 49.7685,
+      "endSec": 50.3356,
+      "durationSec": 0.5671
+    },
+    {
+      "word": "tetapi",
+      "startSec": 50.6018,
+      "endSec": 50.9143,
+      "durationSec": 0.3125
+    },
+    {
+      "word": "jejak",
+      "startSec": 50.9143,
+      "endSec": 51.1921,
+      "durationSec": 0.2778
+    },
+    {
+      "word": "sejarah",
+      "startSec": 51.1921,
+      "endSec": 51.5046,
+      "durationSec": 0.3125
+    },
+    {
+      "word": "wilayahnya",
+      "startSec": 51.5046,
+      "endSec": 51.956,
+      "durationSec": 0.4514
+    },
+    {
+      "word": "hidup",
+      "startSec": 51.956,
+      "endSec": 52.2569,
+      "durationSec": 0.3009
+    },
+    {
+      "word": "di",
+      "startSec": 52.257,
+      "endSec": 52.3495,
+      "durationSec": 0.0926
+    },
+    {
+      "word": "arsip",
+      "startSec": 52.3495,
+      "endSec": 52.662,
+      "durationSec": 0.3125
+    },
+    {
+      "word": "Jakarta",
+      "startSec": 52.662,
+      "endSec": 53.0555,
+      "durationSec": 0.3935
+    },
+    {
+      "word": "Pusat",
+      "startSec": 53.0555,
+      "endSec": 53.449,
+      "durationSec": 0.3935
+    },
+    {
+      "word": "Bendungannya",
+      "startSec": 54.2283,
+      "endSec": 54.8185,
+      "durationSec": 0.5903
+    },
+    {
+      "word": "hilang",
+      "startSec": 54.8185,
+      "endSec": 55.3509,
+      "durationSec": 0.5324
+    },
+    {
+      "word": "Sejarahnya",
+      "startSec": 56.1245,
+      "endSec": 56.7495,
+      "durationSec": 0.625
+    },
+    {
+      "word": "tercatat",
+      "startSec": 56.7495,
+      "endSec": 57.3977,
+      "durationSec": 0.6482
+    }
+  ]
+}

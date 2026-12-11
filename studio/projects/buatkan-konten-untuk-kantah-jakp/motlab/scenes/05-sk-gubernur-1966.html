@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Scene 05 — DOC_FOCUS + HIGHLIGHT_LINE + STAMP: SK Gubernur 1966</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; display: grid; place-items: center; overflow: hidden; }
+  canvas { display: block; width: min(100vw, 100vh * 9 / 16); aspect-ratio: 9 / 16; }
+</style></head><body><canvas id="c"></canvas>
+<script type="module">
+  import { mountScene, T } from './evidence-board-engine.js';
+  mountScene(4, [
+    { name: 'whip_pan_ex03', gt: T.whipToEx03Start },
+    { name: 'doc_type_start', gt: T.docTypeStart },
+    { name: 'underline_sk_date', gt: T.underlineSk },
+    { name: 'circle_bendungan_hilir', gt: T.circleBenhilDoc },
+    { name: 'stamp_tercatat', gt: T.stampTercatat },
+  ]);
+</script></body></html>

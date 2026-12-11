@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Scene 08 — THESIS &amp; TITLE_GLITCH Penutup</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; display: grid; place-items: center; overflow: hidden; }
+  canvas { display: block; width: min(100vw, 100vh * 9 / 16); aspect-ratio: 9 / 16; }
+</style></head><body><canvas id="c"></canvas>
+<script type="module">
+  import { mountScene, T } from './evidence-board-engine.js';
+  mountScene(7, [
+    { name: 'thesis_start', gt: T.thesisStart },
+    { name: 'thesis_strike', gt: T.thesisStrike },
+    { name: 'thesis_red_dot', gt: T.thesisRedDot },
+    { name: 'title_glitch', gt: T.titleGlitchStart },
+    { name: 'fade_to_black', gt: T.fadeBlackStart },
+  ]);
+</script></body></html>

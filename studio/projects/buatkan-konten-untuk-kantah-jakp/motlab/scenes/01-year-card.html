@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Scene 01 — YEAR_CARD: Paradoks Nama Benhil</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; display: grid; place-items: center; overflow: hidden; }
+  canvas { display: block; width: min(100vw, 100vh * 9 / 16); aspect-ratio: 9 / 16; }
+</style></head><body><canvas id="c"></canvas>
+<script type="module">
+  import { mountScene, T } from './evidence-board-engine.js';
+  mountScene(0, [
+    { name: 'warm_flash_whoosh', gt: T.yearFlash },
+    { name: 'odometer_click_soft', gt: T.odometerStart },
+  ]);
+</script></body></html>

@@ -12,13 +12,14 @@ const POLL_MS = 3000;
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CFG = window.KANTOR || {};
 const DEFAULT_ROOMS = [
-  { id: 'web-command-center', name: 'Web Command Center', color: '#6a55c9', agents: [{ key: 'ketua', name: 'Agent 1 Fitur', role: 'Web CC · Fitur', kind: 'ketua' }, { key: 'wcc-security', name: 'Agent 2 Security', role: 'Web CC · Security', kind: 'tim' }] },
-  { id: 'jarvis-ai', name: 'Jarvis AI', color: '#3f6fd1', agents: [{ key: 'jarvis-core', name: 'Agent Jarvis', role: 'Jarvis · AI Core', kind: 'tim' }, { key: 'jarvis-fitur', name: 'Agent 2 Fitur', role: 'Jarvis · Fitur', kind: 'tim' }, { key: 'jarvis-security', name: 'Agent 3 Security', role: 'Jarvis · Security', kind: 'tim' }] },
-  { id: 'extension-repost', name: 'Extension Repost', color: '#2f9a6d', agents: [{ key: 'ext-core', name: 'Agent 1 Ext', role: 'Extension · MV3', kind: 'tim' }, { key: 'ext-publisher', name: 'Agent 2 Pub', role: 'Extension · Publisher', kind: 'tim' }, { key: 'ext-security', name: 'Agent 3 Sec', role: 'Extension · Security', kind: 'tim' }] },
-  { id: 'vr-project', name: 'VR Project', color: '#d9772f', agents: [{ key: 'vr-dev', name: 'Agent 1 VR', role: 'VR · WebXR Dev', kind: 'tim' }] },
-  { id: 'tools-on-off-skill', name: 'Tools On Off Skill', color: '#c2417a', agents: [{ key: 'tools-skill', name: 'Skill Manager', role: 'Tools · Skill Switch', kind: 'tim' }] },
+  { id: 'kepala-studio', name: 'Kepala Studio', color: '#6366f1', agents: [{ key: 'kepala-studio', name: 'Kepala Studio', role: 'Orchestrator Studio', kind: 'ketua' }] },
+  { id: 'konsep-sutradara', name: 'Produser & Sutradara', color: '#8b5cf6', agents: [{ key: 'konsep-sutradara', name: 'Produser & Sutradara', role: 'Brief & 3 Konsep', kind: 'tim' }] },
+  { id: 'penulis-naskah', name: 'Penulis Naskah', color: '#10b981', agents: [{ key: 'penulis-naskah', name: 'Penulis Naskah', role: 'Naskah & Storyboard', kind: 'tim' }] },
+  { id: 'sound-engineer', name: 'Sound Engineer', color: '#f59e0b', agents: [{ key: 'sound-engineer', name: 'Sound Engineer', role: 'Gemini TTS & SFX', kind: 'tim' }] },
+  { id: 'animator-render', name: 'Animator & Render', color: '#ec4899', agents: [{ key: 'animator-render', name: 'Animator & Render', role: 'Motlab & Render MP4', kind: 'tim' }] },
+  { id: 'editor-revisi', name: 'Editor Revisi', color: '#06b6d4', agents: [{ key: 'editor-revisi', name: 'Editor Revisi', role: 'Revisi & Re-render', kind: 'tim' }] },
 ];
-const ROOMS_CFG = Array.isArray(CFG.rooms) && CFG.rooms.length === 5 ? CFG.rooms : DEFAULT_ROOMS;
+const ROOMS_CFG = Array.isArray(CFG.rooms) && CFG.rooms.length > 0 ? CFG.rooms : DEFAULT_ROOMS;
 const ALL_AGENT_DEFS = ROOMS_CFG.flatMap((r) => r.agents.map((a) => ({ ...a, projectId: r.id, projectName: r.name, color: r.color })));
 const TEAM_DEFS = ALL_AGENT_DEFS.slice(1);
 const TEAM_NAMES = Array.isArray(CFG.team) && CFG.team.length >= TEAM_DEFS.length ? CFG.team : TEAM_DEFS.map((a) => a.name);
@@ -1121,13 +1122,14 @@ function monitor(w, h) {
   g.add(bezel, screen, neck, foot);
   return { g, scr };
 }
-// 5 ruangan proyek terpisah + meja masing-masing agent
+// 6 meja kru AI Video Motion Studio
 const PROJECT_ROOMS = [
-  { id: 'web-command-center', name: 'Web Command Center', color: '#6a55c9', x0: -10.8, x1: -4.4, z0: -6.4, z1: -2.6, deskZ: -4.9, deskXs: [-9.0, -6.2] },
-  { id: 'jarvis-ai', name: 'Jarvis AI', color: '#3f6fd1', x0: -4.0, x1: 3.4, z0: -6.4, z1: -2.6, deskZ: -4.9, deskXs: [-2.6, -0.3, 2.0] },
-  { id: 'extension-repost', name: 'Extension Repost', color: '#2f9a6d', x0: 3.8, x1: 10.9, z0: -6.4, z1: -2.6, deskZ: -4.9, deskXs: [5.0, 7.3, 9.6] },
-  { id: 'vr-project', name: 'VR Project', color: '#d9772f', x0: -10.8, x1: -6.9, z0: -1.4, z1: 1.5, deskZ: -0.2, deskXs: [-8.85], gap: -6.9 },
-  { id: 'tools-on-off-skill', name: 'Tools On Off Skill', color: '#c2417a', x0: -6.5, x1: -2.6, z0: -1.4, z1: 1.5, deskZ: -0.2, deskXs: [-4.55], gap: -2.6 },
+  { id: 'kepala-studio', name: 'Kepala Studio', color: '#6366f1', x0: -10.8, x1: -4.4, z0: -6.4, z1: -2.6, deskZ: -4.9, deskXs: [-7.6] },
+  { id: 'konsep-sutradara', name: 'Produser & Sutradara', color: '#8b5cf6', x0: -4.0, x1: 3.4, z0: -6.4, z1: -2.6, deskZ: -4.9, deskXs: [-0.3] },
+  { id: 'penulis-naskah', name: 'Penulis Naskah', color: '#10b981', x0: 3.8, x1: 10.9, z0: -6.4, z1: -2.6, deskZ: -4.9, deskXs: [7.35] },
+  { id: 'sound-engineer', name: 'Sound Engineer', color: '#f59e0b', x0: -10.8, x1: -6.9, z0: -1.4, z1: 1.5, deskZ: -0.2, deskXs: [-8.85], gap: -6.9 },
+  { id: 'animator-render', name: 'Animator & Render', color: '#ec4899', x0: -6.5, x1: -2.6, z0: -1.4, z1: 1.5, deskZ: -0.2, deskXs: [-4.55], gap: -2.6 },
+  { id: 'editor-revisi', name: 'Editor Revisi', color: '#06b6d4', x0: -2.2, x1: 1.7, z0: -1.4, z1: 1.5, deskZ: -0.2, deskXs: [-0.25], gap: 1.7 },
 ];
 
 (function buildProjectRooms() {
@@ -1961,7 +1963,7 @@ let reloading = false;
 function maybeReload(d) {
   if (reloading || typeof d.names !== 'string') return false;
   if (d.names.split('|').length < TEAM_DEFS.length + 1) return false;
-  if (d.names === NAMES_SIG && (typeof CFG.title !== 'string' || d.project === CFG.title)) return false;
+  if (d.names === NAMES_SIG) return false;
   let last = 0;
   try { last = Number(sessionStorage.getItem('kantor.reloadAt') || 0); } catch { /* penyimpanan tidak tersedia */ }
   if (Date.now() - last < 60000) return false;
@@ -2279,11 +2281,12 @@ addEventListener('keydown', (e) => {
 });
 let tween = null;
 const PROJECT_TO_KEY = {
-  'web-command-center': 'ketua',
-  'jarvis-ai': 'jarvis-core',
-  'extension-repost': 'ext-core',
-  'vr-project': 'vr-dev',
-  'tools-on-off-skill': 'tools-skill',
+  'kepala-studio': 'kepala-studio',
+  'konsep-sutradara': 'konsep-sutradara',
+  'penulis-naskah': 'penulis-naskah',
+  'sound-engineer': 'sound-engineer',
+  'animator-render': 'animator-render',
+  'editor-revisi': 'editor-revisi',
 };
 $('cmdProject')?.addEventListener('change', (e) => {
   const [projectId, agentKey] = String(e.target.value || '').split('::');

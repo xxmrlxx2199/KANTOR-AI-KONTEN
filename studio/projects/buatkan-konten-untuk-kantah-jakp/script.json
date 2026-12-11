@@ -1,0 +1,1097 @@
+{
+  "schemaVersion": "1.0",
+  "project": "buatkan-konten-untuk-kantah-jakp",
+  "title": "MISTERI BENHIL: DI MANA BENDUNGANNYA?",
+  "seriesTag": "ARSIP JAKPUS #01",
+  "concept": "Konsep A — Investigative Mystery",
+  "client": "Kantor Pertanahan (Kantah) Kota Administrasi Jakarta Pusat — Kementerian ATR/BPN",
+  "style": "Documentary Evidence Board (Netflix True-Crime / Mystery Mini-Documentary)",
+  "styleSkillRef": "C:\\Users\\bpnta\\Downloads\\3D-Styles-Pack\\3D-Styles-Pack\\documentary-evidence-board\\GEMINI_NEON_SKILL.md",
+  "aspectRatio": "9:16",
+  "w": 1080,
+  "h": 1920,
+  "fps": 30,
+  "estimatedDuration": 60.0,
+  "audio": "audio/voiceover-full.wav",
+  "voLanguage": "id-ID",
+  "voWordCount": 134,
+  "voTargetWpm": 140,
+  "voiceDirection": {
+    "persona": "Narator dokumenter investigatif yang tenang, dalam, jernih, dan berwibawa",
+    "pacing": "Sedang-tenang (~140 WPM) dengan jeda alami 0.4–0.8 detik pada pergantian beat & setelah stempel",
+    "tone": "Serius, penasaran terkendali, otoritatif (tanpa gaya promosi berlebihan)",
+    "ttsDefault": "gemini-api-cli (Gemini TTS)",
+    "ttsOptional": "ElevenLabs (jika ELEVENLABS_API_KEY tersedia dan diminta)"
+  },
+  "palette": {
+    "board": "#1f3634",
+    "boardLight": "#2c4a47",
+    "boardDark": "#142422",
+    "mapLine": "#5f8a86",
+    "mapLabel": "#8fb3ae",
+    "paper": "#ebe4d0",
+    "paperShadow": "#c9bfa5",
+    "paperRule": "#d6ccb2",
+    "ink": "#1d1b18",
+    "red": "#c8202a",
+    "tagBg": "rgba(14, 20, 19, 0.88)",
+    "tagText": "#e9e6dc",
+    "titleWhite": "#f2eee3",
+    "sepiaBgStart": "#cfc2a0",
+    "sepiaBgEnd": "#8c7d5c",
+    "intertitleBg": "#0d0c0b"
+  },
+  "typography": {
+    "serifDisplay": {
+      "primary": "Source Serif 4 Bold",
+      "fallback": [
+        "Libre Caslon Text Bold",
+        "DejaVu Serif Bold"
+      ]
+    },
+    "monoTypewriter": {
+      "primary": "IBM Plex Mono SemiBold",
+      "fallback": [
+        "Courier Prime Bold",
+        "DejaVu Sans Mono Bold"
+      ],
+      "transform": "uppercase",
+      "letterSpacing": "+6%",
+      "separator": " · "
+    },
+    "burnedInNarrationCaptions": false
+  },
+  "houseTouches": {
+    "driftingDeskLamp": true,
+    "exhibitNumbers": [
+      "EX. 01",
+      "EX. 02",
+      "EX. 03",
+      "EX. 04",
+      "EX. 05"
+    ],
+    "closingPin": {
+      "t": 52.595,
+      "targetItem": "map_benhil",
+      "freezeShadowBand": true
+    },
+    "filmTreatment": {
+      "grainStrength": 0.05,
+      "exposureFlickerPercent": 2,
+      "vignetteEdgeDarken": 0.55,
+      "edgeChromaticAberrationPx": 1,
+      "shadowBandCycleSec": 8
+    }
+  },
+  "board": {
+    "w": 4320,
+    "h": 7680,
+    "map": "kali_krukut_tanah_abang_benhil",
+    "lampPath": [
+      [
+        2160,
+        3560
+      ],
+      [
+        1560,
+        2320
+      ],
+      [
+        2160,
+        3560
+      ],
+      [
+        1140,
+        1260
+      ],
+      [
+        3180,
+        1420
+      ],
+      [
+        2160,
+        5360
+      ],
+      [
+        1120,
+        6720
+      ],
+      [
+        3200,
+        6660
+      ],
+      [
+        2160,
+        3560
+      ]
+    ]
+  },
+  "items": [
+    {
+      "id": "map_hulu_krukut",
+      "type": "mapPoint",
+      "pos": [
+        1560,
+        2320
+      ],
+      "label": "HULU KALI KRUKUT"
+    },
+    {
+      "id": "map_petamburan",
+      "type": "mapPoint",
+      "pos": [
+        1340,
+        2940
+      ],
+      "label": "PETAMBURAN"
+    },
+    {
+      "id": "map_karet_tengsin",
+      "type": "mapPoint",
+      "pos": [
+        2980,
+        3160
+      ],
+      "label": "KARET TENGSIN"
+    },
+    {
+      "id": "map_benhil",
+      "type": "mapPoint",
+      "pos": [
+        2160,
+        3560
+      ],
+      "label": "BENDUNGAN HILIR"
+    },
+    {
+      "id": "map_senayan",
+      "type": "mapPoint",
+      "pos": [
+        1160,
+        4340
+      ],
+      "label": "SENAYAN"
+    },
+    {
+      "id": "map_sudirman",
+      "type": "mapPoint",
+      "pos": [
+        2960,
+        4440
+      ],
+      "label": "JL. JEND. SUDIRMAN"
+    },
+    {
+      "id": "ex_01_pejompongan",
+      "type": "photo",
+      "exhibit": "EX. 01",
+      "pos": [
+        1140,
+        1260
+      ],
+      "size": [
+        1200,
+        820
+      ],
+      "rot": -2.8,
+      "assetPrompt": "Archival monochrome 1950s civil-servant housing streetscape in Pejompongan Jakarta, modest tropical modernist rooftops and shady trees, no identifiable people or faces, film grain and light scratches",
+      "tag": "PEJOMPONGAN · ERA 1950-AN",
+      "tagSide": "top",
+      "connectTo": [
+        "map_benhil"
+      ]
+    },
+    {
+      "id": "ex_02_asian_games",
+      "type": "photo",
+      "exhibit": "EX. 02",
+      "pos": [
+        3180,
+        1420
+      ],
+      "size": [
+        1200,
+        820
+      ],
+      "rot": 2.4,
+      "assetPrompt": "Archival black-and-white 1962 architectural site plan and wide open grounds silhouette for Jakarta sports complex planning, survey grid aesthetic, no identifiable people",
+      "tag": "ASIAN GAMES IV · 1962",
+      "tagSide": "top",
+      "dataOverlay": "±300 HA KANDIDAT → SENAYAN",
+      "connectTo": [
+        "map_benhil",
+        "map_senayan"
+      ]
+    },
+    {
+      "id": "ex_03_sk_1966",
+      "type": "memo",
+      "exhibit": "EX. 03",
+      "pos": [
+        2160,
+        5360
+      ],
+      "size": [
+        1560,
+        1020
+      ],
+      "rot": 1.5,
+      "header": "ARSIP PEMPROV DKI — REKONSTRUKSI SK",
+      "sub": "NO. Ib.3/I/1/1966 · 12 AGUSTUS 1966",
+      "lines": [
+        "> PEMEKARAN KELURAHAN PALMERAH",
+        "> BERDIRI: KELURAHAN BENDUNGAN HILIR",
+        "> KECAMATAN TANAH ABANG · JAKPUS",
+        "> LUAS WILAYAH: ± 158 HEKTARE"
+      ],
+      "stamp": {
+        "text": "TERCATAT",
+        "rot": -11
+      },
+      "connectTo": [
+        "map_benhil"
+      ]
+    },
+    {
+      "id": "ex_04_pasar_benhil",
+      "type": "photo",
+      "exhibit": "EX. 04",
+      "pos": [
+        1120,
+        6720
+      ],
+      "size": [
+        1200,
+        820
+      ],
+      "rot": -3.2,
+      "assetPrompt": "Archival monochrome 1970s Jakarta traditional market facade and bustling stalls seen from behind and high angle, warm nostalgic contrast, no identifiable faces",
+      "tag": "PASAR BENHIL · ERA 1970-AN",
+      "tagSide": "bottom",
+      "connectTo": [
+        "ex_03_sk_1966",
+        "map_benhil"
+      ]
+    },
+    {
+      "id": "ex_05_mrt_sudirman",
+      "type": "photo",
+      "exhibit": "EX. 05",
+      "pos": [
+        3200,
+        6660
+      ],
+      "size": [
+        1200,
+        820
+      ],
+      "rot": 2.1,
+      "assetPrompt": "High-contrast black-and-white architectural view of Sudirman skyline and MRT Bendungan Hilir entrance structure in Central Jakarta, dramatic documentary lighting, no close-up faces",
+      "tag": "MRT BENDUNGAN HILIR · KINI",
+      "tagSide": "bottom",
+      "dataOverlay": "158 HA · 4 KORIDOR UTAMA",
+      "connectTo": [
+        "map_sudirman",
+        "map_benhil"
+      ]
+    }
+  ],
+  "cleanVoiceoverScript": "Semua orang mengenal Benhil dari takjil dan gedung Sudirman. Tapi di mana bendungannya? Jawabannya tersembunyi di aliran Kali Krukut. Pada era Hindia Belanda, sistem pengendali banjir dibangun di bagian hilir sungai ini. Dari sistem bendungan di sisi hilir itulah namanya lahir. Memasuki era lima puluhan, kawasan ini dikenal sebagai Pejompongan. Perumahan dinas era Soekarno tumbuh di sini. Tahun enam dua, kawasan ini sempat jadi kandidat Asian Games sebelum ditetapkan ke Senayan. Tonggak resminya tiba pada dua belas Agustus seribu sembilan ratus enam puluh enam. Lewat Keputusan Gubernur dari pemekaran Palmerah, Kelurahan Bendungan Hilir resmi tercatat. Sejak tujuh puluhan, Pasar Benhil menghidupkan ruang warga. Kini, seratus lima puluh delapan hektarenya berdiri di jantung Sudirman hingga Stasiun MRT. Bendungannya memang tak lagi terlihat, tetapi jejak sejarah wilayahnya hidup di arsip Jakarta Pusat. Bendungannya hilang. Sejarahnya tercatat.",
+  "scenes": [
+    {
+      "sceneNumber": 1,
+      "id": "scene_01_year_card",
+      "title": "Cold Open: Paradoks Nama Benhil",
+      "beatTags": [
+        "YEAR_CARD"
+      ],
+      "startSec": 0.0,
+      "endSec": 5.448,
+      "durationSec": 5.448,
+      "voText": "Semua orang mengenal Benhil dari takjil dan gedung Sudirman. Tapi di mana bendungannya?",
+      "voWordCount": 13,
+      "onScreenCopy": [
+        {
+          "role": "mono_date",
+          "text": "12 AGUSTUS"
+        },
+        {
+          "role": "serif_year_roll",
+          "text": "1960 → 1966"
+        }
+      ],
+      "visualDirection": "Papan teal gelap diredupkan ke 35% di atas peta pudar Tanah Abang–Kali Krukut. Warm flash (+40% meluruh 12 frame) membuka layar; garis mono 12 AGUSTUS tampil di atas angka serif besar 1966 yang bergulir odometer dari 1960 selama 18 frame dengan garis tipis kiri-kanan.",
+      "cameraMove": "Slow push-in +6% zoom menuju pusat peta (2160, 3560), rotasi +0.4° (easeInOutSine)",
+      "transitionIn": "hard_cut_warm_flash",
+      "transitionOut": "crossfade_year_overlay_into_board",
+      "refStills": [
+        "01_phoenix_year_card.jpg",
+        "16_nvidia_year_card.jpg"
+      ],
+      "sfxCues": [
+        {
+          "t": 0.0,
+          "cue": "warm_flash_whoosh",
+          "file": "audio/sfx/warm-flash-whoosh.wav",
+          "levelLufs": -22
+        },
+        {
+          "t": 0.15,
+          "cue": "odometer_click_soft",
+          "file": "audio/sfx/odometer-click-soft.wav",
+          "levelLufs": -24
+        }
+      ],
+      "estimatedStartSec": 0.0,
+      "estimatedEndSec": 4.5,
+      "estimatedDurationSec": 4.5,
+      "actualFrames30fps": 163,
+      "audioFile": "audio/vo-scene-01.wav"
+    },
+    {
+      "sceneNumber": 2,
+      "id": "scene_02_kali_krukut_connect",
+      "title": "Menelusuri Aliran Kali Krukut",
+      "beatTags": [
+        "CONNECT",
+        "NAME_TAG"
+      ],
+      "startSec": 5.448,
+      "endSec": 13.409,
+      "durationSec": 7.961,
+      "voText": "Jawabannya tersembunyi di aliran Kali Krukut. Pada era Hindia Belanda, sistem pengendali banjir dibangun di bagian hilir sungai ini.",
+      "voWordCount": 19,
+      "onScreenCopy": [
+        {
+          "role": "name_tag",
+          "text": "KALI KRUKUT · JAKARTA PUSAT"
+        },
+        {
+          "role": "name_tag",
+          "text": "ERA KOLONIAL · SISTEM BANJIR"
+        },
+        {
+          "role": "name_tag",
+          "text": "POSISI HILIR · TANAH ABANG"
+        }
+      ],
+      "visualDirection": "Push-in kontinu pada peta hidrologi Kali Krukut. Pin merah menancap di hulu Kali Krukut, Karet Tengsin, lalu Bendungan Hilir seiring rute merah putus-putus menggambar aliran sungai ke selatan. Setiap titik memunculkan NAME_TAG ketik-muncul berkursor _ dan diakhiri red wobble circle 370° di BENDUNGAN HILIR.",
+      "cameraMove": "Glide kontinu mengikuti rute merah dari (1560, 2320) ke (2980, 3160) lalu settle di (2160, 3560), slow push-in +5%",
+      "transitionIn": "continuous_board_camera",
+      "transitionOut": "iris_wipe_close_14f",
+      "refStills": [
+        "02_phoenix_map_circle_tag.jpg",
+        "03_phoenix_red_route_connect.jpg",
+        "20_nvidia_map_pins.jpg"
+      ],
+      "sfxCues": [
+        {
+          "t": 7.331,
+          "cue": "pin_tap_soft",
+          "file": "audio/sfx/pin-tap-soft.wav",
+          "levelLufs": -22
+        },
+        {
+          "t": 7.451,
+          "cue": "typewriter_click_burst",
+          "file": "audio/sfx/typewriter-click-burst.wav",
+          "levelLufs": -23
+        },
+        {
+          "t": 9.169,
+          "cue": "pin_tap_soft",
+          "file": "audio/sfx/pin-tap-soft.wav",
+          "levelLufs": -22
+        },
+        {
+          "t": 9.419,
+          "cue": "string_zip",
+          "file": "audio/sfx/string-zip.wav",
+          "levelLufs": -22
+        },
+        {
+          "t": 12.028,
+          "cue": "pin_tap_soft",
+          "file": "audio/sfx/pin-tap-soft.wav",
+          "levelLufs": -21
+        },
+        {
+          "t": 12.128,
+          "cue": "marker_squeak_circle",
+          "file": "audio/sfx/marker-squeak-circle.wav",
+          "levelLufs": -21
+        }
+      ],
+      "estimatedStartSec": 4.5,
+      "estimatedEndSec": 13.5,
+      "estimatedDurationSec": 9.0,
+      "actualFrames30fps": 239,
+      "audioFile": "audio/vo-scene-02.wav"
+    },
+    {
+      "sceneNumber": 3,
+      "id": "scene_03_vintage_sepia_intertitle",
+      "title": "Kilas Balik Sepia: Bendungan Kolonial ke Pejompongan",
+      "beatTags": [
+        "VINTAGE_2D_INSERT",
+        "INTERTITLE"
+      ],
+      "startSec": 13.409,
+      "endSec": 21.222,
+      "durationSec": 7.813,
+      "voText": "Dari sistem bendungan di sisi hilir itulah namanya lahir. Memasuki era lima puluhan, kawasan ini dikenal sebagai Pejompongan.",
+      "voWordCount": 18,
+      "onScreenCopy": [
+        {
+          "role": "sepia_mono_label",
+          "text": "BENDUNGAN PENGENDALI BANJIR"
+        },
+        {
+          "role": "intertitle_headline",
+          "text": "Era 1950-an."
+        },
+        {
+          "role": "intertitle_subline",
+          "text": "PEJOMPONGAN — JAKARTA PUSAT"
+        },
+        {
+          "role": "intertitle_body",
+          "text": "Sebelum nama Benhil resmi berdiri."
+        }
+      ],
+      "visualDirection": "Iris wipe 14 frame masuk ke film bisu 2D sepia (kertas #cfc2a0→#8c7d5c, bingkai proyektor bulat, goresan vertikal, gate weave ±2 px, flicker ±6%). Menampilkan peta skematik bendungan sungai + siluet tanggul pengendali banjir dengan figur siluet minimal 2-pose. Pada 18.8s cut ke INTERTITLE hitam berbingkai ganda krem + 4 titik merah sudut, lalu iris wipe 14 frame kembali ke papan.",
+      "cameraMove": "Static gate weave ±2 px dengan slide 2D terbatas pada elemen sungai & siluet",
+      "transitionIn": "iris_wipe_open_14f",
+      "transitionOut": "iris_wipe_close_14f",
+      "refStills": [
+        "04_phoenix_sepia_insert_map.jpg",
+        "05_phoenix_silhouette_vcraft.jpg",
+        "06_phoenix_intertitle.jpg",
+        "07_phoenix_iris_wipe.jpg"
+      ],
+      "sfxCues": [
+        {
+          "t": 13.409,
+          "cue": "iris_whoosh_soft",
+          "file": "audio/sfx/iris-whoosh-soft.wav",
+          "levelLufs": -22
+        },
+        {
+          "t": 13.659,
+          "cue": "projector_rattle_loop",
+          "file": "audio/sfx/projector-rattle-loop.wav",
+          "levelLufs": -23
+        },
+        {
+          "t": 17.179,
+          "cue": "sparse_piano_note",
+          "file": "audio/sfx/sparse-piano-note.wav",
+          "levelLufs": -22
+        },
+        {
+          "t": 20.872,
+          "cue": "iris_whoosh_soft",
+          "file": "audio/sfx/iris-whoosh-soft.wav",
+          "levelLufs": -22
+        }
+      ],
+      "estimatedStartSec": 13.5,
+      "estimatedEndSec": 22.5,
+      "estimatedDurationSec": 9.0,
+      "actualFrames30fps": 234,
+      "audioFile": "audio/vo-scene-03.wav"
+    },
+    {
+      "sceneNumber": 4,
+      "id": "scene_04_pejompongan_asian_games",
+      "title": "Pejompongan & Plot Twist Kandidat Asian Games 1962",
+      "beatTags": [
+        "REVEAL_PHOTO",
+        "NAME_TAG"
+      ],
+      "startSec": 21.222,
+      "endSec": 29.335,
+      "durationSec": 8.113,
+      "voText": "Perumahan dinas era Soekarno tumbuh di sini. Tahun enam dua, kawasan ini sempat jadi kandidat Asian Games sebelum ditetapkan ke Senayan.",
+      "voWordCount": 21,
+      "onScreenCopy": [
+        {
+          "role": "exhibit",
+          "text": "EX. 01"
+        },
+        {
+          "role": "name_tag",
+          "text": "PEJOMPONGAN · ERA 1950-AN"
+        },
+        {
+          "role": "exhibit",
+          "text": "EX. 02"
+        },
+        {
+          "role": "name_tag",
+          "text": "ASIAN GAMES IV · 1962"
+        },
+        {
+          "role": "data_overlay",
+          "text": "±300 HA KANDIDAT → SENAYAN"
+        }
+      ],
+      "visualDirection": "Iris terbuka ke kuadran kiri-atas papan. Kartu arsip hitam-putih EX. 01 jatuh mendarat (10 frame easeOutCubic + contact shadow) dengan tag PEJOMPONGAN · ERA 1950-AN. Pada 25.8s whip-pan ke kanan-atas: kartu EX. 02 mendarat dengan tag ASIAN GAMES IV · 1962 dan data overlay garis putih 3 px menggambar ±300 HA KANDIDAT → SENAYAN serta benang merah menuju pin SENAYAN.",
+      "cameraMove": "Slow push-in di EX. 01 (1140, 1260), whip-pan 10f dengan motion blur ke EX. 02 (3180, 1420), slow push-in +5%",
+      "transitionIn": "iris_wipe_open_to_board",
+      "transitionOut": "whip_pan_10f",
+      "refStills": [
+        "08_phoenix_reveal_photo_pinned.jpg",
+        "09_phoenix_photo_name_tags.jpg",
+        "17_nvidia_reveal_photo_chart.jpg"
+      ],
+      "sfxCues": [
+        {
+          "t": 21.544,
+          "cue": "paper_drop_slide",
+          "file": "audio/sfx/paper-drop-slide.wav",
+          "levelLufs": -21
+        },
+        {
+          "t": 21.724,
+          "cue": "typewriter_click_burst",
+          "file": "audio/sfx/typewriter-click-burst.wav",
+          "levelLufs": -23
+        },
+        {
+          "t": 24.174,
+          "cue": "whip_whoosh",
+          "file": "audio/sfx/whip-whoosh.wav",
+          "levelLufs": -20
+        },
+        {
+          "t": 24.424,
+          "cue": "paper_drop_slide",
+          "file": "audio/sfx/paper-drop-slide.wav",
+          "levelLufs": -21
+        },
+        {
+          "t": 28.278,
+          "cue": "string_zip",
+          "file": "audio/sfx/string-zip.wav",
+          "levelLufs": -22
+        }
+      ],
+      "estimatedStartSec": 22.5,
+      "estimatedEndSec": 31.0,
+      "estimatedDurationSec": 8.5,
+      "actualFrames30fps": 243,
+      "audioFile": "audio/vo-scene-04.wav"
+    },
+    {
+      "sceneNumber": 5,
+      "id": "scene_05_sk_gubernur_1966",
+      "title": "Berkas Kunci: SK Gubernur 12 Agustus 1966",
+      "beatTags": [
+        "DOC_FOCUS",
+        "HIGHLIGHT_LINE",
+        "STAMP"
+      ],
+      "startSec": 29.335,
+      "endSec": 38.849,
+      "durationSec": 9.514,
+      "voText": "Tonggak resminya tiba pada dua belas Agustus seribu sembilan ratus enam puluh enam. Lewat Keputusan Gubernur dari pemekaran Palmerah, Kelurahan Bendungan Hilir resmi tercatat.",
+      "voWordCount": 24,
+      "onScreenCopy": [
+        {
+          "role": "exhibit",
+          "text": "EX. 03"
+        },
+        {
+          "role": "memo_header",
+          "text": "ARSIP PEMPROV DKI — REKONSTRUKSI SK"
+        },
+        {
+          "role": "memo_sub",
+          "text": "NO. Ib.3/I/1/1966 · 12 AGUSTUS 1966"
+        },
+        {
+          "role": "memo_line_1",
+          "text": "> PEMEKARAN KELURAHAN PALMERAH"
+        },
+        {
+          "role": "memo_line_2",
+          "text": "> BERDIRI: KELURAHAN BENDUNGAN HILIR"
+        },
+        {
+          "role": "memo_line_3",
+          "text": "> KECAMATAN TANAH ABANG · JAKPUS"
+        },
+        {
+          "role": "memo_line_4",
+          "text": "> LUAS WILAYAH: ± 158 HEKTARE"
+        },
+        {
+          "role": "stamp",
+          "text": "TERCATAT"
+        }
+      ],
+      "visualDirection": "Whip-pan ke kartu memo bergaris krem EX. 03 (mengisi ~68% lebar layar 9:16 agar terbaca tajam). Teks diketik 25 char/s. Garis bawah spidol merah menyentak di nomor & tanggal SK pada onset 'dua belas Agustus', lingkaran spidol merah mengitari KELURAHAN BENDUNGAN HILIR, lalu stempel merah TERCATAT (-11°) menghantam sudut kanan bawah (4f slam + 2f camera shake 6 px), dilanjutkan breathing room 1.0s.",
+      "cameraMove": "Whip-pan 10f ke EX. 03 (2160, 5360), slow push-in +7%, 2-frame camera shake (6 px) saat stempel di 40.7s",
+      "transitionIn": "whip_pan_10f",
+      "transitionOut": "glide_along_red_string_20f",
+      "refStills": [
+        "11_phoenix_doc_focus_stamp.jpg",
+        "18_nvidia_memo_underline.jpg",
+        "24_nvidia_probed_stamp.jpg"
+      ],
+      "sfxCues": [
+        {
+          "t": 29.335,
+          "cue": "whip_whoosh",
+          "file": "audio/sfx/whip-whoosh.wav",
+          "levelLufs": -20
+        },
+        {
+          "t": 29.685,
+          "cue": "typewriter_click_burst",
+          "file": "audio/sfx/typewriter-click-burst.wav",
+          "levelLufs": -23
+        },
+        {
+          "t": 30.803,
+          "cue": "marker_squeak_underline",
+          "file": "audio/sfx/marker-squeak-underline.wav",
+          "levelLufs": -21
+        },
+        {
+          "t": 36.542,
+          "cue": "marker_squeak_circle",
+          "file": "audio/sfx/marker-squeak-circle.wav",
+          "levelLufs": -21
+        },
+        {
+          "t": 37.838,
+          "cue": "stamp_thud_heavy",
+          "file": "audio/sfx/stamp-thud-heavy.wav",
+          "levelLufs": -19
+        }
+      ],
+      "estimatedStartSec": 31.0,
+      "estimatedEndSec": 42.0,
+      "estimatedDurationSec": 11.0,
+      "actualFrames30fps": 285,
+      "audioFile": "audio/vo-scene-05.wav"
+    },
+    {
+      "sceneNumber": 6,
+      "id": "scene_06_pasar_benhil_mrt",
+      "title": "Transformasi: Pasar Benhil ke Koridor Emas MRT",
+      "beatTags": [
+        "REVEAL_PHOTO",
+        "CONNECT",
+        "NAME_TAG"
+      ],
+      "startSec": 38.849,
+      "endSec": 48.38,
+      "durationSec": 9.531,
+      "voText": "Sejak tujuh puluhan, Pasar Benhil menghidupkan ruang warga. Kini, seratus lima puluh delapan hektarenya berdiri di jantung Sudirman hingga Stasiun MRT.",
+      "voWordCount": 21,
+      "onScreenCopy": [
+        {
+          "role": "exhibit",
+          "text": "EX. 04"
+        },
+        {
+          "role": "name_tag",
+          "text": "PASAR BENHIL · ERA 1970-AN"
+        },
+        {
+          "role": "exhibit",
+          "text": "EX. 05"
+        },
+        {
+          "role": "name_tag",
+          "text": "MRT BENDUNGAN HILIR · KINI"
+        },
+        {
+          "role": "data_overlay",
+          "text": "158 HA · 4 KORIDOR UTAMA"
+        }
+      ],
+      "visualDirection": "Kamera meluncur menyusuri benang merah ke EX. 04 (foto arsip klasik Pasar Benhil 1970-an, sudut belakang/atas) yang jatuh mendarat dengan tag PASAR BENHIL · ERA 1970-AN. Lalu glide ke EX. 05 (arsitektur Sudirman & Stasiun MRT) dengan data overlay putih 158 HA · 4 KORIDOR UTAMA dan benang merah terhubung ke pin Sudirman & Benhil.",
+      "cameraMove": "Glide 20f ke EX. 04 (1120, 6720), slow push-in, glide 22f ke EX. 05 (3200, 6660), slow push-in +4%",
+      "transitionIn": "glide_along_red_string_20f",
+      "transitionOut": "network_pullout_decelerate",
+      "refStills": [
+        "10_phoenix_photo_label_typeon.jpg",
+        "12_phoenix_photo_quote_card.jpg",
+        "17_nvidia_reveal_photo_chart.jpg"
+      ],
+      "sfxCues": [
+        {
+          "t": 40.549,
+          "cue": "paper_drop_slide",
+          "file": "audio/sfx/paper-drop-slide.wav",
+          "levelLufs": -21
+        },
+        {
+          "t": 43.95,
+          "cue": "paper_drop_slide",
+          "file": "audio/sfx/paper-drop-slide.wav",
+          "levelLufs": -21
+        },
+        {
+          "t": 46.137,
+          "cue": "string_zip",
+          "file": "audio/sfx/string-zip.wav",
+          "levelLufs": -22
+        }
+      ],
+      "estimatedStartSec": 42.0,
+      "estimatedEndSec": 50.0,
+      "estimatedDurationSec": 8.0,
+      "actualFrames30fps": 286,
+      "audioFile": "audio/vo-scene-06.wav"
+    },
+    {
+      "sceneNumber": 7,
+      "id": "scene_07_network_reveal",
+      "title": "Network Reveal & Closing Pin",
+      "beatTags": [
+        "NETWORK_REVEAL"
+      ],
+      "startSec": 48.38,
+      "endSec": 53.839,
+      "durationSec": 5.459,
+      "voText": "Bendungannya memang tak lagi terlihat, tetapi jejak sejarah wilayahnya hidup di arsip Jakarta Pusat.",
+      "voWordCount": 14,
+      "onScreenCopy": [
+        {
+          "role": "full_board",
+          "text": "Seluruh peta Kali Krukut, EX. 01–EX. 05, dan jejaring benang merah dalam posisi asli"
+        }
+      ],
+      "visualDirection": "Pull-out dramatis melambat (3.8s) dari EX. 05 menampilkan keseluruhan papan 4320×7680 dengan seluruh kartu, tag, stempel, dan benang merah terhubung ke pusat peta. Pada kata 'Jakarta Pusat' (54.4s), satu closing pin merah menancap tepat di titik BENDUNGAN HILIR dan shadow band langsung berhenti bergerak.",
+      "cameraMove": "Decelerating pull-out dari (3200, 6660) ke full-board overview (2160, 3840) zoom 0.25 (easeOutCubic)",
+      "transitionIn": "continuous_board_pullout",
+      "transitionOut": "dim_board_to_30_percent",
+      "refStills": [
+        "13_phoenix_network_reveal.jpg"
+      ],
+      "sfxCues": [
+        {
+          "t": 52.595,
+          "cue": "closing_pin_tap",
+          "file": "audio/sfx/pin-tap-soft.wav",
+          "levelLufs": -20
+        }
+      ],
+      "estimatedStartSec": 50.0,
+      "estimatedEndSec": 55.0,
+      "estimatedDurationSec": 5.0,
+      "actualFrames30fps": 164,
+      "audioFile": "audio/vo-scene-07.wav"
+    },
+    {
+      "sceneNumber": 8,
+      "id": "scene_08_thesis_title_glitch",
+      "title": "Tesis & Title Glitch Penutup",
+      "beatTags": [
+        "THESIS",
+        "TITLE_GLITCH"
+      ],
+      "startSec": 53.839,
+      "endSec": 60.5,
+      "durationSec": 6.661,
+      "voText": "Bendungannya hilang. Sejarahnya tercatat.",
+      "voWordCount": 4,
+      "onScreenCopy": [
+        {
+          "role": "thesis_strike",
+          "text": "BENDUNGANNYA HILANG."
+        },
+        {
+          "role": "thesis_conclusion",
+          "text": "SEJARAHNYA TERCATAT."
+        },
+        {
+          "role": "title_main",
+          "text": "BENDUNGAN HILIR"
+        },
+        {
+          "role": "title_sub",
+          "text": "ARSIP JAKPUS #01 · KANTAH JAKARTA PUSAT"
+        },
+        {
+          "role": "title_meta",
+          "text": "12 AGUSTUS 1966 · 158 HEKTARE"
+        }
+      ],
+      "visualDirection": "Papan meredup 30%. Baris mono BENDUNGANNYA HILANG. dicoret merah (6 frame) pada 55.7s, lalu serif besar SEJARAHNYA TERCATAT tampil kata-per-kata ditutup titik akhir merah (.). Di 57.6s, digital glitch 5 frame (RGB split ±12 px, 8 slice, white noise) mendarat pada judul serif kapital merah BENDUNGAN HILIR + subline ARSIP JAKPUS #01 · KANTAH JAKARTA PUSAT; tahan 1.63s lalu fade to black 18 frame (0.6s).",
+      "cameraMove": "Slow push-in halus +2% selama hold judul hingga fade to black di 60.0s",
+      "transitionIn": "dim_board_to_30_percent",
+      "transitionOut": "fade_to_black_18f",
+      "refStills": [
+        "14_phoenix_thesis_still_unsolved.jpg",
+        "15_phoenix_title_card.jpg"
+      ],
+      "sfxCues": [
+        {
+          "t": 54.752,
+          "cue": "marker_strike_through",
+          "file": "audio/sfx/marker-strike-through.wav",
+          "levelLufs": -21
+        },
+        {
+          "t": 57.798,
+          "cue": "digital_glitch_burst_and_low_boom",
+          "file": "audio/sfx/digital-glitch-boom.wav",
+          "levelLufs": -16
+        }
+      ],
+      "estimatedStartSec": 55.0,
+      "estimatedEndSec": 60.0,
+      "estimatedDurationSec": 5.0,
+      "actualFrames30fps": 200,
+      "audioFile": "audio/vo-scene-08.wav"
+    }
+  ],
+  "events": [
+    {
+      "t": 0.0,
+      "beat": "YEAR_CARD",
+      "small": "12 AGUSTUS",
+      "from": "1960",
+      "to": "1966",
+      "word": "Semua"
+    },
+    {
+      "t": 5.448,
+      "do": "cam",
+      "move": "push",
+      "to": "map_hulu_krukut",
+      "zoom": 1.45
+    },
+    {
+      "t": 7.331,
+      "do": "pin",
+      "item": "map_hulu_krukut",
+      "tag": "KALI KRUKUT · JAKARTA PUSAT",
+      "word": "Kali Krukut"
+    },
+    {
+      "t": 7.731,
+      "do": "route",
+      "from": "map_hulu_krukut",
+      "to": "map_karet_tengsin",
+      "dashed": true
+    },
+    {
+      "t": 9.169,
+      "do": "pin",
+      "item": "map_karet_tengsin",
+      "tag": "ERA KOLONIAL · SISTEM BANJIR",
+      "word": "Hindia Belanda"
+    },
+    {
+      "t": 9.569,
+      "do": "route",
+      "from": "map_karet_tengsin",
+      "to": "map_benhil",
+      "dashed": true
+    },
+    {
+      "t": 12.028,
+      "do": "pin",
+      "item": "map_benhil",
+      "tag": "POSISI HILIR · TANAH ABANG",
+      "word": "hilir"
+    },
+    {
+      "t": 12.128,
+      "do": "circle",
+      "item": "map_benhil",
+      "word": "hilir"
+    },
+    {
+      "t": 13.409,
+      "beat": "VINTAGE_2D_INSERT",
+      "label": "BENDUNGAN PENGENDALI BANJIR",
+      "irisFrames": 14,
+      "word": "sistem bendungan"
+    },
+    {
+      "t": 17.179,
+      "beat": "INTERTITLE",
+      "headline": "Era 1950-an.",
+      "sub": "PEJOMPONGAN — JAKARTA PUSAT",
+      "body": "Sebelum nama Benhil resmi berdiri.",
+      "word": "lima puluhan"
+    },
+    {
+      "t": 21.222,
+      "do": "cam",
+      "move": "iris_return",
+      "to": "ex_01_pejompongan",
+      "zoom": 0.72
+    },
+    {
+      "t": 21.544,
+      "beat": "REVEAL_PHOTO",
+      "item": "ex_01_pejompongan",
+      "word": "Perumahan dinas"
+    },
+    {
+      "t": 24.174,
+      "do": "cam",
+      "move": "whip",
+      "to": "ex_02_asian_games",
+      "zoom": 0.72
+    },
+    {
+      "t": 24.424,
+      "beat": "REVEAL_PHOTO",
+      "item": "ex_02_asian_games",
+      "word": "Tahun enam dua"
+    },
+    {
+      "t": 26.913,
+      "do": "data_overlay",
+      "item": "ex_02_asian_games",
+      "text": "±300 HA KANDIDAT → SENAYAN",
+      "word": "Asian Games"
+    },
+    {
+      "t": 28.278,
+      "do": "string",
+      "from": "ex_02_asian_games",
+      "to": "map_senayan",
+      "word": "Senayan"
+    },
+    {
+      "t": 29.335,
+      "do": "cam",
+      "move": "whip",
+      "to": "ex_03_sk_1966",
+      "zoom": 0.48
+    },
+    {
+      "t": 29.685,
+      "beat": "DOC_FOCUS",
+      "item": "ex_03_sk_1966",
+      "typeRateCps": 25
+    },
+    {
+      "t": 30.803,
+      "do": "underline",
+      "item": "ex_03_sk_1966",
+      "target": "sub",
+      "word": "dua belas Agustus"
+    },
+    {
+      "t": 36.542,
+      "do": "circle",
+      "item": "ex_03_sk_1966",
+      "line": 1,
+      "word": "Kelurahan Bendungan Hilir"
+    },
+    {
+      "t": 37.838,
+      "do": "stamp",
+      "item": "ex_03_sk_1966",
+      "text": "TERCATAT",
+      "shakePx": 6,
+      "word": "tercatat"
+    },
+    {
+      "t": 38.849,
+      "do": "cam",
+      "move": "glide",
+      "to": "ex_04_pasar_benhil",
+      "zoom": 0.72
+    },
+    {
+      "t": 40.549,
+      "beat": "REVEAL_PHOTO",
+      "item": "ex_04_pasar_benhil",
+      "word": "Pasar Benhil"
+    },
+    {
+      "t": 43.232,
+      "do": "cam",
+      "move": "glide",
+      "to": "ex_05_mrt_sudirman",
+      "zoom": 0.72
+    },
+    {
+      "t": 43.95,
+      "beat": "REVEAL_PHOTO",
+      "item": "ex_05_mrt_sudirman",
+      "word": "seratus lima puluh delapan"
+    },
+    {
+      "t": 44.933,
+      "do": "data_overlay",
+      "item": "ex_05_mrt_sudirman",
+      "text": "158 HA · 4 KORIDOR UTAMA",
+      "word": "hektarenya"
+    },
+    {
+      "t": 46.137,
+      "do": "string",
+      "from": "ex_05_mrt_sudirman",
+      "to": "map_sudirman",
+      "word": "Sudirman"
+    },
+    {
+      "t": 48.38,
+      "beat": "NETWORK_REVEAL",
+      "pulloutSec": 3.8
+    },
+    {
+      "t": 52.595,
+      "do": "closing_pin",
+      "item": "map_benhil",
+      "freezeShadowBand": true,
+      "word": "Jakarta Pusat"
+    },
+    {
+      "t": 53.839,
+      "beat": "THESIS",
+      "strike": "BENDUNGANNYA HILANG.",
+      "strikeT": 54.752,
+      "line": "SEJARAHNYA TERCATAT",
+      "redDotT": 57.348,
+      "word": "hilang"
+    },
+    {
+      "t": 57.798,
+      "beat": "TITLE_GLITCH",
+      "glitchFrames": 5,
+      "title": "BENDUNGAN HILIR",
+      "sub": "ARSIP JAKPUS #01 · KANTAH JAKARTA PUSAT",
+      "meta": "12 AGUSTUS 1966 · 158 HEKTARE",
+      "fadeOutSec": 0.6
+    }
+  ],
+  "audioPlan": {
+    "masterLufs": -14,
+    "truePeakMaxDbTp": -1.0,
+    "codec": "AAC 192 kbps",
+    "musicBed": {
+      "style": "Low tense documentary drone/pulse, sub-bass swell, sparse piano",
+      "baseLufs": -26,
+      "duckUnderVoDb": -4,
+      "riseAtSec": 48.38,
+      "silenceCutBeforeTitleSec": 57.548,
+      "titleBoomAtSec": 57.798
+    },
+    "sfxLevelRangeLufs": [
+      -24,
+      -20
+    ],
+    "verifiedMasterLufs": -14.0,
+    "verifiedTruePeakDbTp": -1.72
+  },
+  "actualDuration": 60.5,
+  "audioManifest": "audio/audio-manifest.json",
+  "masterAudio": "audio/master-mix.wav",
+  "masterAudioAac": "audio/master-mix.m4a",
+  "musicBedAudio": "audio/music-bed.wav"
+}

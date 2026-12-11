@@ -1,4 +1,4 @@
-export type AgentStatus = 'idle' | 'coding' | 'reading' | 'alert';
+export type AgentStatus = 'idle' | 'working' | 'waiting_approval' | 'done';
 
 export type LogLevel = 'info' | 'cmd' | 'success' | 'warn' | 'error';
 

@@ -1,0 +1,50 @@
+{
+  "name": "evidence-board",
+  "version": 1,
+  "refs": [
+    {
+      "file": "C:\\Users\\bpnta\\Downloads\\3D-Styles-Pack\\3D-Styles-Pack\\documentary-evidence-board\\GEMINI_NEON_SKILL.md",
+      "from": "3D-Styles-Pack / Documentary Evidence Board"
+    }
+  ],
+  "assets": [
+    {
+      "id": "ex01-pejompongan",
+      "type": "svg",
+      "source": ["2d/ex01-pejompongan/source.svg"],
+      "outputs": ["2d/ex01-pejompongan/source.svg"],
+      "size@1080": [1200, 820]
+    },
+    {
+      "id": "ex02-asian-games",
+      "type": "svg",
+      "source": ["2d/ex02-asian-games/source.svg"],
+      "outputs": ["2d/ex02-asian-games/source.svg"],
+      "size@1080": [1200, 820]
+    },
+    {
+      "id": "ex04-pasar-benhil",
+      "type": "svg",
+      "source": ["2d/ex04-pasar-benhil/source.svg"],
+      "outputs": ["2d/ex04-pasar-benhil/source.svg"],
+      "size@1080": [1200, 820]
+    },
+    {
+      "id": "ex05-mrt-sudirman",
+      "type": "svg",
+      "source": ["2d/ex05-mrt-sudirman/source.svg"],
+      "outputs": ["2d/ex05-mrt-sudirman/source.svg"],
+      "size@1080": [1200, 820]
+    },
+    {
+      "id": "pin-red",
+      "type": "svg",
+      "source": ["2d/pin-red/source.svg"],
+      "outputs": ["2d/pin-red/source.svg"],
+      "size@1080": [64, 64]
+    }
+  ],
+  "credits": [
+    { "what": "Source Serif 4, IBM Plex Mono, Barlow Condensed", "from": "Google Fonts", "licence": "OFL" }
+  ]
+}

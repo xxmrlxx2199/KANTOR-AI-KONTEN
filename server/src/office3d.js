@@ -1,47 +1,50 @@
 const ROOM_DEFS = [
   {
-    id: 'web-command-center',
-    name: 'Web Command Center',
-    color: '#6a55c9',
+    id: 'kepala-studio',
+    name: 'Kepala Studio',
+    color: '#6366f1',
     agents: [
-      { key: 'ketua', name: 'Agent 1 Fitur', label: 'Agent 1 Fitur · Web CC', role: 'Web CC · Fitur', kind: 'ketua', match: null },
-      { key: 'wcc-security', name: 'Agent 2 Security', label: 'Agent 2 Security · Web CC', role: 'Web CC · Security', kind: 'tim', match: /security|audit|auth|token|xss|csrf/i },
+      { key: 'kepala-studio', name: 'Kepala Studio', label: 'Kepala Studio · Orchestrator', role: 'Orchestrator Studio', kind: 'ketua', match: null },
     ],
   },
   {
-    id: 'jarvis-ai',
-    name: 'Jarvis AI',
-    color: '#3f6fd1',
+    id: 'konsep-sutradara',
+    name: 'Produser & Sutradara',
+    color: '#8b5cf6',
     agents: [
-      { key: 'jarvis-core', name: 'Agent Jarvis', label: 'Agent Jarvis · Jarvis AI', role: 'Jarvis · AI Core', kind: 'tim', match: null },
-      { key: 'jarvis-fitur', name: 'Agent 2 Fitur', label: 'Agent 2 Fitur · Jarvis AI', role: 'Jarvis · Fitur', kind: 'tim', match: /fitur|feature|otomasi|ui|dashboard/i },
-      { key: 'jarvis-security', name: 'Agent 3 Security', label: 'Agent 3 Security · Jarvis AI', role: 'Jarvis · Security', kind: 'tim', match: /security|audit|guard|safety/i },
+      { key: 'konsep-sutradara', name: 'Produser & Sutradara', label: 'Sutradara · 3 Konsep', role: 'Brief & 3 Konsep', kind: 'tim', match: /brief|konsep|ide|hook/i },
     ],
   },
   {
-    id: 'extension-repost',
-    name: 'Extension Repost',
-    color: '#2f9a6d',
+    id: 'penulis-naskah',
+    name: 'Penulis Naskah',
+    color: '#10b981',
     agents: [
-      { key: 'ext-core', name: 'Agent 1 Ext', label: 'Agent 1 Ext · Extension', role: 'Extension · MV3', kind: 'tim', match: null },
-      { key: 'ext-publisher', name: 'Agent 2 Pub', label: 'Agent 2 Pub · Extension', role: 'Extension · Publisher', kind: 'tim', match: /publish|repost|store|upload|sosmed/i },
-      { key: 'ext-security', name: 'Agent 3 Sec', label: 'Agent 3 Sec · Extension', role: 'Extension · Security', kind: 'tim', match: /security|audit|csp|permission|manifest/i },
+      { key: 'penulis-naskah', name: 'Penulis Naskah', label: 'Penulis · Storyboard', role: 'Naskah & Storyboard', kind: 'tim', match: /naskah|script|storyboard|scene/i },
     ],
   },
   {
-    id: 'vr-project',
-    name: 'VR Project',
-    color: '#d9772f',
+    id: 'sound-engineer',
+    name: 'Sound Engineer',
+    color: '#f59e0b',
     agents: [
-      { key: 'vr-dev', name: 'Agent 1 VR', label: 'Agent 1 VR · VR Project', role: 'VR · WebXR Dev', kind: 'tim', match: null },
+      { key: 'sound-engineer', name: 'Sound Engineer', label: 'Sound · VO & SFX', role: 'Gemini TTS & SFX', kind: 'tim', match: /vo|voiceover|tts|sfx|audio/i },
     ],
   },
   {
-    id: 'tools-on-off-skill',
-    name: 'Tools On Off Skill',
-    color: '#c2417a',
+    id: 'animator-render',
+    name: 'Animator & Render',
+    color: '#ec4899',
     agents: [
-      { key: 'tools-skill', name: 'Skill Manager', label: 'Skill Manager · Tools', role: 'Tools · Skill Switch', kind: 'tim', match: null },
+      { key: 'animator-render', name: 'Animator & Render', label: 'Animator · Motlab MP4', role: 'Motlab & Render MP4', kind: 'tim', match: /animasi|motlab|render|mp4/i },
+    ],
+  },
+  {
+    id: 'editor-revisi',
+    name: 'Editor Revisi',
+    color: '#06b6d4',
+    agents: [
+      { key: 'editor-revisi', name: 'Editor Revisi', label: 'Editor · Revisi Chat', role: 'Revisi & Re-render', kind: 'tim', match: /revisi|perbaiki|ubah/i },
     ],
   },
 ];
@@ -54,7 +57,7 @@ export function getOfficePageConfig() {
   const teamCfg = allAgents.slice(1);
 
   return {
-    title: 'Kantor AI (5 Ruangan · 10 Agent)',
+    title: 'AI Video Motion Studio (6 Meja Kru)',
     ketua: ketuaCfg.name,
     team: teamCfg.map((a) => a.name),
     rooms: ROOM_DEFS.map((r) => ({
@@ -78,8 +81,8 @@ export function getOfficePageConfig() {
 }
 
 function toActivity(status) {
-  if (status === 'coding') return 'coding';
-  if (status === 'reading') return 'reading';
+  if (status === 'working' || status === 'coding') return 'coding';
+  if (status === 'waiting_approval' || status === 'reading') return 'reading';
   return null;
 }
 
@@ -151,7 +154,7 @@ export function buildOffice3dState(projectStore) {
           last: lastLogs,
           tools: p.recentLogs?.length || 0,
           tokens: 0,
-          waiting_on: projects.filter((pr) => pr.id !== 'web-command-center' && (pr.status !== 'idle' || pr.activeRun)).length,
+          waiting_on: projects.filter((pr) => pr.id !== 'kepala-studio' && (pr.status === 'working' || pr.status === 'waiting_approval' || pr.activeRun)).length,
           other_sessions: 0,
           sessions: 1,
           todos: {

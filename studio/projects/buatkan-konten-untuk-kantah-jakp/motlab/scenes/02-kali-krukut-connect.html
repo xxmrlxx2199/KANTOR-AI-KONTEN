@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Scene 02 — CONNECT + NAME_TAG: Aliran Kali Krukut</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; display: grid; place-items: center; overflow: hidden; }
+  canvas { display: block; width: min(100vw, 100vh * 9 / 16); aspect-ratio: 9 / 16; }
+</style></head><body><canvas id="c"></canvas>
+<script type="module">
+  import { mountScene, T } from './evidence-board-engine.js';
+  mountScene(1, [
+    { name: 'pin_hulu_krukut', gt: T.pinHulu },
+    { name: 'route_hulu_karet', gt: T.routeHuluToKaret },
+    { name: 'pin_karet_tengsin', gt: T.pinKaret },
+    { name: 'route_karet_benhil', gt: T.routeKaretToBenhil },
+    { name: 'pin_benhil', gt: T.pinBenhil },
+    { name: 'circle_benhil', gt: T.circleBenhil },
+  ]);
+</script></body></html>

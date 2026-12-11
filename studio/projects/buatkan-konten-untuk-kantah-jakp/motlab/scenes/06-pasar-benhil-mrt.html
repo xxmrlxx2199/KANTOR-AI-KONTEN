@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Scene 06 — REVEAL_PHOTO + CONNECT: Pasar Benhil &amp; MRT Sudirman</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; display: grid; place-items: center; overflow: hidden; }
+  canvas { display: block; width: min(100vw, 100vh * 9 / 16); aspect-ratio: 9 / 16; }
+</style></head><body><canvas id="c"></canvas>
+<script type="module">
+  import { mountScene, T } from './evidence-board-engine.js';
+  mountScene(5, [
+    { name: 'glide_to_ex04', gt: T.glideToEx04Start },
+    { name: 'drop_ex04_pasar_benhil', gt: T.dropEx04 },
+    { name: 'glide_to_ex05', gt: T.glideToEx05Start },
+    { name: 'drop_ex05_mrt_sudirman', gt: T.dropEx05 },
+    { name: 'overlay_158ha_koridor', gt: T.overlayEx05 },
+    { name: 'string_to_sudirman', gt: T.stringEx05Sudirman },
+  ]);
+</script></body></html>

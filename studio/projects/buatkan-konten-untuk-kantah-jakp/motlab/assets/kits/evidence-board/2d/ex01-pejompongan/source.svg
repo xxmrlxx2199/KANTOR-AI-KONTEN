@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="1200" height="820">
+  <defs>
+    <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9e998c"/>
+      <stop offset="55%" stop-color="#cbc5b5"/>
+      <stop offset="100%" stop-color="#dfd9c9"/>
+    </linearGradient>
+    <linearGradient id="road1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6b675f"/>
+      <stop offset="100%" stop-color="#2c2a26"/>
+    </linearGradient>
+    <linearGradient id="vig1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141310" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#141310" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#141310" stop-opacity="0.45"/>
+    </linearGradient>
+    <pattern id="grain1" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="none"/>
+      <circle cx="2" cy="3" r="0.7" fill="#181612" opacity="0.14"/>
+      <circle cx="6" cy="1" r="0.6" fill="#fff8e8" opacity="0.1"/>
+      <circle cx="5" cy="6" r="0.8" fill="#181612" opacity="0.12"/>
+    </pattern>
+  </defs>
+  <!-- Archival sky -->
+  <rect width="1200" height="820" fill="url(#sky1)"/>
+  <!-- Soft archival clouds -->
+  <g fill="#e5dfd0" opacity="0.45">
+    <ellipse cx="260" cy="145" rx="190" ry="38"/>
+    <ellipse cx="420" cy="130" rx="140" ry="32"/>
+    <ellipse cx="890" cy="175" rx="220" ry="42"/>
+    <ellipse cx="760" cy="160" rx="130" ry="26"/>
+  </g>
+  <!-- Distant 1950s tree line & Jakarta horizon -->
+  <path d="M0,455 Q90,395 190,430 Q300,375 430,420 Q560,385 690,425 Q830,370 980,415 Q1100,390 1200,430 L1200,560 L0,560 Z" fill="#545149"/>
+  <path d="M0,480 Q130,435 280,468 Q450,428 620,470 Q810,432 1020,465 L1200,455 L1200,580 L0,580 Z" fill="#3b3933"/>
+  <!-- Utility poles & power lines (1950s Pejompongan streetscape) -->
+  <g stroke="#2a2824" stroke-width="2.2" opacity="0.7">
+    <line x1="210" y1="220" x2="210" y2="540" stroke-width="5"/>
+    <line x1="186" y1="242" x2="234" y2="242" stroke-width="4"/>
+    <line x1="590" y1="275" x2="590" y2="520" stroke-width="3.5"/>
+    <line x1="572" y1="292" x2="608" y2="292" stroke-width="3"/>
+    <line x1="940" y1="245" x2="940" y2="535" stroke-width="4.5"/>
+    <line x1="918" y1="266" x2="962" y2="266" stroke-width="3.5"/>
+    <path d="M0,210 Q105,255 210,242 Q400,305 590,292 Q765,302 940,266 Q1070,285 1200,250" fill="none"/>
+    <path d="M0,226 Q105,270 210,256 Q400,318 590,304 Q765,314 940,280 Q1070,298 1200,264" fill="none" stroke-width="1.4"/>
+  </g>
+  <!-- Left Tropical Modernist / Jengki 1950s Civil-Servant House -->
+  <g>
+    <!-- Main structure -->
+    <polygon points="65,370 430,398 430,590 65,610" fill="#c9c3b4" stroke="#24221e" stroke-width="2.5"/>
+    <!-- Angled Jengki veranda wall -->
+    <polygon points="40,425 220,432 200,598 55,606" fill="#a8a294" stroke="#24221e" stroke-width="2"/>
+    <!-- Pitched tiled roof -->
+    <polygon points="35,382 245,292 462,386 435,402 65,385" fill="#2c2a25" stroke="#181612" stroke-width="2.5"/>
+    <polygon points="245,292 462,386 430,398 245,320" fill="#1e1c18"/>
+    <!-- Roof fascia highlight -->
+    <line x1="38" y1="382" x2="460" y2="386" stroke="#ded8c8" stroke-width="3.5"/>
+    <!-- Sun-shading louvers & windows -->
+    <rect x="242" y="438" width="150" height="72" fill="#23211d"/>
+    <g stroke="#d5cfc0" stroke-width="2.5">
+      <line x1="272" y1="438" x2="272" y2="510"/>
+      <line x1="302" y1="438" x2="302" y2="510"/>
+      <line x1="332" y1="438" x2="332" y2="510"/>
+      <line x1="362" y1="438" x2="362" y2="510"/>
+      <line x1="242" y1="474" x2="392" y2="474" stroke-width="2"/>
+    </g>
+    <!-- Porch columns & shadow -->
+    <rect x="78" y="435" width="128" height="158" fill="#1b1916" opacity="0.82"/>
+    <rect x="92" y="432" width="12" height="164" fill="#dcd6c7"/>
+    <rect x="192" y="434" width="12" height="160" fill="#d0cab9"/>
+    <!-- Concrete ventilation blocks (roster) -->
+    <g fill="#2b2823" opacity="0.85">
+      <rect x="248" y="528" width="18" height="18"/><rect x="272" y="528" width="18" height="18"/>
+      <rect x="296" y="528" width="18" height="18"/><rect x="320" y="528" width="18" height="18"/>
+      <rect x="248" y="552" width="18" height="18"/><rect x="272" y="552" width="18" height="18"/>
+      <rect x="296" y="552" width="18" height="18"/><rect x="320" y="552" width="18" height="18"/>
+    </g>
+    <!-- Low stone perimeter wall -->
+    <polygon points="0,582 475,556 475,612 0,655" fill="#8b8578" stroke="#24221e" stroke-width="2"/>
+    <line x1="0" y1="582" x2="475" y2="556" stroke="#ded8c9" stroke-width="4"/>
+  </g>
+  <!-- Mid-ground row of civil-servant houses receding in perspective -->
+  <g>
+    <polygon points="485,436 695,452 695,565 485,574" fill="#b7b1a3" stroke="#262420" stroke-width="2"/>
+    <polygon points="468,442 585,385 712,448 695,456 485,445" fill="#32302b"/>
+    <rect x="520" y="472" width="66" height="44" fill="#23211d"/>
+    <rect x="610" y="476" width="54" height="42" fill="#23211d"/>
+    <polygon points="730,418 1110,382 1110,592 730,572" fill="#beb8a9" stroke="#24221e" stroke-width="2.5"/>
+    <polygon points="712,424 918,315 1142,374 1112,388 730,425" fill="#25231f"/>
+    <line x1="714" y1="424" x2="1140" y2="375" stroke="#dcd6c7" stroke-width="3"/>
+    <!-- Right house porch & louvers -->
+    <rect x="765" y="448" width="120" height="72" fill="#1f1d19"/>
+    <g stroke="#d2ccbc" stroke-width="2.5">
+      <line x1="795" y1="448" x2="795" y2="520"/>
+      <line x1="825" y1="448" x2="825" y2="520"/>
+      <line x1="855" y1="448" x2="855" y2="520"/>
+    </g>
+    <rect x="920" y="432" width="148" height="145" fill="#191714" opacity="0.86"/>
+    <rect x="935" y="432" width="14" height="145" fill="#d7d1c1"/>
+    <rect x="1044" y="432" width="14" height="145" fill="#ccc6b6"/>
+    <polygon points="705,552 1200,576 1200,636 705,595" fill="#7c776b" stroke="#24221e" stroke-width="2"/>
+  </g>
+  <!-- Tropical shady Angsana / Rain trees framing left and right -->
+  <g fill="#1d1c18">
+    <path d="M-20,0 L280,0 Q235,85 160,122 Q205,175 110,220 Q135,280 42,295 L-20,300 Z" opacity="0.92"/>
+    <path d="M980,0 L1220,0 L1220,335 Q1135,310 1075,260 Q990,235 1020,165 Q940,125 980,0 Z" opacity="0.9"/>
+    <path d="M1080,295 L1106,295 L1122,605 L1068,605 Z" fill="#24221e"/>
+    <path d="M620,355 Q665,305 735,320 Q785,285 835,342 Q780,385 710,378 Q655,392 620,355 Z" fill="#2f2d28" opacity="0.88"/>
+  </g>
+  <!-- Perspective asphalt residential street & drainage gutter -->
+  <polygon points="475,556 705,552 1200,685 1200,820 0,820 0,685" fill="url(#road1)"/>
+  <polygon points="495,556 685,552 965,820 215,820" fill="#4f4c45" opacity="0.65"/>
+  <!-- Cast tree shadows across street -->
+  <g fill="#161512" opacity="0.42">
+    <ellipse cx="320" cy="705" rx="220" ry="34" transform="rotate(-7 320 705)"/>
+    <ellipse cx="920" cy="740" rx="240" ry="40" transform="rotate(6 920 740)"/>
+    <ellipse cx="600" cy="635" rx="140" ry="18"/>
+  </g>
+  <!-- Distant vintage sedan silhouette (rear view, tiny, archival scale) -->
+  <g transform="translate(555,542) scale(0.85)" fill="#1d1b18">
+    <path d="M12,26 L22,8 Q48,4 74,8 L84,26 Z"/>
+    <rect x="4" y="24" width="88" height="22" rx="6"/>
+    <rect x="24" y="11" width="48" height="12" rx="2" fill="#8b8577" opacity="0.7"/>
+    <circle cx="18" cy="48" r="7"/><circle cx="78" cy="48" r="7"/>
+  </g>
+  <!-- Archival scratches, grain & vignette -->
+  <g stroke="#ece6d6" opacity="0.18" stroke-width="1.2">
+    <line x1="184" y1="0" x2="180" y2="820"/>
+    <line x1="842" y1="0" x2="846" y2="820" opacity="0.14"/>
+  </g>
+  <rect width="1200" height="820" fill="url(#grain1)"/>
+  <rect width="1200" height="820" fill="url(#vig1)"/>
+</svg>

@@ -2,7 +2,10 @@ import { spawn } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { appendProjectLog } from './projects.js';
+import { appendProjectLog, STUDIO_ROOT } from './projects.js';
+import { getStudioStyleById } from './styles.js';
+
+const WORKSPACE_ROOT = 'C:\\KANTOR AI';
 
 function resolveAgyBinary() {
   if (process.env.AGY_CMD) return process.env.AGY_CMD;
@@ -27,21 +30,40 @@ function resolveAgyBinary() {
   return 'agy';
 }
 
-const READ_PROMPT_REGEX =
-  /\b(audit|review|read|baca|cek|check|inspect|research|cari|jelaskan|explain|status|list)\b/i;
+const APPROVAL_REGEX =
+  /(3\s*(opsi|alternatif)\s*konsep|pilih\s*konsep|menunggu\s*(persetujuan|pilihan|acc|review)|waiting\s*approval|konsep\s*a.*konsep\s*b)/i;
 
-/**
- * Infer whether a prompt is primarily reading/auditing or coding/editing.
- * @param {string} prompt
- * @returns {'reading'|'coding'}
- */
-function inferCommandStatus(prompt) {
-  return READ_PROMPT_REGEX.test(prompt) ? 'reading' : 'coding';
+function formatTimeShort(iso) {
+  const d = iso ? new Date(iso) : new Date();
+  return d.toLocaleTimeString('id-ID', {
+    hour12: false,
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+  });
+}
+
+function buildStudioPrompt(project, userPrompt, styleObj = null) {
+  const parts = [
+    `[Konteks Skill: video-motion-studio]`,
+    `Baca dan ikuti ".agents/skills/video-motion-studio/SKILL.md" serta peranmu di "${project.skillAgentFile}".`,
+    `Peran aktif: ${project.name} (${project.divisionName}) — ${project.role}.`,
+    `Workspace produksi: "${STUDIO_ROOT}".`,
+  ];
+  if (styleObj) {
+    parts.push(
+      `[Gaya Visual 3D: ${styleObj.name}]`,
+      `Baca dan ikuti panduan style di "${styleObj.docPath}" beserta referensi di "${path.join(styleObj.folderPath, 'refs')}".`
+    );
+  }
+  const cleanUserPrompt = String(userPrompt || '').replace(/\r?\n+/g, ' ').trim();
+  parts.push(`TUGAS WAJIB SEKARANG (kerjakan langsung, tulis file hasilnya ke disk, jangan hanya menyapa): ${cleanUserPrompt}`);
+  return parts.join(' ');
 }
 
 /**
- * Create a command runner that executes prompts in project directories
- * and streams stdout/stderr logs over WebSocket.
+ * Create a command runner that executes studio prompts in C:\KANTOR AI
+ * with video-motion-studio skill context and streams logs over WebSocket.
  * @param {Map<string, object>} projectStore
  * @param {(payload: object) => void} broadcast
  */
@@ -49,36 +71,67 @@ export function createCommandRunner(projectStore, broadcast) {
   const activeProcesses = new Map();
 
   function emitLog(project, runId, stream, text) {
+    const timestamp = new Date().toISOString();
     const entry = {
       runId,
       stream,
       text,
-      timestamp: new Date().toISOString(),
+      timestamp,
     };
     appendProjectLog(project, entry);
+
     broadcast({
       type: 'command:log',
       projectId: project.id,
       ...entry,
     });
+
+    broadcast({
+      type: 'agent_log',
+      agentId: project.id,
+      log: {
+        id: `${runId}-${project.recentLogs.length}`,
+        timestamp: formatTimeShort(timestamp),
+        level: stream === 'stderr' ? 'error' : stream === 'system' ? 'info' : 'success',
+        message: text,
+      },
+    });
   }
 
-  function finishRun(project, runId, exitCode, errorMessage = null) {
+  function finishRun(project, runId, exitCode, errorMessage = null, outputTail = '') {
     const active = activeProcesses.get(project.id);
     const startedAt = active?.startedAt ?? Date.now();
     const agentKey = project.activeRun?.agentKey ?? null;
+    const promptText = project.activeRun?.prompt ?? '';
     activeProcesses.delete(project.id);
 
+    const needsApproval =
+      !errorMessage &&
+      (!exitCode || exitCode === 0) &&
+      (APPROVAL_REGEX.test(outputTail) || APPROVAL_REGEX.test(promptText));
+
     project.activeRun = null;
-    project.status = 'idle';
     project.lastRunExitCode = exitCode ?? 0;
     project.lastRunError = errorMessage;
-    project.statusReason = errorMessage
-      ? `Gagal: ${errorMessage}`
-      : (exitCode && exitCode !== 0)
-        ? `Gagal (kode ${exitCode})`
-        : 'Selesai · Aman';
     project.lastActivityAt = new Date().toISOString();
+
+    if (errorMessage) {
+      project.status = 'idle';
+      project.speechBubble = undefined;
+      project.statusReason = `Gagal: ${errorMessage}`;
+    } else if (exitCode && exitCode !== 0) {
+      project.status = 'idle';
+      project.speechBubble = undefined;
+      project.statusReason = `Gagal (kode ${exitCode})`;
+    } else if (needsApproval) {
+      project.status = 'waiting_approval';
+      project.speechBubble = 'Pilih Konsep / ACC!';
+      project.statusReason = 'Menunggu pilihan konsep atau persetujuan user';
+    } else {
+      project.status = 'done';
+      project.speechBubble = 'Selesai!';
+      project.statusReason = 'Selesai · Siap direview';
+    }
 
     broadcast({
       type: 'command:end',
@@ -96,33 +149,40 @@ export function createCommandRunner(projectStore, broadcast) {
       projectId: project.id,
       status: project.status,
       statusReason: project.statusReason,
+      speechBubble: project.speechBubble,
       lastActivityAt: project.lastActivityAt,
+    });
+
+    broadcast({
+      type: 'agent_update',
+      agentId: project.id,
+      status: project.status,
+      statusText: project.statusReason,
+      speechBubble: project.speechBubble,
     });
   }
 
   /**
-   * Start a command for a project.
+   * Start a command for a studio crew desk.
    * @param {string} projectId
    * @param {string} prompt
    * @param {string|null} [agentKey]
+   * @param {string|null} [styleId]
    */
-  function runCommand(projectId, prompt, agentKey = null) {
+  function runCommand(projectId, prompt, agentKey = null, styleId = null) {
     const project = projectStore.get(projectId);
     if (!project) {
-      return { ok: false, statusCode: 404, error: `Unknown projectId: ${projectId}` };
+      return { ok: false, statusCode: 404, error: `Unknown crew desk: ${projectId}` };
     }
     if (!project.exists) {
-      return {
-        ok: false,
-        statusCode: 400,
-        error: `Project directory does not exist: ${project.path}`,
-      };
+      fs.mkdirSync(project.path, { recursive: true });
+      project.exists = fs.existsSync(project.path);
     }
     if (activeProcesses.has(projectId)) {
       return {
         ok: false,
         statusCode: 409,
-        error: `A command is already running for project: ${projectId}`,
+        error: `Kru ${project.name} sedang mengerjakan tugas lain`,
       };
     }
 
@@ -134,32 +194,35 @@ export function createCommandRunner(projectStore, broadcast) {
 
     const runId = crypto.randomUUID();
     const startedAtIso = new Date().toISOString();
-    const activeStatus = inferCommandStatus(prompt);
     const cliBin = isShellCmd ? 'shell' : resolveAgyBinary();
-    const isReadOnly = activeStatus === 'reading';
-    const args = ['--add-dir', project.path];
-    if (isReadOnly) {
-      args.push('--sandbox', '--dangerously-skip-permissions');
-    } else if (process.env.AGY_HEADLESS_PERMS !== 'manual') {
+    const styleObj = isShellCmd ? null : getStudioStyleById(styleId);
+    const fullPrompt = isShellCmd ? prompt : buildStudioPrompt(project, prompt, styleObj);
+
+    const args = ['--add-dir', WORKSPACE_ROOT, '--add-dir', STUDIO_ROOT];
+    if (styleObj) {
+      args.push('--add-dir', styleObj.folderPath);
+    }
+    if (process.env.AGY_HEADLESS_PERMS !== 'manual') {
       args.push('--dangerously-skip-permissions');
     }
-    args.push('--print', prompt);
+    args.push('--print', fullPrompt);
 
     project.activeRun = {
       runId,
       prompt,
-      agentKey,
+      agentKey: agentKey || project.id,
       startedAt: startedAtIso,
       command: cliBin,
     };
-    project.status = activeStatus;
-    project.statusReason = `Running: ${prompt.slice(0, 80)}`;
+    project.status = 'working';
+    project.speechBubble = undefined;
+    project.statusReason = `Mengerjakan: ${prompt.slice(0, 80)}`;
     project.lastActivityAt = startedAtIso;
 
     broadcast({
       type: 'command:start',
       projectId: project.id,
-      agentKey,
+      agentKey: project.activeRun.agentKey,
       runId,
       prompt,
       command: cliBin,
@@ -174,45 +237,59 @@ export function createCommandRunner(projectStore, broadcast) {
       lastActivityAt: project.lastActivityAt,
     });
 
+    broadcast({
+      type: 'agent_update',
+      agentId: project.id,
+      status: project.status,
+      statusText: project.statusReason,
+    });
+
     emitLog(
       project,
       runId,
       'system',
       isShellCmd
-        ? `Menjalankan shell: ${shellCommand}`
-        : `Menjalankan: ${cliBin} --print (${isReadOnly ? 'read-only sandbox' : 'workspace edit'})`
+        ? `Menjalankan shell studio: ${shellCommand}`
+        : `Menjalankan ${project.name} dengan skill video-motion-studio...`
     );
 
     const isWin = process.platform === 'win32';
+    const workDir = fs.existsSync(WORKSPACE_ROOT) ? WORKSPACE_ROOT : project.path;
     let child;
     if (isShellCmd) {
       child = spawn(shellCommand, {
-        cwd: project.path,
+        cwd: fs.existsSync(project.path) ? project.path : workDir,
+        shell: true,
+        windowsHide: true,
+        env: process.env,
+      });
+    } else if (isWin && !cliBin.toLowerCase().endsWith('.exe')) {
+      const spawnArgs = args.map((arg) => `"${String(arg).replace(/"/g, '\\"')}"`);
+      const spawnTarget = cliBin.includes(' ') ? `"${cliBin}"` : cliBin;
+      child = spawn(spawnTarget, spawnArgs, {
+        cwd: workDir,
         shell: true,
         windowsHide: true,
         env: process.env,
       });
     } else {
-      const spawnArgs = isWin
-        ? args.map((arg) => `"${String(arg).replace(/"/g, '\\"')}"`)
-        : args;
-
-      const spawnTarget = isWin && cliBin.includes(' ') ? `"${cliBin}"` : cliBin;
-
-      child = spawn(spawnTarget, spawnArgs, {
-        cwd: project.path,
-        shell: isWin,
+      child = spawn(cliBin, args, {
+        cwd: workDir,
+        shell: false,
         windowsHide: true,
         env: process.env,
       });
     }
 
     activeProcesses.set(projectId, { child, runId, startedAt: Date.now() });
+    let outputTail = '';
 
     const streamLines = (streamName, readable) => {
       let buffer = '';
       readable.on('data', (chunk) => {
-        buffer += chunk.toString();
+        const str = chunk.toString();
+        outputTail = (outputTail + str).slice(-2000);
+        buffer += str;
         const lines = buffer.split(/\r?\n/);
         buffer = lines.pop() ?? '';
         for (const line of lines) {
@@ -231,13 +308,8 @@ export function createCommandRunner(projectStore, broadcast) {
     child.on('error', (err) => {
       if (finalized) return;
       finalized = true;
-      emitLog(
-        project,
-        runId,
-        'stderr',
-        `Failed to spawn "${cliBin}": ${err.message}`
-      );
-      finishRun(project, runId, 1, err.message);
+      emitLog(project, runId, 'stderr', `Gagal menjalankan "${cliBin}": ${err.message}`);
+      finishRun(project, runId, 1, err.message, outputTail);
     });
 
     child.on('close', (code) => {
@@ -247,7 +319,7 @@ export function createCommandRunner(projectStore, broadcast) {
       if (exitCode !== 0) {
         emitLog(project, runId, 'stderr', `Proses keluar dengan kode ${exitCode}`);
       }
-      finishRun(project, runId, exitCode);
+      finishRun(project, runId, exitCode, null, outputTail);
     });
 
     return {
@@ -263,7 +335,7 @@ export function createCommandRunner(projectStore, broadcast) {
   function stopCommand(projectId) {
     const active = activeProcesses.get(projectId);
     if (!active) {
-      return { ok: false, statusCode: 404, error: `No active command for ${projectId}` };
+      return { ok: false, statusCode: 404, error: `Tidak ada proses aktif untuk ${projectId}` };
     }
     active.child.kill();
     return { ok: true, statusCode: 200, projectId, runId: active.runId };

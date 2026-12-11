@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Scene 04 — REVEAL_PHOTO: Pejompongan &amp; Asian Games 1962</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; display: grid; place-items: center; overflow: hidden; }
+  canvas { display: block; width: min(100vw, 100vh * 9 / 16); aspect-ratio: 9 / 16; }
+</style></head><body><canvas id="c"></canvas>
+<script type="module">
+  import { mountScene, T } from './evidence-board-engine.js';
+  mountScene(3, [
+    { name: 'drop_ex01_pejompongan', gt: T.dropEx01 },
+    { name: 'whip_pan_ex02', gt: T.whipToEx02Start },
+    { name: 'drop_ex02_asian_games', gt: T.dropEx02 },
+    { name: 'overlay_300ha_kandidat', gt: T.overlayEx02 },
+    { name: 'string_to_senayan', gt: T.stringEx02Senayan },
+  ]);
+</script></body></html>

@@ -12,104 +12,59 @@ const DEFAULT_STARTUP_DELAY_MS = 4000;
 const DEFAULT_MAX_CONCURRENT = 2;
 
 export const AUTOPILOT_AGENT_TASKS = [
-  // Ruang 1 · Web Command Center Humas (Zero-Quota Local Checks)
   {
-    projectId: 'web-command-center',
-    agentKey: 'ketua',
-    intervalMinutes: 30,
-    shift: '24/7 · Tiap 30 mnt (0 Kuota)',
-    title: 'Web CC — Git & Syntax Check Scripts',
-    prompt:
-      '!git status -sb && node --check test_decoder.js && node --check test_resolve.js',
-  },
-  {
-    projectId: 'web-command-center',
-    agentKey: 'wcc-security',
+    projectId: 'kepala-studio',
+    agentKey: 'kepala-studio',
     intervalMinutes: 60,
-    shift: '24/7 · Tiap 60 mnt (0 Kuota)',
-    title: 'Web CC — Scan Secret & Git Diff',
+    shift: 'On-Demand · Cek Studio (0 Kuota)',
+    title: 'Kepala Studio — Cek Status Proyek Video',
     prompt:
-      '!powershell -NoProfile -Command "$hits = Select-String -Path \'*.js\' -Pattern \'AIza|sk-|ghp_|PRIVATE KEY\' -ErrorAction SilentlyContinue; Write-Host \'Secret hits:\' ($hits | Measure-Object).Count; git diff --stat"',
-  },
-
-  // Ruang 2 · Jarvis AI (Zero-Quota Local Checks)
-  {
-    projectId: 'jarvis-ai',
-    agentKey: 'jarvis-core',
-    intervalMinutes: 30,
-    shift: '24/7 · Tiap 30 mnt (0 Kuota)',
-    title: 'Jarvis AI — Git & Python Compile Check',
-    prompt:
-      '!git status -sb && python -m compileall -q core system utils',
+      '!powershell -NoProfile -Command "Write-Host \'Proyek aktif:\' (Get-ChildItem projects -Directory -ErrorAction SilentlyContinue).Count; Write-Host \'MP4 output:\' (Get-ChildItem output -Filter *.mp4 -ErrorAction SilentlyContinue).Count"',
   },
   {
-    projectId: 'jarvis-ai',
-    agentKey: 'jarvis-fitur',
-    intervalMinutes: 45,
-    shift: '24/7 · Tiap 45 mnt (0 Kuota)',
-    title: 'Jarvis AI — Cek Syntax Plugins & Tools',
-    prompt:
-      '!python -m compileall -q plugins tools && powershell -NoProfile -Command "Write-Host \'Py files:\' (Get-ChildItem plugins,tools -Filter *.py -Recurse -ErrorAction SilentlyContinue).Count"',
-  },
-  {
-    projectId: 'jarvis-ai',
-    agentKey: 'jarvis-security',
+    projectId: 'konsep-sutradara',
+    agentKey: 'konsep-sutradara',
     intervalMinutes: 60,
-    shift: '24/7 · Tiap 60 mnt (0 Kuota)',
-    title: 'Jarvis AI — Audit Config & Secret Scan',
+    shift: 'On-Demand · Cek Brief (0 Kuota)',
+    title: 'Produser & Sutradara — Cek Brief Proyek',
     prompt:
-      '!powershell -NoProfile -Command "$hits = Select-String -Path \'config\\*\',\'tools\\*.py\' -Pattern \'api_key|secret|password\' -ErrorAction SilentlyContinue; Write-Host \'Config/Tool pattern matches:\' ($hits | Measure-Object).Count"',
-  },
-
-  // Ruang 3 · Extension Repost Humas (Zero-Quota Local Checks)
-  {
-    projectId: 'extension-repost',
-    agentKey: 'ext-core',
-    intervalMinutes: 30,
-    shift: '24/7 · Tiap 30 mnt (0 Kuota)',
-    title: 'Extension — Syntax Check background.js',
-    prompt:
-      '!node --check background.js && powershell -NoProfile -Command "Write-Host \'Content/Popup files:\' (Get-ChildItem content,popup -File -Recurse -ErrorAction SilentlyContinue).Count"',
+      '!powershell -NoProfile -Command "Get-ChildItem projects -Filter brief.md -Recurse -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName"',
   },
   {
-    projectId: 'extension-repost',
-    agentKey: 'ext-publisher',
-    intervalMinutes: 45,
-    shift: '24/7 · Tiap 45 mnt (0 Kuota)',
-    title: 'Extension — Validasi manifest.json & Versi',
-    prompt:
-      '!node -e "const m=JSON.parse(require(\'fs\').readFileSync(\'manifest.json\',\'utf8\')); console.log(\'MV:\',m.manifest_version,\'Name:\',m.name,\'Ver:\',m.version);"',
-  },
-  {
-    projectId: 'extension-repost',
-    agentKey: 'ext-security',
+    projectId: 'penulis-naskah',
+    agentKey: 'penulis-naskah',
     intervalMinutes: 60,
-    shift: '24/7 · Tiap 60 mnt (0 Kuota)',
-    title: 'Extension — Audit Permissions MV3',
+    shift: 'On-Demand · Cek Storyboard (0 Kuota)',
+    title: 'Penulis Naskah — Cek Storyboard & Script',
     prompt:
-      '!node -e "const m=JSON.parse(require(\'fs\').readFileSync(\'manifest.json\',\'utf8\')); console.log(\'Perms:\',(m.permissions||[]).join(\', \')); console.log(\'HostPerms:\',(m.host_permissions||[]).join(\', \'));"',
+      '!powershell -NoProfile -Command "Get-ChildItem projects -Recurse -File -ErrorAction SilentlyContinue | Where-Object { $_.Name -in \'storyboard.md\',\'script.json\' } | Select-Object -ExpandProperty FullName"',
   },
-
-  // Ruang 4 · VR Project (Zero-Quota Local Checks)
   {
-    projectId: 'vr-project',
-    agentKey: 'vr-dev',
-    intervalMinutes: 45,
-    shift: '24/7 · Tiap 45 mnt (0 Kuota)',
-    title: 'VR Project — Cek Bridge, Client & HUD',
+    projectId: 'sound-engineer',
+    agentKey: 'sound-engineer',
+    intervalMinutes: 60,
+    shift: 'On-Demand · Cek SFX & VO (0 Kuota)',
+    title: 'Sound Engineer — Cek Koleksi SFX Lokal',
     prompt:
-      '!powershell -NoProfile -Command "Write-Host \'VR files:\' (Get-ChildItem bridge,client -File -Recurse -ErrorAction SilentlyContinue).Count; Write-Host \'HUD exists:\' (Test-Path hud-vr.html)"',
+      '!powershell -NoProfile -Command "Write-Host \'SFX lokal:\' (Get-ChildItem -File -Include *.mp3,*.wav,*.ogg -Recurse -ErrorAction SilentlyContinue).Count"',
   },
-
-  // Ruang 5 · Tools On Off Skill (Zero-Quota Local Checks)
   {
-    projectId: 'tools-on-off-skill',
-    agentKey: 'tools-skill',
-    intervalMinutes: 45,
-    shift: '24/7 · Tiap 45 mnt (0 Kuota)',
-    title: 'Tools — Syntax & Validasi presets.json',
+    projectId: 'animator-render',
+    agentKey: 'animator-render',
+    intervalMinutes: 60,
+    shift: 'On-Demand · Cek Output MP4 (0 Kuota)',
+    title: 'Animator & Render — Cek Hasil Render MP4',
     prompt:
-      '!node --check server.js && node --check skill.js && node -e "const p=JSON.parse(require(\'fs\').readFileSync(\'presets.json\',\'utf8\')); console.log(\'Presets OK:\', Object.keys(p).length);"',
+      '!powershell -NoProfile -Command "Get-ChildItem -Filter *.mp4 -ErrorAction SilentlyContinue | Select-Object Name, Length, LastWriteTime"',
+  },
+  {
+    projectId: 'editor-revisi',
+    agentKey: 'editor-revisi',
+    intervalMinutes: 60,
+    shift: 'On-Demand · Cek Versi Revisi (0 Kuota)',
+    title: 'Editor Revisi — Cek Versi Render Terbaru',
+    prompt:
+      '!powershell -NoProfile -Command "Get-ChildItem -Filter *-v*.mp4 -ErrorAction SilentlyContinue | Select-Object Name, LastWriteTime"',
   },
 ];
 
@@ -121,7 +76,7 @@ export const AUTOPILOT_AGENT_TASKS = [
  */
 export function createAutopilot(projectStore, runner, broadcast) {
   const maxConcurrent = Number(process.env.KANTOR_AUTOPILOT_CONCURRENCY) || DEFAULT_MAX_CONCURRENT;
-  let enabled = process.env.KANTOR_AUTOPILOT !== '0';
+  let enabled = process.env.KANTOR_AUTOPILOT === '1';
   let timer = null;
   let startupTimer = null;
   /** @type {Array<typeof AUTOPILOT_AGENT_TASKS[number]>} */

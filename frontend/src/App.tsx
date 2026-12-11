@@ -32,13 +32,13 @@ export function App() {
 
   const statusCounts = useMemo(() => {
     const counts: Record<AgentStatus, number> = {
-      coding: 0,
-      reading: 0,
+      working: 0,
+      waiting_approval: 0,
+      done: 0,
       idle: 0,
-      alert: 0,
     };
     agents.forEach((a) => {
-      counts[a.status] += 1;
+      counts[a.status] = (counts[a.status] || 0) + 1;
     });
     return counts;
   }, [agents]);
@@ -47,26 +47,26 @@ export function App() {
     <div className="app-shell">
       <header className="top-hud">
         <div className="hud-brand">
-          <div className="brand-badge">AI</div>
+          <div className="brand-badge">MV</div>
           <div>
-            <h1 className="brand-title">KANTOR AI // COMMAND OFFICE</h1>
+            <h1 className="brand-title">AI VIDEO MOTION STUDIO // KANTOR AI</h1>
             <p className="brand-subtitle">{lastSyncNote}</p>
           </div>
         </div>
 
         <div className="hud-controls">
           <div className="status-counters">
-            <span className="counter-chip coding">
-              Coding: {statusCounts.coding}
+            <span className="counter-chip working">
+              Working: {statusCounts.working}
             </span>
-            <span className="counter-chip reading">
-              Reading: {statusCounts.reading}
+            <span className={`counter-chip waiting_approval ${statusCounts.waiting_approval > 0 ? 'pulse' : ''}`}>
+              Waiting ACC: {statusCounts.waiting_approval}
+            </span>
+            <span className="counter-chip done">
+              Done: {statusCounts.done}
             </span>
             <span className="counter-chip idle">
               Idle: {statusCounts.idle}
-            </span>
-            <span className={`counter-chip alert ${statusCounts.alert > 0 ? 'pulse' : ''}`}>
-              Alert: {statusCounts.alert}
             </span>
           </div>
 
@@ -120,7 +120,7 @@ export function App() {
             onSelectAgent={(id) => setSelectedAgentId(id)}
           />
 
-          <div className="desk-quick-strip" aria-label="Daftar cepat 5 meja divisi">
+          <div className="desk-quick-strip" aria-label="Daftar cepat 6 meja kru studio">
             {agents.map((agent) => (
               <button
                 key={agent.id}
@@ -128,7 +128,7 @@ export function App() {
                 onClick={() => setSelectedAgentId(agent.id)}
                 className={`desk-strip-card ${
                   selectedAgentId === agent.id ? 'selected' : ''
-                } ${agent.status === 'alert' ? 'has-alert' : ''}`}
+                } ${agent.status === 'waiting_approval' ? 'has-alert' : ''}`}
               >
                 <span
                   className="strip-dot"

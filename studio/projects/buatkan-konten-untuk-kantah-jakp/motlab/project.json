@@ -1,0 +1,16 @@
+{
+  "fps": 30,
+  "scenes": [
+    "scenes/01-year-card.html",
+    "scenes/02-kali-krukut-connect.html",
+    "scenes/03-vintage-sepia-intertitle.html",
+    "scenes/04-pejompongan-asian-games.html",
+    "scenes/05-sk-gubernur-1966.html",
+    "scenes/06-pasar-benhil-mrt.html",
+    "scenes/07-network-reveal.html",
+    "scenes/08-thesis-title-glitch.html"
+  ],
+  "audio": [
+    { "file": "audio/master-mix.wav", "start": 0, "volume": 1 }
+  ]
+}

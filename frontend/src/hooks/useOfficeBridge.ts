@@ -55,7 +55,7 @@ export function useOfficeBridge(soundEnabled: boolean) {
         prev.map((agent) => {
           if (agent.id !== agentId) return agent;
           const transitionedToAlert =
-            nextStatus === 'alert' && agent.status !== 'alert';
+            nextStatus === 'waiting_approval' && agent.status !== 'waiting_approval';
           if (transitionedToAlert) {
             playAlertChime(soundEnabledRef.current);
           }
@@ -64,11 +64,13 @@ export function useOfficeBridge(soundEnabled: boolean) {
             status: nextStatus ?? agent.status,
             statusText: statusText ?? agent.statusText,
             speechBubble:
-              nextStatus === 'alert'
-                ? speechBubble ?? agent.speechBubble ?? 'Butuh ACC!'
-                : nextStatus
-                  ? undefined
-                  : agent.speechBubble,
+              nextStatus === 'waiting_approval'
+                ? speechBubble ?? agent.speechBubble ?? 'Pilih Konsep!'
+                : nextStatus === 'done'
+                  ? speechBubble ?? 'Selesai!'
+                  : nextStatus
+                    ? undefined
+                    : agent.speechBubble,
             lastUpdated: entry.timestamp,
             logs: [...agent.logs.slice(-49), entry],
           };
@@ -130,7 +132,7 @@ export function useOfficeBridge(soundEnabled: boolean) {
             setAgents((prev) =>
               prev.map((a) => {
                 if (a.id !== msg.agentId) return a;
-                if (msg.status === 'alert' && a.status !== 'alert') {
+                if (msg.status === 'waiting_approval' && a.status !== 'waiting_approval') {
                   playAlertChime(soundEnabledRef.current);
                 }
                 return {
@@ -190,36 +192,36 @@ export function useOfficeBridge(soundEnabled: boolean) {
     (agentId: string, prompt: string) => {
       appendLog(
         agentId,
-        makeLog('cmd', `> agy "${prompt}"`),
-        'coding',
-        `Menjalankan: ${prompt}`
+        makeLog('cmd', `> studio "${prompt}"`),
+        'working',
+        `Mengerjakan: ${prompt}`
       );
 
       const t1 = window.setTimeout(() => {
         appendLog(
           agentId,
-          makeLog('info', 'Membaca konteks file proyek & memeriksa dependensi...'),
-          'reading',
-          'Menganalisis file & struktur proyek...'
+          makeLog('info', 'Membaca brief & konteks aset di C:\\KANTOR AI\\studio...'),
+          'working',
+          'Menyiapkan konsep, naskah, & aset...'
         );
       }, 1400);
 
       const t2 = window.setTimeout(() => {
         appendLog(
           agentId,
-          makeLog('info', 'Menulis perubahan kode & memverifikasi hasil...'),
-          'coding',
-          `Mengimplementasikan: ${prompt.slice(0, 36)}${prompt.length > 36 ? '...' : ''}`
+          makeLog('info', 'Menyusun scene motlab & sinkronisasi audio...'),
+          'working',
+          `Memproses: ${prompt.slice(0, 36)}${prompt.length > 36 ? '...' : ''}`
         );
       }, 3000);
 
       const t3 = window.setTimeout(() => {
         appendLog(
           agentId,
-          makeLog('success', `Task "${prompt}" selesai. Siap dicek bos!`),
-          'alert',
-          `Selesai: ${prompt}`,
-          'Selesai!'
+          makeLog('success', `Tugas "${prompt}" selesai. Menunggu review!`),
+          'waiting_approval',
+          `Menunggu ACC: ${prompt}`,
+          'Pilih Konsep / ACC!'
         );
       }, 5000);
 
@@ -234,7 +236,7 @@ export function useOfficeBridge(soundEnabled: boolean) {
       if (!trimmed) return { ok: false, via: 'mock' };
 
       if (connectionMode === 'live') {
-        appendLog(agentId, makeLog('cmd', `> agy "${trimmed}"`), 'coding', `Mengirim perintah...`);
+        appendLog(agentId, makeLog('cmd', `> studio "${trimmed}"`), 'working', `Mengirim perintah ke kru...`);
         try {
           const res = await fetch(`${BACKEND_HTTP_URL}/api/agents/${agentId}/command`, {
             method: 'POST',
@@ -265,21 +267,25 @@ export function useOfficeBridge(soundEnabled: boolean) {
   const setAgentStatus = useCallback(
     (agentId: string, status: AgentStatus, customBubble?: string) => {
       const statusLabels: Record<AgentStatus, string> = {
-        idle: 'Standby — ngopi sambil menunggu perintah',
-        coding: 'Mengetik & memodifikasi file proyek...',
-        reading: 'Membaca dokumen & audit kode...',
-        alert: customBubble ?? 'Butuh persetujuan / selesai!',
+        idle: 'Standby di studio menunggu brief/revisi',
+        working: 'Sedang memproduksi konsep, VO, atau animasi motlab...',
+        waiting_approval: customBubble ?? 'Menunggu pilihan konsep / ACC user!',
+        done: 'Produksi / render selesai!',
       };
 
       const logLevel: LogLevel =
-        status === 'alert' ? 'warn' : status === 'idle' ? 'info' : 'success';
+        status === 'waiting_approval' ? 'warn' : status === 'idle' ? 'info' : 'success';
 
       appendLog(
         agentId,
         makeLog(logLevel, `[Status] Beralih ke mode ${status.toUpperCase()}`),
         status,
         statusLabels[status],
-        status === 'alert' ? customBubble ?? 'Butuh ACC!' : undefined
+        status === 'waiting_approval'
+          ? customBubble ?? 'Pilih Konsep!'
+          : status === 'done'
+            ? 'Selesai!'
+            : undefined
       );
     },
     [appendLog]

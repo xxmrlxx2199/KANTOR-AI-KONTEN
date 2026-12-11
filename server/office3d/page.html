@@ -138,6 +138,18 @@ button { font: inherit; color: inherit; }
 .report-sheet header h3 { margin: 0; font-size: 14px; }
 .report-close { border: 1px solid var(--line-strong); background: #fff; border-radius: 8px; padding: 4px 10px; font: 600 12px var(--sans); cursor: pointer; }
 .report-body { padding: 14px 16px; overflow-y: auto; font: 12.5px/1.55 var(--mono); white-space: pre-wrap; color: #2b2a28; margin: 0; }
+#pipelineBtn, #previewBtn { padding: 7px 11px; border-radius: 8px; border: 1px solid #c8bef4; background: #f3f0ff; color: #4b3fb0; font: 600 11.5px var(--sans); cursor: pointer; white-space: nowrap; }
+#previewBtn { background: #ecfeff; border-color: #a5f3fc; color: #0e7490; }
+#pipelineBar { position: fixed; bottom: 68px; left: 50%; transform: translateX(-50%); z-index: 12; display: none; flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 14px; max-width: min(760px, calc(100vw - 32px)); font-size: 12px; }
+#pipelineBar.show { display: flex; }
+.pipe-brief { max-height: 180px; overflow-y: auto; padding: 8px 10px; border-radius: 8px; background: #fffdf9; border: 1px solid var(--line); font: 11.5px/1.45 var(--sans); white-space: pre-wrap; color: #2b2a28; }
+.pipe-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pipe-btn { padding: 4px 10px; border-radius: 7px; border: 1px solid #c8bef4; background: #6a55c9; color: #fff; font: 600 11.5px var(--sans); cursor: pointer; }
+.pipe-btn:hover { background: #5a46b8; }
+.preview-body { padding: 14px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+.preview-video { width: 100%; max-height: 46vh; border-radius: 10px; background: #0f172a; }
+.preview-rev-row { display: flex; gap: 8px; }
+.preview-rev-row input { flex: 1; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line-strong); font: 12.5px var(--sans); }
 
 /* kartu karakter */
 .cards { position: fixed; left: 16px; right: 16px; bottom: 72px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; z-index: 5; }
@@ -205,8 +217,8 @@ body.lapang .cards { opacity: .92; }
   .bubble { max-width: 150px; font-size: 10.5px; }
 }
 /* command bar & toast */
-#cmdBar { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 10; display: flex; gap: 8px; align-items: center; padding: 8px 12px; max-width: calc(100vw - 32px); width: 880px; }
-#cmdProject { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line-strong); background: #fff; font: 600 12px var(--sans); color: var(--text); transition: border-color .2s, box-shadow .2s; }
+#cmdBar { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 10; display: flex; gap: 8px; align-items: center; padding: 8px 12px; max-width: calc(100vw - 32px); width: 1080px; }
+#cmdProject, #cmdStyle { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line-strong); background: #fff; font: 600 12px var(--sans); color: var(--text); transition: border-color .2s, box-shadow .2s; max-width: 210px; }
 #cmdProject.synced { border-color: #6a55c9; box-shadow: 0 0 0 3px rgba(106, 85, 201, .18); }
 #cmdInput { flex: 1; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line-strong); background: #fff; font: 12.5px var(--sans); color: var(--text); min-width: 140px; }
 #cmdInput:focus { outline: none; border-color: #6a55c9; }
@@ -265,7 +277,7 @@ body.lapang .cards { opacity: .92; }
   <div class="tabrow"><div class="tabs" role="tablist">
     <button role="tab" data-tab="riwayat" aria-selected="true">Riwayat<span class="n" id="nRuns">0</span></button>
     <button role="tab" data-tab="tugas" aria-selected="false">Tugas <span id="tugasWho">Ketua</span><span class="n" id="nTodo">0</span></button>
-    <button role="tab" data-tab="rutin" aria-selected="false">Rutin<span class="n" id="nRutin">10</span></button>
+    <button role="tab" data-tab="rutin" aria-selected="false">Rutin<span class="n" id="nRutin">6</span></button>
     <button role="tab" data-tab="feed2" aria-selected="false" class="mfeed" hidden>Aktivitas</button>
   </div><button type="button" class="minbtn" data-min="right" aria-expanded="true" title="Perkecil / buka panel"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Perkecil panel</span></button></div>
   <div class="scroll">
@@ -287,37 +299,49 @@ body.lapang .cards { opacity: .92; }
   </div>
 </div>
 
+<div id="previewModal" class="report-modal" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+  <div class="report-sheet">
+    <header><h3 id="previewTitle">🎬 Studio Preview &amp; Revisi Meja 6</h3><button id="previewClose" class="report-close" type="button">Tutup ✕</button></header>
+    <div class="preview-body">
+      <div style="display:flex;gap:8px;align-items:center;">
+        <select id="previewSelect" style="flex:1;padding:6px 10px;border-radius:8px;border:1px solid var(--line-strong);"></select>
+        <button id="previewRefresh" class="rapat-btn" type="button">Refresh</button>
+      </div>
+      <video id="previewVideo" class="preview-video" controls></video>
+      <div id="previewEmpty" class="empty" hidden>Belum ada file MP4 di <code>studio/output/</code>. Jalankan pipeline atau Meja 5 terlebih dahulu.</div>
+      <div class="preview-rev-row">
+        <input id="previewRevInput" type="text" placeholder="Tulis catatan revisi per scene (misal: Scene 2 terlalu cepat, ubah warna CTA)..." />
+        <button id="previewRevSend" class="pipe-btn" type="button">Revisi via Meja 6 ▶</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="pipelineBar" class="card-ui" role="status" aria-live="polite"></div>
+
 <div id="cmdBar" class="card-ui">
-  <select id="cmdProject" aria-label="Pilih agent dan proyek">
-    <optgroup label="Ruang 1 · Web Command Center">
-      <option value="web-command-center::ketua">Web CC — Agent 1 Fitur</option>
-      <option value="web-command-center::wcc-security">Web CC — Agent 2 Security</option>
-    </optgroup>
-    <optgroup label="Ruang 2 · Jarvis AI">
-      <option value="jarvis-ai::jarvis-core">Jarvis AI — Agent Jarvis</option>
-      <option value="jarvis-ai::jarvis-fitur">Jarvis AI — Agent 2 Fitur</option>
-      <option value="jarvis-ai::jarvis-security">Jarvis AI — Agent 3 Security</option>
-    </optgroup>
-    <optgroup label="Ruang 3 · Extension Repost">
-      <option value="extension-repost::ext-core">Extension — Agent 1 Ext</option>
-      <option value="extension-repost::ext-publisher">Extension — Agent 2 Pub</option>
-      <option value="extension-repost::ext-security">Extension — Agent 3 Sec</option>
-    </optgroup>
-    <optgroup label="Ruang 4 · VR Project">
-      <option value="vr-project::vr-dev">VR Project — Agent 1 VR</option>
-    </optgroup>
-    <optgroup label="Ruang 5 · Tools On Off Skill">
-      <option value="tools-on-off-skill::tools-skill">Tools — Skill Manager</option>
-    </optgroup>
+  <select id="cmdProject" aria-label="Pilih kru Video Motion Studio">
+    <option value="kepala-studio::kepala-studio">Meja 1 — Kepala Studio (Orchestrator)</option>
+    <option value="konsep-sutradara::konsep-sutradara">Meja 2 — Produser &amp; Sutradara (3 Konsep)</option>
+    <option value="penulis-naskah::penulis-naskah">Meja 3 — Penulis Naskah &amp; Storyboard</option>
+    <option value="sound-engineer::sound-engineer">Meja 4 — Sound Engineer (VO &amp; SFX)</option>
+    <option value="animator-render::animator-render">Meja 5 — Animator &amp; Render MP4</option>
+    <option value="editor-revisi::editor-revisi">Meja 6 — Editor Revisi (Chat)</option>
   </select>
-  <input id="cmdInput" type="text" placeholder="Suruh agent (pakai ! untuk terminal, misal: !git status, !npm run build)" />
+  <select id="cmdStyle" aria-label="Pilih gaya visual 3D">
+    <option value="default">Gaya: Default Motlab</option>
+  </select>
+  <input id="cmdInput" type="text" placeholder="Kirim brief, pilihan konsep, atau catatan revisi (pakai ! untuk shell)" />
   <button id="cmdSend" type="button">Suruh ▶</button>
-  <button id="autoToggle" type="button" title="Aktifkan atau matikan mode otomatis semua proyek">Auto: …</button>
-  <button id="autoRunNow" type="button" title="Jalankan tugas otomatis ke semua proyek sekarang">Auto Semua ⚡</button>
+  <button id="pipelineBtn" type="button" title="Mulai produksi otomatis: Brief -> 3 Konsep -> Naskah -> VO -> Render MP4">Mulai Video 🚀</button>
+  <button id="previewBtn" type="button" title="Tonton hasil MP4 & kirim revisi langsung ke Meja 6">Preview 🎬</button>
+  <button id="autoToggle" type="button" title="Aktifkan atau matikan mode cek otomatis studio">Auto: …</button>
+  <button id="autoRunNow" type="button" title="Jalankan cek studio untuk semua meja sekarang">Auto Semua ⚡</button>
 </div>
 <script>
 (function () {
   const proj = document.getElementById('cmdProject');
+  const styleSel = document.getElementById('cmdStyle');
   const inp = document.getElementById('cmdInput');
   const btn = document.getElementById('cmdSend');
   const toastEl = document.getElementById('cmdToast');
@@ -326,21 +350,12 @@ body.lapang .cards { opacity: .92; }
   let syncTimer = null;
 
   const KEY_TO_OPTION = {
-    ketua: 'web-command-center::ketua',
-    'wcc-security': 'web-command-center::wcc-security',
-    'jarvis-core': 'jarvis-ai::jarvis-core',
-    'jarvis-fitur': 'jarvis-ai::jarvis-fitur',
-    'jarvis-security': 'jarvis-ai::jarvis-security',
-    'ext-core': 'extension-repost::ext-core',
-    'ext-publisher': 'extension-repost::ext-publisher',
-    'ext-security': 'extension-repost::ext-security',
-    'vr-dev': 'vr-project::vr-dev',
-    'tools-skill': 'tools-on-off-skill::tools-skill',
-    'web-command-center': 'web-command-center::ketua',
-    'jarvis-ai': 'jarvis-ai::jarvis-core',
-    'extension-repost': 'extension-repost::ext-core',
-    'vr-project': 'vr-project::vr-dev',
-    'tools-on-off-skill': 'tools-on-off-skill::tools-skill',
+    'kepala-studio': 'kepala-studio::kepala-studio',
+    'konsep-sutradara': 'konsep-sutradara::konsep-sutradara',
+    'penulis-naskah': 'penulis-naskah::penulis-naskah',
+    'sound-engineer': 'sound-engineer::sound-engineer',
+    'animator-render': 'animator-render::animator-render',
+    'editor-revisi': 'editor-revisi::editor-revisi',
   };
 
   function showToast(message, type = 'info', duration = 3600) {
@@ -383,7 +398,7 @@ body.lapang .cards { opacity: .92; }
       const res = await fetch('/api/command', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ projectId, agentKey, prompt }),
+        body: JSON.stringify({ projectId, agentKey, prompt, styleId: styleSel?.value || 'default' }),
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok) {
@@ -594,9 +609,182 @@ body.lapang .cards { opacity: .92; }
   document.querySelector('[data-tab="rutin"]')?.addEventListener('click', syncAutopilot);
   syncAutopilot();
   setInterval(syncAutopilot, 6000);
+
+  // Auto-Pipeline & Preview Modal
+  const pipelineBtn = document.getElementById('pipelineBtn');
+  const pipelineBar = document.getElementById('pipelineBar');
+  const previewBtn = document.getElementById('previewBtn');
+  const previewModal = document.getElementById('previewModal');
+  const previewSelect = document.getElementById('previewSelect');
+  const previewVideo = document.getElementById('previewVideo');
+  const previewEmpty = document.getElementById('previewEmpty');
+  const previewRevInput = document.getElementById('previewRevInput');
+  const previewRevSend = document.getElementById('previewRevSend');
+
+  function renderPipelineBar(pipe) {
+    if (!pipelineBar) return;
+    if (!pipe) {
+      pipelineBar.classList.remove('show');
+      return;
+    }
+    const stageLabels = {
+      konsep: 'Meja 2 sedang menyusun 3 opsi konsep…',
+      waiting_concept: `3 konsep siap untuk "${pipe.slug}"! Pilih konsep:`,
+      naskah: 'Meja 3 sedang menulis naskah & storyboard…',
+      sound: 'Meja 4 sedang membuat VO & memilih SFX…',
+      render: 'Meja 5 sedang membuat animasi motlab & render MP4…',
+      done: `Selesai! Video "${pipe.slug}" siap di Preview 🎬`,
+      error: `Pipeline berhenti: ${pipe.error || 'Terjadi error'}`,
+    };
+    const label = stageLabels[pipe.stage] || pipe.stage;
+    if (pipe.stage === 'waiting_concept') {
+      const briefPreview = pipe.briefContent
+        ? `<div class="pipe-brief">${escHtml(pipe.briefContent)}</div>`
+        : '<div class="pipe-brief">Lihat detail Konsep A, B, C di folder studio/projects/' + escHtml(pipe.slug) + '/brief.md</div>';
+      pipelineBar.innerHTML = `<div class="pipe-actions"><span><b>🎬 Pipeline:</b> ${escHtml(label)}</span>
+        <button class="pipe-btn" data-concept="Konsep A">Pilih Konsep A</button>
+        <button class="pipe-btn" data-concept="Konsep B">Pilih Konsep B</button>
+        <button class="pipe-btn" data-concept="Konsep C">Pilih Konsep C</button></div>${briefPreview}`;
+    } else {
+      pipelineBar.innerHTML = `<div class="pipe-actions"><span><b>🎬 Pipeline (${escHtml(pipe.slug)}):</b> ${escHtml(label)}</span></div>`;
+    }
+    pipelineBar.classList.add('show');
+  }
+
+  async function syncPipeline() {
+    try {
+      const res = await fetch('/api/studio/pipeline');
+      if (res.ok) {
+        const data = await res.json();
+        renderPipelineBar(data.pipeline);
+      }
+    } catch {
+      // Ignore
+    }
+  }
+
+  pipelineBtn?.addEventListener('click', async () => {
+    const brief = inp.value.trim();
+    if (!brief) {
+      showToast('Ketik brief singkat dulu di kotak perintah', 'info');
+      inp.focus();
+      return;
+    }
+    pipelineBtn.disabled = true;
+    try {
+      const res = await fetch('/api/studio/pipeline/start', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ brief, styleId: styleSel?.value || 'default' }),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        inp.value = '';
+        renderPipelineBar(data.pipeline);
+        showToast('Pipeline otomatis dimulai dari Meja 2!', 'success');
+      } else {
+        showToast(data.error || 'Gagal memulai pipeline', 'error');
+      }
+    } finally {
+      pipelineBtn.disabled = false;
+    }
+  });
+
+  pipelineBar?.addEventListener('click', async (e) => {
+    const btnConcept = e.target.closest('[data-concept]');
+    if (!btnConcept) return;
+    const choice = btnConcept.dataset.concept;
+    const res = await fetch('/api/studio/pipeline/select-concept', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ choice }),
+    });
+    const data = await res.json();
+    if (res.ok) {
+      renderPipelineBar(data.pipeline);
+      showToast(`${choice} dipilih! Meja 3 -> 4 -> 5 berjalan otomatis.`, 'success');
+    } else {
+      showToast(data.error || 'Gagal memilih konsep', 'error');
+    }
+  });
+
+  async function loadOutputs() {
+    const res = await fetch('/api/studio/outputs');
+    const data = await res.json();
+    const files = data.files || [];
+    if (!files.length) {
+      previewSelect.innerHTML = '';
+      previewVideo.hidden = true;
+      previewEmpty.hidden = false;
+      return;
+    }
+    previewEmpty.hidden = true;
+    previewVideo.hidden = false;
+    previewSelect.innerHTML = files.map((f) => `<option value="${escHtml(f.url)}">${escHtml(f.name)}</option>`).join('');
+    previewVideo.src = files[0].url;
+  }
+
+  previewBtn?.addEventListener('click', async () => {
+    previewModal?.classList.add('open');
+    await loadOutputs();
+  });
+  document.getElementById('previewClose')?.addEventListener('click', () => {
+    previewVideo?.pause();
+    previewModal?.classList.remove('open');
+  });
+  document.getElementById('previewRefresh')?.addEventListener('click', loadOutputs);
+  previewSelect?.addEventListener('change', () => {
+    if (previewVideo && previewSelect.value) previewVideo.src = previewSelect.value;
+  });
+
+  previewRevSend?.addEventListener('click', async () => {
+    const note = previewRevInput?.value.trim();
+    if (!note) return;
+    const fileLabel = previewSelect?.options[previewSelect.selectedIndex]?.text || 'video terbaru';
+    previewRevSend.disabled = true;
+    try {
+      const res = await fetch('/api/command', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          projectId: 'editor-revisi',
+          agentKey: 'editor-revisi',
+          prompt: `Revisi video "${fileLabel}": ${note}. Edit scene terkait dan render ulang versi baru ke studio/output/.`,
+        }),
+      });
+      if (res.ok) {
+        previewRevInput.value = '';
+        previewModal?.classList.remove('open');
+        showToast('Catatan revisi dikirim ke Meja 6 (Editor Revisi)!', 'success');
+      } else {
+        const d = await res.json().catch(() => ({}));
+        showToast(d.error || 'Gagal mengirim revisi', 'error');
+      }
+    } finally {
+      previewRevSend.disabled = false;
+    }
+  });
+
+  async function loadStyles() {
+    if (!styleSel) return;
+    try {
+      const res = await fetch('/api/studio/styles');
+      if (!res.ok) return;
+      const data = await res.json();
+      const styles = data.styles || [];
+      styleSel.innerHTML = '<option value="default">Gaya: Default Motlab</option>' +
+        styles.map((s) => `<option value="${escHtml(s.id)}">Gaya: ${escHtml(s.name)}</option>`).join('');
+    } catch {
+      // Ignore style load failure
+    }
+  }
+
+  loadStyles();
+  syncPipeline();
+  setInterval(syncPipeline, 4000);
 })();
 </script>
 {{CONFIG_SCRIPT}}
-<script type="module" src="/kerja/assets/kantor.js?v=100"></script>
+<script type="module" src="/kerja/assets/kantor.js?v=102"></script>
 </body>
 </html>

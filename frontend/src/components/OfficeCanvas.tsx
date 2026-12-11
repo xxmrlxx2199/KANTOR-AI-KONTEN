@@ -104,7 +104,7 @@ export const OfficeCanvas: React.FC<OfficeCanvasProps> = ({
         onMouseLeave={() => setHoveredAgentId(null)}
         onClick={handleClick}
         className={`office-canvas ${hoveredAgentId ? 'cursor-pointer' : ''}`}
-        aria-label="Denah Kantor AI 2D Pixel Art"
+        aria-label="Denah AI Video Motion Studio 2D Pixel Art"
       />
 
       {hoveredAgent && (
@@ -114,9 +114,9 @@ export const OfficeCanvas: React.FC<OfficeCanvasProps> = ({
           <span className="hover-project">{hoveredAgent.projectName}</span>
           <span className="hover-sep">•</span>
           <span className={`hover-status status-${hoveredAgent.status}`}>
-            {hoveredAgent.status.toUpperCase()}
+            {hoveredAgent.status.replace('_', ' ').toUpperCase()}
           </span>
-          <span className="hover-hint">Klik meja untuk buka terminal &amp; prompt</span>
+          <span className="hover-hint">Klik meja kru untuk kirim brief, naskah, atau revisi</span>
         </div>
       )}
     </div>

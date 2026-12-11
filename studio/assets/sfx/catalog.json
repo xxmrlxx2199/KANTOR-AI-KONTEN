@@ -1,0 +1,77 @@
+[
+  {
+    "file": "warm-flash-whoosh.wav",
+    "durationSec": 1.15,
+    "description": "Transisi warm flash pembuka YEAR_CARD"
+  },
+  {
+    "file": "odometer-click-soft.wav",
+    "durationSec": 0.78,
+    "description": "Klik mekanis odometer 1960 -> 1966"
+  },
+  {
+    "file": "pin-tap-soft.wav",
+    "durationSec": 0.28,
+    "description": "Ketukan pin merah ke papan felt/peta & closing pin"
+  },
+  {
+    "file": "typewriter-click-burst.wav",
+    "durationSec": 1.45,
+    "description": "Rentetan ketikan mesin tik NAME_TAG & memo DOC_FOCUS"
+  },
+  {
+    "file": "string-zip.wav",
+    "durationSec": 0.65,
+    "description": "Gesekan benang merah / rute peta menggambar"
+  },
+  {
+    "file": "marker-squeak-underline.wav",
+    "durationSec": 0.38,
+    "description": "Goresan spidol merah garis bawah"
+  },
+  {
+    "file": "marker-squeak-circle.wav",
+    "durationSec": 0.62,
+    "description": "Goresan spidol merah wobble circle 370 deg"
+  },
+  {
+    "file": "marker-strike-through.wav",
+    "durationSec": 0.34,
+    "description": "Sapuan spidol merah coret THESIS"
+  },
+  {
+    "file": "iris-whoosh-soft.wav",
+    "durationSec": 0.55,
+    "description": "Transisi iris wipe masuk/keluar vintage sepia"
+  },
+  {
+    "file": "projector-rattle-loop.wav",
+    "durationSec": 9.0,
+    "description": "Derik proyektor 16mm di bawah VINTAGE_2D_INSERT"
+  },
+  {
+    "file": "sparse-piano-note.wav",
+    "durationSec": 3.0,
+    "description": "Denting piano minor gelap untuk INTERTITLE"
+  },
+  {
+    "file": "paper-drop-slide.wav",
+    "durationSec": 0.48,
+    "description": "Gesekan & jatuhan kartu foto arsip ke papan"
+  },
+  {
+    "file": "whip-whoosh.wav",
+    "durationSec": 0.42,
+    "description": "Whoosh whip-pan cepat 10 frame antar-item papan"
+  },
+  {
+    "file": "stamp-thud-heavy.wav",
+    "durationSec": 0.55,
+    "description": "Hantaman stempel karet berat TERCATAT"
+  },
+  {
+    "file": "digital-glitch-boom.wav",
+    "durationSec": 2.45,
+    "description": "5-frame digital glitch burst + low boom TITLE_GLITCH"
+  }
+]

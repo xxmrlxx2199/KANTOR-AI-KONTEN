@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
-  BookOpen,
-  Code2,
+  CheckCircle2,
+  Clapperboard,
   Coffee,
   FolderOpen,
   Send,
@@ -23,25 +23,25 @@ const STATUS_META: Record<
   AgentStatus,
   { label: string; icon: React.ReactNode; className: string }
 > = {
-  coding: {
-    label: 'CODING',
-    icon: <Code2 size={14} />,
-    className: 'status-coding',
+  working: {
+    label: 'WORKING',
+    icon: <Clapperboard size={14} />,
+    className: 'status-working',
   },
-  reading: {
-    label: 'READING',
-    icon: <BookOpen size={14} />,
-    className: 'status-reading',
+  waiting_approval: {
+    label: 'WAITING ACC',
+    icon: <AlertTriangle size={14} />,
+    className: 'status-waiting_approval',
+  },
+  done: {
+    label: 'DONE',
+    icon: <CheckCircle2 size={14} />,
+    className: 'status-done',
   },
   idle: {
     label: 'IDLE',
     icon: <Coffee size={14} />,
     className: 'status-idle',
-  },
-  alert: {
-    label: 'ALERT',
-    icon: <AlertTriangle size={14} />,
-    className: 'status-alert',
   },
 };
 
@@ -112,14 +112,14 @@ export const AgentDrawer: React.FC<AgentDrawerProps> = ({
       <div className="drawer-sim-controls">
         <span className="sim-label">Test Animasi:</span>
         <div className="sim-buttons">
-          {(['idle', 'coding', 'reading', 'alert'] as AgentStatus[]).map((st) => (
+          {(['idle', 'working', 'waiting_approval', 'done'] as AgentStatus[]).map((st) => (
             <button
               key={st}
               type="button"
               onClick={() => onChangeStatus(agent.id, st)}
               className={`sim-btn ${agent.status === st ? 'active' : ''}`}
             >
-              {st.toUpperCase()}
+              {st === 'waiting_approval' ? 'WAITING ACC' : st.toUpperCase()}
             </button>
           ))}
         </div>

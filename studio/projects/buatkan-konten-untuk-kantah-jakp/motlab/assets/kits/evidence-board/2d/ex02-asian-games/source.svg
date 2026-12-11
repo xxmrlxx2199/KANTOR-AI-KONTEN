@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="1200" height="820">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#353430"/>
+      <stop offset="55%" stop-color="#272622"/>
+      <stop offset="100%" stop-color="#191815"/>
+    </linearGradient>
+    <radialGradient id="spot2" cx="50%" cy="46%" r="58%">
+      <stop offset="0%" stop-color="#ebe4d0" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0d0c0a" stop-opacity="0.65"/>
+    </radialGradient>
+    <pattern id="grid2" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48,0 L0,0 0,48" fill="none" stroke="#d4cdb9" stroke-width="0.9" opacity="0.18"/>
+    </pattern>
+  </defs>
+  <!-- Dark archival architectural survey blueprint background -->
+  <rect width="1200" height="820" fill="url(#bg2)"/>
+  <rect width="1200" height="820" fill="url(#grid2)"/>
+  <!-- Major survey axes -->
+  <g stroke="#e0d9c5" stroke-width="1.4" opacity="0.34" stroke-dasharray="12 8">
+    <line x1="600" y1="40" x2="600" y2="780"/>
+    <line x1="40" y1="410" x2="1160" y2="410"/>
+  </g>
+  <!-- Topographic site parcel boundary (~300 HA candidate parcel) -->
+  <path d="M185,220 L545,145 L955,215 L1035,515 L770,685 L295,650 L145,455 Z" fill="#dcd4be" fill-opacity="0.08" stroke="#e4ddc9" stroke-width="3" stroke-dasharray="14 8"/>
+  <!-- Inner contour & zoning rings -->
+  <path d="M240,260 L545,195 L895,255 L965,495 L745,625 L345,595 L210,445 Z" fill="none" stroke="#cdc6b2" stroke-width="1.5" opacity="0.45"/>
+  <!-- Kali Krukut canal trace along eastern flank -->
+  <path d="M875,0 C855,140 945,255 910,395 C878,520 960,645 925,820" fill="none" stroke="#9aa39c" stroke-width="26" opacity="0.22"/>
+  <path d="M875,0 C855,140 945,255 910,395 C878,520 960,645 925,820" fill="none" stroke="#dcd6c4" stroke-width="2" stroke-dasharray="6 6" opacity="0.5"/>
+  <!-- Main Proposed Stadium Bowl (Architectural Plan View) -->
+  <g transform="translate(540,400)">
+    <!-- Outer apron -->
+    <ellipse cx="0" cy="0" rx="265" ry="185" fill="#dcd5c1" fill-opacity="0.06" stroke="#eae3d0" stroke-width="2.5"/>
+    <ellipse cx="0" cy="0" rx="225" ry="152" fill="#181714" fill-opacity="0.55" stroke="#eae3d0" stroke-width="3"/>
+    <!-- Concentric seating tiers -->
+    <ellipse cx="0" cy="0" rx="192" ry="126" fill="none" stroke="#d5ceba" stroke-width="1.6" opacity="0.72"/>
+    <ellipse cx="0" cy="0" rx="162" ry="102" fill="none" stroke="#d5ceba" stroke-width="1.4" opacity="0.65"/>
+    <ellipse cx="0" cy="0" rx="134" ry="82" fill="#2c2b26" stroke="#eae3d0" stroke-width="2.2"/>
+    <!-- Running track & pitch -->
+    <rect x="-86" y="-44" width="172" height="88" rx="44" fill="none" stroke="#e4ddc9" stroke-width="2"/>
+    <rect x="-58" y="-30" width="116" height="60" fill="none" stroke="#dcd6c2" stroke-width="1.5"/>
+    <line x1="0" y1="-30" x2="0" y2="30" stroke="#dcd6c2" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="14" fill="none" stroke="#dcd6c2" stroke-width="1.5"/>
+    <!-- Radial roof trusses (Temu Gelang / architectural ribs) -->
+    <g stroke="#e4ddc9" stroke-width="1.2" opacity="0.48">
+      <line x1="-225" y1="0" x2="-134" y2="0"/><line x1="134" y1="0" x2="225" y2="0"/>
+      <line x1="0" y1="-152" x2="0" y2="-82"/><line x1="0" y1="82" x2="0" y2="152"/>
+      <line x1="-185" y1="-92" x2="-112" y2="-54"/><line x1="185" y1="-92" x2="112" y2="-54"/>
+      <line x1="-185" y1="92" x2="-112" y2="54"/><line x1="185" y1="92" x2="112" y2="54"/>
+      <line x1="-108" y1="-132" x2="-66" y2="-72"/><line x1="108" y1="-132" x2="66" y2="-72"/>
+      <line x1="-108" y1="132" x2="-66" y2="72"/><line x1="108" y1="132" x2="66" y2="72"/>
+    </g>
+  </g>
+  <!-- Secondary sports hall & aquatic footprints -->
+  <g fill="#dcd5c1" fill-opacity="0.1" stroke="#dcd5c1" stroke-width="2" opacity="0.78">
+    <rect x="242" y="252" width="118" height="72"/>
+    <rect x="258" y="264" width="86" height="48" stroke-width="1.2"/>
+    <circle cx="808" cy="282" r="46"/>
+    <circle cx="808" cy="282" r="28" stroke-width="1.2"/>
+    <rect x="752" y="512" width="136" height="82"/>
+  </g>
+  <!-- Architectural compass rose & scale bar -->
+  <g transform="translate(1065,125)" stroke="#e4ddc9" fill="none" opacity="0.72">
+    <circle cx="0" cy="0" r="42" stroke-width="1.6"/>
+    <circle cx="0" cy="0" r="34" stroke-width="0.9"/>
+    <polygon points="0,-38 8,0 0,-8 -8,0" fill="#e4ddc9"/>
+    <polygon points="0,38 8,0 0,8 -8,0" fill="none" stroke-width="1.4"/>
+    <line x1="-42" y1="0" x2="42" y2="0" stroke-width="1.2"/>
+  </g>
+  <!-- Bottom technical scale bar -->
+  <g transform="translate(74,742)" stroke="#e4ddc9" fill="#e4ddc9" opacity="0.78">
+    <line x1="0" y1="0" x2="260" y2="0" stroke-width="2"/>
+    <line x1="0" y1="-10" x2="0" y2="10" stroke-width="2"/>
+    <line x1="65" y1="-6" x2="65" y2="6" stroke-width="1.5"/>
+    <line x1="130" y1="-8" x2="130" y2="8" stroke-width="2"/>
+    <line x1="195" y1="-6" x2="195" y2="6" stroke-width="1.5"/>
+    <line x1="260" y1="-10" x2="260" y2="10" stroke-width="2"/>
+    <rect x="0" y="-5" width="65" height="5"/>
+    <rect x="130" y="-5" width="65" height="5"/>
+  </g>
+  <!-- Corner survey registration marks -->
+  <g stroke="#e4ddc9" stroke-width="2" opacity="0.55">
+    <path d="M36,72 L36,36 L72,36" fill="none"/>
+    <path d="M1128,36 L1164,36 L1164,72" fill="none"/>
+    <path d="M36,748 L36,784 L72,784" fill="none"/>
+    <path d="M1128,784 L1164,784 L1164,748" fill="none"/>
+  </g>
+  <rect width="1200" height="820" fill="url(#spot2)"/>
+</svg>

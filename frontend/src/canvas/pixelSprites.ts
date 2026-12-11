@@ -14,11 +14,12 @@ export interface DeskHitbox {
 }
 
 const DESK_POSITIONS: { x: number; y: number }[] = [
-  { x: 92, y: 108 },  // Meja 1: Web Command Center Humas
-  { x: 240, y: 108 }, // Meja 2: Jarvis AI
-  { x: 388, y: 108 }, // Meja 3: Extension Repost Humas
-  { x: 156, y: 208 }, // Meja 4: VR Project
-  { x: 324, y: 208 }, // Meja 5: Tools On Off Skill
+  { x: 92, y: 108 },  // Meja 1: Kepala Studio
+  { x: 240, y: 108 }, // Meja 2: Produser & Sutradara
+  { x: 388, y: 108 }, // Meja 3: Penulis Naskah
+  { x: 92, y: 208 },  // Meja 4: Sound Engineer
+  { x: 240, y: 208 }, // Meja 5: Animator & Render
+  { x: 388, y: 208 }, // Meja 6: Editor Revisi
 ];
 
 export function getDeskHitboxes(agents: AgentDesk[]): DeskHitbox[] {
@@ -213,9 +214,9 @@ function drawCharacter(
 
   // Animation offsets
   const idleBob = status === 'idle' && Math.floor(tick / 35) % 2 === 0 ? 0 : 1;
-  const alertJump = status === 'alert' && Math.floor(tick / 12) % 2 === 0 ? -2 : 0;
-  const codingLean = status === 'coding' ? (Math.floor(tick / 8) % 2 === 0 ? 0 : 1) : 0;
-  const offsetY = status === 'alert' ? alertJump : status === 'idle' ? idleBob : 0;
+  const alertJump = status === 'waiting_approval' && Math.floor(tick / 12) % 2 === 0 ? -2 : 0;
+  const codingLean = status === 'working' ? (Math.floor(tick / 8) % 2 === 0 ? 0 : 1) : 0;
+  const offsetY = status === 'waiting_approval' ? alertJump : status === 'idle' ? idleBob : 0;
 
   // Chair back behind character
   px(ctx, cx - 8, cy - 12, 16, 14, '#334155');
@@ -243,26 +244,19 @@ function drawCharacter(
   }
 
   // Arms / Hands per status
-  if (status === 'coding') {
+  if (status === 'working') {
     const handAlt = Math.floor(tick / 6) % 2 === 0;
     // Rapid alternating typing hands
     px(ctx, cx - 9, cy - 5 + (handAlt ? 1 : -1), 3, 5, shirt);
     px(ctx, cx + 6, cy - 5 + (handAlt ? -1 : 1), 3, 5, shirt);
     px(ctx, cx - 6, cy - 1 + (handAlt ? 1 : 0), 3, 2, skin);
     px(ctx, cx + 3, cy - 1 + (handAlt ? 0 : 1), 3, 2, skin);
-  } else if (status === 'reading') {
-    // Holding document + magnifying glass scanning
-    const scanX = Math.floor(tick / 20) % 2 === 0 ? -1 : 1;
+  } else if (status === 'done') {
+    // Raised thumbs-up / celebratory check pose
     px(ctx, cx - 9, cy - 6, 3, 5, shirt);
-    px(ctx, cx + 6, cy - 7, 3, 5, shirt);
-    // Document page
-    px(ctx, cx - 5, cy - 4, 10, 7, '#f8fafc');
-    px(ctx, cx - 3, cy - 2, 6, 1, '#64748b');
-    px(ctx, cx - 3, cy, 4, 1, '#94a3b8');
-    // Magnifying glass
-    px(ctx, cx + 3 + scanX, cy - 6, 4, 4, '#38bdf8');
-    px(ctx, cx + 4 + scanX, cy - 5, 2, 2, '#bae6fd');
-  } else if (status === 'alert') {
+    px(ctx, cx + 6, cy - 9, 3, 6, shirt);
+    px(ctx, cx + 6, cy - 11, 3, 2, skin);
+  } else if (status === 'waiting_approval') {
     // Raised waving hand
     const wave = Math.floor(tick / 10) % 2 === 0 ? -2 : 0;
     px(ctx, cx - 9, cy - 6 + offsetY, 3, 5, shirt);
@@ -306,17 +300,17 @@ function drawDeskAndProps(
   px(ctx, cx - 10, cy - 10, 20, 10, '#0f172a');
 
   // Animated monitor screen content by status
-  if (agent.status === 'coding') {
+  if (agent.status === 'working') {
     const scroll = Math.floor(tick / 10) % 3;
     px(ctx, cx - 8, cy - 8, 10, 1, '#22c55e');
     px(ctx, cx - 8, cy - 6 + (scroll === 0 ? 1 : 0), 14, 1, '#38bdf8');
     px(ctx, cx - 6, cy - 4, 12, 1, '#a78bfa');
     px(ctx, cx - 8, cy - 2, 8, 1, '#facc15');
-  } else if (agent.status === 'reading') {
-    px(ctx, cx - 8, cy - 8, 16, 6, '#1e3a5f');
-    px(ctx, cx - 6, cy - 7, 10, 1, '#bae6fd');
-    px(ctx, cx - 6, cy - 5, 12, 1, '#7dd3fc');
-  } else if (agent.status === 'alert') {
+  } else if (agent.status === 'done') {
+    px(ctx, cx - 10, cy - 10, 20, 10, '#064e3b');
+    px(ctx, cx - 4, cy - 6, 3, 2, '#34d399');
+    px(ctx, cx - 1, cy - 4, 5, 2, '#34d399');
+  } else if (agent.status === 'waiting_approval') {
     const flash = Math.floor(tick / 15) % 2 === 0;
     px(ctx, cx - 10, cy - 10, 20, 10, flash ? '#451a03' : '#7f1d1d');
     px(ctx, cx - 1, cy - 8, 2, 4, '#fbbf24');
@@ -371,10 +365,10 @@ function drawDeskAndProps(
 }
 
 const STATUS_BADGE_COLORS: Record<AgentStatus, { dot: string; label: string }> = {
-  coding: { dot: '#38bdf8', label: 'CODING' },
-  reading: { dot: '#a78bfa', label: 'READING' },
+  working: { dot: '#38bdf8', label: 'WORKING' },
+  waiting_approval: { dot: '#f59e0b', label: 'WAIT ACC' },
+  done: { dot: '#10b981', label: 'DONE' },
   idle: { dot: '#94a3b8', label: 'IDLE' },
-  alert: { dot: '#f59e0b', label: 'ALERT!' },
 };
 
 export function renderOfficeScene(
@@ -397,7 +391,7 @@ export function renderOfficeScene(
 
     const isSelected = agent.id === selectedAgentId;
     const isHovered = agent.id === hoveredAgentId;
-    const isAlert = agent.status === 'alert';
+    const isAlert = agent.status === 'waiting_approval';
 
     // Division zone rug
     px(ctx, box.x + 2, box.y + 4, box.w - 4, box.h - 14, agent.palette.deskZone);
@@ -427,13 +421,13 @@ export function renderOfficeScene(
     drawCharacter(ctx, box.centerX, box.centerY - 4, agent, tick);
     drawDeskAndProps(ctx, box.centerX, box.centerY, agent, tick);
 
-    // Speech bubble when alert
-    if (agent.status === 'alert') {
+    // Speech bubble when waiting_approval or done
+    if (agent.status === 'waiting_approval' || agent.status === 'done') {
       drawSpeechBubble(
         ctx,
         box.centerX,
         box.centerY - 44,
-        agent.speechBubble ?? 'Butuh ACC!',
+        agent.speechBubble ?? (agent.status === 'done' ? 'Selesai!' : 'Pilih Konsep!'),
         tick
       );
     }

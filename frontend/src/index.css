@@ -104,11 +104,11 @@ body,
   border: 1px solid var(--border-pixel);
 }
 
-.counter-chip.coding { color: var(--accent-blue); }
-.counter-chip.reading { color: var(--accent-purple); }
+.counter-chip.working { color: var(--accent-blue); }
+.counter-chip.done { color: var(--accent-green, #10b981); }
 .counter-chip.idle { color: var(--text-muted); }
-.counter-chip.alert { color: var(--accent-amber); }
-.counter-chip.alert.pulse {
+.counter-chip.waiting_approval { color: var(--accent-amber); }
+.counter-chip.waiting_approval.pulse {
   border-color: var(--accent-amber);
   background: rgba(245, 158, 11, 0.14);
 }
@@ -309,10 +309,10 @@ body,
   margin-top: 2px;
 }
 
-.status-coding { color: var(--accent-blue); }
-.status-reading { color: var(--accent-purple); }
+.status-working { color: var(--accent-blue); }
+.status-done { color: var(--accent-green, #10b981); }
 .status-idle { color: var(--text-muted); }
-.status-alert { color: var(--accent-amber); }
+.status-waiting_approval { color: var(--accent-amber); }
 
 /* Side Drawer */
 .agent-drawer {
