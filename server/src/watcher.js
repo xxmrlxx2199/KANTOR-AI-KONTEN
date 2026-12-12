@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import chokidar from 'chokidar';
 import { getGitStatus } from './git.js';
-import { appendProjectLog, STUDIO_ROOT } from './projects.js';
+import { appendProjectLog, STUDIO_ROOT, WORKSPACE_ROOT } from './projects.js';
 
 const INACTIVITY_RESET_MS = 10000;
 const GIT_DEBOUNCE_MS = 900;
@@ -127,7 +127,7 @@ export function startWatchers(projectStore, broadcast) {
   }
 
   async function refreshAllGit() {
-    const git = await getGitStatus('C:\\KANTOR AI');
+    const git = await getGitStatus(WORKSPACE_ROOT);
     for (const project of projectStore.values()) {
       const changed =
         project.git.branch !== git.branch ||

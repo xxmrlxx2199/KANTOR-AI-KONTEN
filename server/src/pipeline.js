@@ -168,10 +168,11 @@ export function createStudioPipeline(projectStore, runner, broadcast) {
       active.stage = 'render';
       active.updatedAt = new Date().toISOString();
       emit();
-      const outMp4 = path.join(STUDIO_ROOT, 'output', `${active.slug}-v1.mp4`);
+      const motlabDir = path.join(active.projectDir, 'motlab');
       const prompt = [
         `Untuk proyek "${active.slug}" di "${active.projectDir}": baca storyboard.md, script.json, dan file audio di audio/.`,
-        `Bangun animasi per scene menggunakan skill motlab dan motlab-assets di "${path.join(active.projectDir, 'motlab')}", sinkronkan dengan durasi VO, lalu render video MP4 final ke "${outMp4}".`,
+        `Bangun animasi per scene menggunakan skill motlab dan motlab-assets di "${motlabDir}", sinkronkan dengan durasi VO/audio, dan pastikan project.json + scenes/*.html valid.`,
+        `PENTING: JANGAN jalankan "motlab render" atau export MP4 dulu! Cukup siapkan proyek untuk preview web interaktif di Motlab Viewer (user yang akan preview dan pilih Export nanti).`,
       ].join(' ');
       runner.runCommand('animator-render', prompt, 'animator-render', active.styleId);
       return;

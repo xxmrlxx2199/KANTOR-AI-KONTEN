@@ -2,10 +2,8 @@ import { spawn } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { appendProjectLog, STUDIO_ROOT } from './projects.js';
+import { appendProjectLog, STUDIO_ROOT, WORKSPACE_ROOT } from './projects.js';
 import { getStudioStyleById } from './styles.js';
-
-const WORKSPACE_ROOT = 'C:\\KANTOR AI';
 
 function resolveAgyBinary() {
   if (process.env.AGY_CMD) return process.env.AGY_CMD;

@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFile } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import http from 'node:http';
 import express from 'express';
@@ -216,6 +217,135 @@ app.get('/api/studio/outputs', (_req, res) => {
     })
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
   return res.json({ ok: true, files });
+});
+
+function getPendingMotlabMarks(motlabDir) {
+  const selJson = path.join(motlabDir, 'selection.json');
+  if (!fs.existsSync(selJson)) return [];
+  let marks = [];
+  try {
+    const sel = JSON.parse(fs.readFileSync(selJson, 'utf8'));
+    marks = Array.isArray(sel?.marks) ? sel.marks : [];
+  } catch {
+    return [];
+  }
+  const handledPath = path.join(motlabDir, '.handled-marks.json');
+  let handled = new Set();
+  if (fs.existsSync(handledPath)) {
+    try {
+      const arr = JSON.parse(fs.readFileSync(handledPath, 'utf8'));
+      if (Array.isArray(arr)) handled = new Set(arr);
+    } catch { /* abaikan */ }
+  }
+  return marks.filter((m) => !m?.done && (!m?.id || !handled.has(m.id)));
+}
+
+function markMotlabHandled(motlabDir, marks) {
+  const handledPath = path.join(motlabDir, '.handled-marks.json');
+  let handled = new Set();
+  if (fs.existsSync(handledPath)) {
+    try {
+      const arr = JSON.parse(fs.readFileSync(handledPath, 'utf8'));
+      if (Array.isArray(arr)) handled = new Set(arr);
+    } catch { /* abaikan */ }
+  }
+  for (const m of marks) {
+    if (m?.id) handled.add(m.id);
+  }
+  fs.writeFileSync(handledPath, JSON.stringify([...handled], null, 2), 'utf8');
+}
+
+app.get('/api/studio/motlab-projects', (_req, res) => {
+  const projectsDir = path.join(STUDIO_ROOT, 'projects');
+  if (!fs.existsSync(projectsDir)) {
+    return res.json({ ok: true, projects: [] });
+  }
+  const projects = fs
+    .readdirSync(projectsDir, { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => {
+      const motlabDir = path.join(projectsDir, d.name, 'motlab');
+      const projJson = path.join(motlabDir, 'project.json');
+      if (!fs.existsSync(projJson)) return null;
+      const stat = fs.statSync(projJson);
+      const marksCount = getPendingMotlabMarks(motlabDir).length;
+      return {
+        slug: d.name,
+        motlabDir,
+        marksCount,
+        updatedAt: stat.mtime.toISOString(),
+      };
+    })
+    .filter(Boolean)
+    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+  return res.json({ ok: true, projects });
+});
+
+app.post('/api/studio/motlab-open', (req, res) => {
+  const slug = String(req.body?.slug || '').trim();
+  if (!slug || /[\\/]/.test(slug)) {
+    return res.status(400).json({ ok: false, error: 'slug proyek tidak valid' });
+  }
+  const motlabDir = path.join(STUDIO_ROOT, 'projects', slug, 'motlab');
+  if (!fs.existsSync(path.join(motlabDir, 'project.json'))) {
+    return res.status(404).json({ ok: false, error: `project.json belum ada di ${slug}/motlab` });
+  }
+  const cmd = process.platform === 'win32' ? 'motlab.cmd' : 'motlab';
+  execFile(cmd, ['edit', '.'], { cwd: motlabDir, shell: process.platform === 'win32', timeout: 15000 }, (err, stdout, stderr) => {
+    const out = `${stdout || ''}\n${stderr || ''}`;
+    const match = out.match(/https?:\/\/[^\s"'<>]+/);
+    if (err && !match) {
+      return res.status(500).json({ ok: false, error: err.message || 'Gagal membuka Motlab Viewer', detail: out.trim() });
+    }
+    return res.json({ ok: true, url: match ? match[0] : 'http://127.0.0.1:4173', output: out.trim() });
+  });
+});
+
+app.post('/api/studio/export', (req, res) => {
+  const slug = String(req.body?.slug || '').trim();
+  if (!slug || /[\\/]/.test(slug)) {
+    return res.status(400).json({ ok: false, error: 'slug proyek tidak valid' });
+  }
+  const motlabDir = path.join(STUDIO_ROOT, 'projects', slug, 'motlab');
+  if (!fs.existsSync(path.join(motlabDir, 'project.json'))) {
+    return res.status(404).json({ ok: false, error: `project.json belum ada di ${slug}/motlab` });
+  }
+  const outMp4 = path.join(STUDIO_ROOT, 'output', `${slug}-v1.mp4`);
+  const prompt = `Export / render video MP4 final untuk proyek "${slug}": jalankan "motlab render \\"${motlabDir}\\" \\"${outMp4}\\"" dan laporkan lokasi file hasilnya.`;
+  const result = runner.runCommand('animator-render', prompt, 'animator-render');
+  return res.status(result.statusCode || 200).json(result);
+});
+
+app.post('/api/studio/motlab-revise', (req, res) => {
+  const slug = String(req.body?.slug || '').trim();
+  if (!slug || /[\\/]/.test(slug)) {
+    return res.status(400).json({ ok: false, error: 'slug proyek tidak valid' });
+  }
+  const motlabDir = path.join(STUDIO_ROOT, 'projects', slug, 'motlab');
+  const selJson = path.join(motlabDir, 'selection.json');
+  if (!fs.existsSync(selJson)) {
+    return res.status(404).json({ ok: false, error: 'Belum ada catatan (selection.json) di proyek ini' });
+  }
+  const marks = getPendingMotlabMarks(motlabDir);
+  if (!marks.length) {
+    return res.status(400).json({ ok: false, error: 'Tidak ada catatan baru di Motlab Viewer (semua sudah dikerjakan)' });
+  }
+  const notesText = marks
+    .map((m, idx) => {
+      const rangeStr = m.range ? `${m.range.start}s–${m.range.end}s` : `${m.time ?? 0}s`;
+      return `${idx + 1}. [Scene ${m.sceneIndex ?? '?'} / ${m.scene || '-'} @ ${rangeStr}] ${m.note}`;
+    })
+    .join('\n');
+  const prompt = [
+    `Kerjakan catatan revisi user dari Motlab Viewer untuk proyek "${slug}" di "${motlabDir}" (baca juga "${selJson}").`,
+    `Daftar catatan baru:\n${notesText}`,
+    `Edit scene HTML/kode terkait di "${motlabDir}/scenes/" agar sesuai catatan user, tandai catatan terkait di selection.json dengan "done": true, lalu cek dengan motlab stills jika perlu. JANGAN jalankan motlab render / export MP4 dulu.`,
+  ].join('\n\n');
+  const result = runner.runCommand('editor-revisi', prompt, 'editor-revisi');
+  if (result.ok) {
+    markMotlabHandled(motlabDir, marks);
+  }
+  return res.status(result.statusCode || 200).json({ ...result, marksCount: marks.length });
 });
 
 app.get('/api/studio/pipeline', (_req, res) => {

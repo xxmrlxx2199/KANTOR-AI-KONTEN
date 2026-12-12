@@ -28,41 +28,44 @@
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 13px/1.45 var(--sans); overflow: hidden; -webkit-font-smoothing: antialiased; }
-#scene { position: fixed; inset: 0; }
-#scene canvas { display: block; touch-action: none; }
-.labels { position: fixed; inset: 0; pointer-events: none; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 13px/1.45 var(--sans); overflow: hidden; -webkit-font-smoothing: antialiased; display: flex; flex-direction: column; }
+.workspace { flex: 1; min-height: 0; display: flex; gap: 12px; padding: 10px 16px 0; position: relative; }
+.stage { flex: 1; min-width: 0; min-height: 0; position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--line-strong); background: #e8e2d8; box-shadow: inset 0 2px 10px rgba(60, 45, 25, .05); }
+#scene { position: absolute; inset: 0; }
+#scene canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.labels { position: absolute; inset: 0; pointer-events: none; }
 button { font: inherit; color: inherit; }
-.card-ui { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 6px 24px rgba(60, 45, 25, .08); }
+.card-ui { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 4px 16px rgba(60, 45, 25, .06); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* bar atas */
-.top { position: fixed; top: 14px; left: 16px; right: 16px; display: flex; gap: 12px; align-items: stretch; pointer-events: none; z-index: 5; }
-.top > * { pointer-events: auto; }
-.brand { flex: 1; padding: 10px 16px; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
-.brand h1 { margin: 0; font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.top { flex: none; padding: 10px 16px 0; display: flex; gap: 10px; align-items: stretch; z-index: 5; }
+.brand { flex: 1; padding: 8px 14px; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.brand h1 { margin: 0; font-size: 14.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .brand h1 span { color: var(--muted); font-weight: 500; }
-.brand p { margin: 2px 0 0; color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand p { margin: 1px 0 0; color: var(--muted); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .stats { display: flex; padding: 0; overflow: hidden; flex: none; }
-.stat { padding: 9px 16px; display: flex; flex-direction: column; justify-content: center; border-left: 1px solid var(--line); min-width: 0; }
+.stat { padding: 7px 13px; display: flex; flex-direction: column; justify-content: center; border-left: 1px solid var(--line); min-width: 0; }
 .stat:first-child { border-left: 0; }
-.stat small { color: var(--muted); font-size: 11px; white-space: nowrap; }
-.stat b { font: 600 16px/1.2 var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stat small { color: var(--muted); font-size: 10.5px; white-space: nowrap; }
+.stat b { font: 600 15px/1.2 var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .stat .live { display: inline-flex; align-items: center; gap: 6px; font: 600 12px/1.2 var(--sans); white-space: nowrap; }
 .stat a { color: #4b3fb0; font-weight: 600; font-size: 12px; }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--work); flex: none; animation: blink 2s infinite; }
 .dot.off { background: var(--bad); animation: none; }
 @keyframes blink { 50% { opacity: .35; } }
-.toggle { padding: 0 14px; border: 1px solid var(--line); cursor: pointer; font-weight: 600; font-size: 12px; white-space: nowrap; }
+.toggle { padding: 0 13px; border: 1px solid var(--line); cursor: pointer; font-weight: 600; font-size: 12px; white-space: nowrap; transition: background .15s; }
 .toggle:hover { background: #fff; }
 
-.banner { position: fixed; top: 84px; left: 50%; transform: translateX(-50%); z-index: 6; padding: 8px 16px; border-radius: 99px; font-weight: 600; font-size: 12.5px; display: none; max-width: calc(100vw - 32px); background: #fff4d6; border: 1px solid #f0d58a; color: #6b4d00; box-shadow: 0 6px 20px rgba(60,45,25,.12); text-align: center; }
+.banner { position: fixed; top: 72px; left: 50%; transform: translateX(-50%); z-index: 6; padding: 8px 16px; border-radius: 99px; font-weight: 600; font-size: 12.5px; display: none; max-width: calc(100vw - 32px); background: #fff4d6; border: 1px solid #f0d58a; color: #6b4d00; box-shadow: 0 6px 20px rgba(60,45,25,.12); text-align: center; }
 .banner.show { display: block; }
 
-/* panel samping */
-.side { position: fixed; top: 84px; bottom: 176px; width: 312px; display: flex; flex-direction: column; overflow: hidden; z-index: 4; }
-.side.left { left: 16px; }
-.side.right { right: 16px; width: 336px; }
+/* panel samping kanan terpadu */
+.side.left { display: none !important; }
+.side.right { width: 344px; flex: none; display: flex; flex-direction: column; overflow: hidden; z-index: 4; }
+.side.min { width: 46px; flex: none; }
+.side.min .tabs, .side.min .scroll { display: none; }
+.side.min .tabrow { border-bottom: 0; padding: 6px; justify-content: center; }
 .side header { padding: 10px 12px 9px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--line); }
 .side header h2 { margin: 0; font-size: 12.5px; font-weight: 700; }
 .hright { display: flex; align-items: center; gap: 6px; }
@@ -151,27 +154,21 @@ button { font: inherit; color: inherit; }
 .preview-rev-row { display: flex; gap: 8px; }
 .preview-rev-row input { flex: 1; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line-strong); font: 12.5px var(--sans); }
 
-/* kartu karakter */
-.cards { position: fixed; left: 16px; right: 16px; bottom: 72px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; z-index: 5; }
-.card { padding: 10px 12px 11px; cursor: pointer; transition: transform .25s, box-shadow .25s, border-color .2s; min-width: 0; text-align: left; display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 2px 10px; }
-.card.selected { border-color: var(--c, #6a55c9); box-shadow: 0 0 0 2px color-mix(in srgb, var(--c, #6a55c9) 28%, transparent), 0 10px 28px rgba(60,45,25,.14); }
-.card:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(60,45,25,.14); }
+/* dock bawah: strip kru + command bar */
+.dock { flex: none; padding: 10px 16px 12px; display: flex; flex-direction: column; gap: 8px; z-index: 10; }
+.cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.card { padding: 7px 10px; cursor: pointer; transition: transform .15s, box-shadow .15s, border-color .15s; min-width: 0; text-align: left; display: flex; align-items: center; gap: 8px; border-radius: 11px; }
+.card.selected { border-color: var(--c, #6a55c9); background: #fff; box-shadow: 0 0 0 2px color-mix(in srgb, var(--c, #6a55c9) 28%, transparent), 0 6px 16px rgba(60,45,25,.1); }
+.card:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(60,45,25,.1); }
 .card:focus-visible { outline: 2px solid #4b3fb0; outline-offset: 2px; }
-.card .ava { grid-row: 1 / span 3; width: 38px; height: 38px; border-radius: 50%; background: var(--c); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 15px; position: relative; }
-.card.working .ava::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 11px; height: 11px; border-radius: 50%; background: #2fbf71; border: 2px solid #fff; }
-.card .h { display: flex; align-items: center; gap: 6px; min-width: 0; flex-wrap: wrap; row-gap: 2px; }
-.card .nm { font-weight: 700; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.card .role { color: var(--muted); font-size: 11.5px; white-space: nowrap; }
-.card .st { margin-left: auto; }
-.card .task { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.card .act { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card .ava { flex: none; width: 28px; height: 28px; border-radius: 8px; background: var(--c); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 12.5px; position: relative; }
+.card.working .ava::after { content: ""; position: absolute; right: -2px; bottom: -2px; width: 9px; height: 9px; border-radius: 50%; background: #2fbf71; border: 2px solid #fff; }
+.card .h { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; }
+.card .nm { font-weight: 700; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card .role, .card .task, .card .act { display: none; }
+.card .st { margin-left: auto; flex: none; font-size: 10px; padding: 1px 7px; }
 .card.more { cursor: default; --c: #8a8378; }
 .card.more:hover { transform: none; }
-.cards.compact .card { padding: 8px 9px 9px; grid-template-columns: 30px minmax(0, 1fr); gap: 2px 8px; }
-.cards.compact .card .ava { width: 30px; height: 30px; font-size: 12.5px; }
-.cards.compact .card .role { display: none; }
-.cards.compact .card.fl .role { display: inline; }
-.cards.compact .card .st { margin-left: 0; font-size: 10px; padding: 1px 6px; }
 
 /* label 3D: nama + gelembung */
 .person { transform: translateY(-4px); text-align: center; pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: 4px; }
@@ -217,19 +214,23 @@ body.lapang .cards { opacity: .92; }
   .bubble { max-width: 150px; font-size: 10.5px; }
 }
 /* command bar & toast */
-#cmdBar { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 10; display: flex; gap: 8px; align-items: center; padding: 8px 12px; max-width: calc(100vw - 32px); width: 1080px; }
-#cmdProject, #cmdStyle { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line-strong); background: #fff; font: 600 12px var(--sans); color: var(--text); transition: border-color .2s, box-shadow .2s; max-width: 210px; }
+#cmdBar { display: flex; gap: 8px; align-items: center; padding: 8px 12px; width: 100%; }
+#cmdProject, #cmdStyle { padding: 8px 10px; border-radius: 9px; border: 1px solid var(--line-strong); background: #fff; font: 600 12px var(--sans); color: var(--text); transition: border-color .2s, box-shadow .2s; max-width: 210px; }
 #cmdProject.synced { border-color: #6a55c9; box-shadow: 0 0 0 3px rgba(106, 85, 201, .18); }
-#cmdInput { flex: 1; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line-strong); background: #fff; font: 12.5px var(--sans); color: var(--text); min-width: 140px; }
-#cmdInput:focus { outline: none; border-color: #6a55c9; }
-#cmdSend { padding: 7px 14px; border-radius: 8px; border: 0; background: #6a55c9; color: #fff; font: 600 12px var(--sans); cursor: pointer; white-space: nowrap; transition: opacity .15s, background .15s; }
-#cmdSend:hover:not(:disabled) { background: #5a46b8; }
+#cmdInput { flex: 1; padding: 9px 14px; border-radius: 9px; border: 1px solid var(--line-strong); background: #fff; font: 13px var(--sans); color: var(--text); min-width: 220px; }
+#cmdInput:focus { outline: none; border-color: #6a55c9; box-shadow: 0 0 0 3px rgba(106, 85, 201, .12); }
+#pipelineBtn { padding: 9px 16px; border-radius: 9px; border: 0; background: linear-gradient(135deg, #6366f1, #7c3aed); color: #fff; font: 700 12.5px var(--sans); cursor: pointer; white-space: nowrap; box-shadow: 0 3px 10px rgba(99, 102, 241, .28); }
+#pipelineBtn:hover { filter: brightness(1.06); }
+#cmdSend { padding: 9px 14px; border-radius: 9px; border: 1px solid #2b2a28; background: #2b2a28; color: #fff; font: 600 12px var(--sans); cursor: pointer; white-space: nowrap; transition: opacity .15s, background .15s; }
+#cmdSend:hover:not(:disabled) { background: #171615; }
 #cmdSend:disabled { opacity: .65; cursor: wait; }
-#autoToggle, #autoRunNow { padding: 7px 11px; border-radius: 8px; border: 1px solid var(--line-strong); background: #fff; color: var(--text); font: 600 11.5px var(--sans); cursor: pointer; white-space: nowrap; transition: background .15s, border-color .15s, color .15s; }
+#previewBtn, #autoToggle, #autoRunNow { padding: 8px 11px; border-radius: 9px; border: 1px solid var(--line-strong); background: #fff; color: var(--text); font: 600 11.5px var(--sans); cursor: pointer; white-space: nowrap; transition: background .15s, border-color .15s, color .15s; }
+#previewBtn { background: #ecfeff; border-color: #a5f3fc; color: #0e7490; }
 #autoToggle.on { background: #e9f8ef; border-color: #2fbf71; color: #197a46; }
 #autoToggle:hover, #autoRunNow:hover:not(:disabled) { filter: brightness(.97); }
 #autoRunNow { background: #f3f0ff; border-color: #c8bef4; color: #4b3fb0; }
 #autoRunNow:disabled { opacity: .6; cursor: wait; }
+#pipelineBar { position: fixed; bottom: 120px; left: 50%; transform: translateX(-50%); z-index: 12; display: none; flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 14px; max-width: min(760px, calc(100vw - 32px)); font-size: 12px; }
 .cmd-toast { position: fixed; top: 82px; left: 50%; transform: translateX(-50%) translateY(-8px); z-index: 30; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 99px; font: 600 12.5px var(--sans); background: rgba(255, 255, 255, .96); border: 1px solid var(--line-strong); color: var(--text); box-shadow: 0 10px 28px rgba(40, 30, 15, .16); opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; max-width: calc(100vw - 32px); }
 .cmd-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 .cmd-toast.t-info { border-color: #b7ace8; background: #f6f4ff; color: #3c2f86; }
@@ -248,8 +249,6 @@ body.lapang .cards { opacity: .92; }
 </head>
 <body>
 <div class="loading" id="loading"><div>Menyiapkan kantor…<i></i></div></div>
-<div id="scene" aria-hidden="true"></div>
-<div class="labels" id="labels" aria-hidden="true"></div>
 <div class="nogl">Browser ini tidak mendukung WebGL, jadi kantor 3D tidak bisa ditampilkan. Panel aktivitas tetap berjalan.</div>
 
 <div class="top">
@@ -263,32 +262,61 @@ body.lapang .cards { opacity: .92; }
     <div class="stat"><small>Aktif sekarang</small><b id="sActive">–</b></div>
     <div class="stat" id="pubStat" hidden><small>URL publik</small><a id="pubLink" href="#" target="_blank" rel="noopener noreferrer">buka</a></div>
   </div>
-  <button class="toggle card-ui" id="togglePanel" type="button" title="Tombol pintas: H">Lihat kantor penuh</button>
+  <button class="toggle card-ui" id="previewBtn" type="button" title="Tonton hasil MP4 & kirim revisi langsung ke Meja 6">Preview 🎬</button>
+  <button class="toggle card-ui" id="autoToggle" type="button" title="Aktifkan atau matikan mode cek otomatis studio">Auto: …</button>
+  <button class="toggle card-ui" id="toggleLite" type="button" title="Ganti antara mode 2D Pixel (ringan) dan 3D"></button>
+  <button class="toggle card-ui" id="togglePanel" type="button" title="Tombol pintas: H">Fokus Kantor</button>
 </div>
 
 <div class="banner" id="banner" role="status"></div>
 
-<aside class="side left card-ui" aria-label="Aktivitas langsung">
-  <header><h2>Aktivitas langsung</h2><span class="hright"><span class="chip" id="feedCount">0</span><button type="button" class="minbtn" data-min="left" aria-expanded="true" title="Perkecil / buka panel"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Perkecil panel</span></button></span></header>
-  <div class="scroll"><ul class="feed" id="feed"></ul></div>
-</aside>
-
-<aside class="side right card-ui" aria-label="Riwayat dan daftar tugas">
-  <div class="tabrow"><div class="tabs" role="tablist">
-    <button role="tab" data-tab="riwayat" aria-selected="true">Riwayat<span class="n" id="nRuns">0</span></button>
-    <button role="tab" data-tab="tugas" aria-selected="false">Tugas <span id="tugasWho">Ketua</span><span class="n" id="nTodo">0</span></button>
-    <button role="tab" data-tab="rutin" aria-selected="false">Rutin<span class="n" id="nRutin">6</span></button>
-    <button role="tab" data-tab="feed2" aria-selected="false" class="mfeed" hidden>Aktivitas</button>
-  </div><button type="button" class="minbtn" data-min="right" aria-expanded="true" title="Perkecil / buka panel"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Perkecil panel</span></button></div>
-  <div class="scroll">
-    <section class="pane on" data-pane="riwayat" id="paneRuns"></section>
-    <section class="pane" data-pane="tugas" id="paneTodo"></section>
-    <section class="pane" data-pane="rutin" id="paneRutin"></section>
-    <section class="pane" data-pane="feed2"><ul class="feed" id="feed2"></ul></section>
+<div class="workspace">
+  <div class="stage">
+    <div id="scene" aria-hidden="true"></div>
+    <div class="labels" id="labels" aria-hidden="true"></div>
   </div>
-</aside>
 
-<div class="cards" id="cards" aria-label="Karakter"></div>
+  <aside class="side left card-ui" aria-label="Aktivitas langsung" hidden>
+    <header><h2>Aktivitas langsung</h2><span class="hright"><span class="chip" id="feedCount">0</span><button type="button" class="minbtn" data-min="left" aria-expanded="true" title="Perkecil / buka panel"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Perkecil panel</span></button></span></header>
+    <div class="scroll"><ul class="feed" id="feed"></ul></div>
+  </aside>
+
+  <aside class="side right card-ui" aria-label="Aktivitas, riwayat, dan tugas">
+    <div class="tabrow"><div class="tabs" role="tablist">
+      <button role="tab" data-tab="feed2" aria-selected="true" class="mfeed">Aktivitas</button>
+      <button role="tab" data-tab="riwayat" aria-selected="false">Riwayat<span class="n" id="nRuns">0</span></button>
+      <button role="tab" data-tab="tugas" aria-selected="false">Tugas <span id="tugasWho">Ketua</span><span class="n" id="nTodo">0</span></button>
+      <button role="tab" data-tab="rutin" aria-selected="false">Rutin<span class="n" id="nRutin">6</span></button>
+    </div><button type="button" class="minbtn" data-min="right" aria-expanded="true" title="Perkecil / buka panel"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Perkecil panel</span></button></div>
+    <div class="scroll">
+      <section class="pane on" data-pane="feed2"><ul class="feed" id="feed2"></ul></section>
+      <section class="pane" data-pane="riwayat" id="paneRuns"></section>
+      <section class="pane" data-pane="tugas" id="paneTodo"></section>
+      <section class="pane" data-pane="rutin" id="paneRutin"></section>
+    </div>
+  </aside>
+</div>
+
+<div class="dock">
+  <div class="cards" id="cards" aria-label="Karakter"></div>
+  <div id="cmdBar" class="card-ui">
+    <select id="cmdProject" aria-label="Pilih kru Video Motion Studio">
+      <option value="kepala-studio::kepala-studio">Meja 1 — Kepala Studio</option>
+      <option value="konsep-sutradara::konsep-sutradara">Meja 2 — Produser &amp; Sutradara</option>
+      <option value="penulis-naskah::penulis-naskah">Meja 3 — Penulis Naskah</option>
+      <option value="sound-engineer::sound-engineer">Meja 4 — Sound Engineer</option>
+      <option value="animator-render::animator-render">Meja 5 — Animator &amp; Render</option>
+      <option value="editor-revisi::editor-revisi">Meja 6 — Editor Revisi</option>
+    </select>
+    <select id="cmdStyle" aria-label="Pilih gaya visual 3D">
+      <option value="default">Gaya: Default Motlab</option>
+    </select>
+    <input id="cmdInput" type="text" placeholder="Tulis brief video, topik, atau catatan revisi di sini..." />
+    <button id="pipelineBtn" type="button" title="Mulai produksi otomatis: Brief -> 3 Konsep -> Naskah -> VO -> Render MP4">Mulai Video 🚀</button>
+    <button id="cmdSend" type="button">Suruh Meja ▶</button>
+    <button id="autoRunNow" type="button" title="Jalankan cek studio untuk semua meja sekarang">Auto Semua ⚡</button>
+  </div>
+</div>
 
 <div id="cmdToast" class="cmd-toast" role="status" aria-live="polite"><span class="cmd-toast-dot"></span><span id="cmdToastText"></span></div>
 
@@ -301,14 +329,23 @@ body.lapang .cards { opacity: .92; }
 
 <div id="previewModal" class="report-modal" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
   <div class="report-sheet">
-    <header><h3 id="previewTitle">🎬 Studio Preview &amp; Revisi Meja 6</h3><button id="previewClose" class="report-close" type="button">Tutup ✕</button></header>
+    <header><h3 id="previewTitle">🎬 Motlab Preview, Catatan &amp; Export MP4</h3><button id="previewClose" class="report-close" type="button">Tutup ✕</button></header>
     <div class="preview-body">
+      <div class="rapat-box" style="margin-bottom:0;">
+        <div class="rapat-top"><strong>1. Preview Web Interaktif (Motlab Viewer — Cepat, tanpa render)</strong></div>
+        <div style="display:flex;gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap;">
+          <select id="motlabSelect" style="flex:1;min-width:180px;padding:7px 10px;border-radius:8px;border:1px solid var(--line-strong);background:#fff;"></select>
+          <button id="motlabOpenBtn" class="pipe-btn" type="button">Buka Preview Web ▶</button>
+          <button id="motlabReviseBtn" class="rapat-btn" type="button" hidden title="Kirim semua catatan dari Motlab Viewer (selection.json) ke Meja 6">Kerjakan Catatan (0) via Meja 6 ▶</button>
+          <button id="motlabExportBtn" class="rapat-btn" type="button" title="Render scene Motlab menjadi file MP4 final ke studio/output/">Export MP4 🎬</button>
+        </div>
+      </div>
       <div style="display:flex;gap:8px;align-items:center;">
         <select id="previewSelect" style="flex:1;padding:6px 10px;border-radius:8px;border:1px solid var(--line-strong);"></select>
         <button id="previewRefresh" class="rapat-btn" type="button">Refresh</button>
       </div>
       <video id="previewVideo" class="preview-video" controls></video>
-      <div id="previewEmpty" class="empty" hidden>Belum ada file MP4 di <code>studio/output/</code>. Jalankan pipeline atau Meja 5 terlebih dahulu.</div>
+      <div id="previewEmpty" class="empty" hidden>Belum ada file MP4 di <code>studio/output/</code>. Buka Preview Web di atas dulu, lalu klik <b>Export MP4 🎬</b> jika sudah oke.</div>
       <div class="preview-rev-row">
         <input id="previewRevInput" type="text" placeholder="Tulis catatan revisi per scene (misal: Scene 2 terlalu cepat, ubah warna CTA)..." />
         <button id="previewRevSend" class="pipe-btn" type="button">Revisi via Meja 6 ▶</button>
@@ -318,26 +355,6 @@ body.lapang .cards { opacity: .92; }
 </div>
 
 <div id="pipelineBar" class="card-ui" role="status" aria-live="polite"></div>
-
-<div id="cmdBar" class="card-ui">
-  <select id="cmdProject" aria-label="Pilih kru Video Motion Studio">
-    <option value="kepala-studio::kepala-studio">Meja 1 — Kepala Studio (Orchestrator)</option>
-    <option value="konsep-sutradara::konsep-sutradara">Meja 2 — Produser &amp; Sutradara (3 Konsep)</option>
-    <option value="penulis-naskah::penulis-naskah">Meja 3 — Penulis Naskah &amp; Storyboard</option>
-    <option value="sound-engineer::sound-engineer">Meja 4 — Sound Engineer (VO &amp; SFX)</option>
-    <option value="animator-render::animator-render">Meja 5 — Animator &amp; Render MP4</option>
-    <option value="editor-revisi::editor-revisi">Meja 6 — Editor Revisi (Chat)</option>
-  </select>
-  <select id="cmdStyle" aria-label="Pilih gaya visual 3D">
-    <option value="default">Gaya: Default Motlab</option>
-  </select>
-  <input id="cmdInput" type="text" placeholder="Kirim brief, pilihan konsep, atau catatan revisi (pakai ! untuk shell)" />
-  <button id="cmdSend" type="button">Suruh ▶</button>
-  <button id="pipelineBtn" type="button" title="Mulai produksi otomatis: Brief -> 3 Konsep -> Naskah -> VO -> Render MP4">Mulai Video 🚀</button>
-  <button id="previewBtn" type="button" title="Tonton hasil MP4 & kirim revisi langsung ke Meja 6">Preview 🎬</button>
-  <button id="autoToggle" type="button" title="Aktifkan atau matikan mode cek otomatis studio">Auto: …</button>
-  <button id="autoRunNow" type="button" title="Jalankan cek studio untuk semua meja sekarang">Auto Semua ⚡</button>
-</div>
 <script>
 (function () {
   const proj = document.getElementById('cmdProject');
@@ -615,11 +632,38 @@ body.lapang .cards { opacity: .92; }
   const pipelineBar = document.getElementById('pipelineBar');
   const previewBtn = document.getElementById('previewBtn');
   const previewModal = document.getElementById('previewModal');
+  const motlabSelect = document.getElementById('motlabSelect');
+  const motlabOpenBtn = document.getElementById('motlabOpenBtn');
+  const motlabReviseBtn = document.getElementById('motlabReviseBtn');
+  const motlabExportBtn = document.getElementById('motlabExportBtn');
   const previewSelect = document.getElementById('previewSelect');
   const previewVideo = document.getElementById('previewVideo');
   const previewEmpty = document.getElementById('previewEmpty');
   const previewRevInput = document.getElementById('previewRevInput');
   const previewRevSend = document.getElementById('previewRevSend');
+
+  async function openMotlabViewer(slug) {
+    if (!slug) {
+      showToast('Pilih proyek Motlab terlebih dahulu', 'info');
+      return;
+    }
+    try {
+      const res = await fetch('/api/studio/motlab-open', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slug }),
+      });
+      const data = await res.json();
+      if (res.ok && data.url) {
+        window.open(data.url, '_blank', 'noopener');
+        showToast(`Motlab Viewer dibuka (${data.url})`, 'success');
+      } else {
+        showToast(data.error || 'Gagal membuka Motlab Viewer', 'error');
+      }
+    } catch {
+      showToast('Gagal menghubungi server untuk Motlab Viewer', 'error');
+    }
+  }
 
   function renderPipelineBar(pipe) {
     if (!pipelineBar) return;
@@ -632,8 +676,8 @@ body.lapang .cards { opacity: .92; }
       waiting_concept: `3 konsep siap untuk "${pipe.slug}"! Pilih konsep:`,
       naskah: 'Meja 3 sedang menulis naskah & storyboard…',
       sound: 'Meja 4 sedang membuat VO & memilih SFX…',
-      render: 'Meja 5 sedang membuat animasi motlab & render MP4…',
-      done: `Selesai! Video "${pipe.slug}" siap di Preview 🎬`,
+      render: 'Meja 5 sedang merakit scene Motlab (mode cepat, tanpa render MP4)…',
+      done: `Scene Motlab "${pipe.slug}" siap! Cek di Preview Web, lalu Export jika sudah oke.`,
       error: `Pipeline berhenti: ${pipe.error || 'Terjadi error'}`,
     };
     const label = stageLabels[pipe.stage] || pipe.stage;
@@ -645,6 +689,9 @@ body.lapang .cards { opacity: .92; }
         <button class="pipe-btn" data-concept="Konsep A">Pilih Konsep A</button>
         <button class="pipe-btn" data-concept="Konsep B">Pilih Konsep B</button>
         <button class="pipe-btn" data-concept="Konsep C">Pilih Konsep C</button></div>${briefPreview}`;
+    } else if (pipe.stage === 'done') {
+      pipelineBar.innerHTML = `<div class="pipe-actions"><span><b>🎬 Pipeline (${escHtml(pipe.slug)}):</b> ${escHtml(label)}</span>
+        <button class="pipe-btn" data-open-motlab="${escHtml(pipe.slug)}">Buka Preview Web (Motlab) ▶</button></div>`;
     } else {
       pipelineBar.innerHTML = `<div class="pipe-actions"><span><b>🎬 Pipeline (${escHtml(pipe.slug)}):</b> ${escHtml(label)}</span></div>`;
     }
@@ -691,6 +738,11 @@ body.lapang .cards { opacity: .92; }
   });
 
   pipelineBar?.addEventListener('click', async (e) => {
+    const btnMotlab = e.target.closest('[data-open-motlab]');
+    if (btnMotlab) {
+      await openMotlabViewer(btnMotlab.dataset.openMotlab);
+      return;
+    }
     const btnConcept = e.target.closest('[data-concept]');
     if (!btnConcept) return;
     const choice = btnConcept.dataset.concept;
@@ -709,9 +761,28 @@ body.lapang .cards { opacity: .92; }
   });
 
   async function loadOutputs() {
-    const res = await fetch('/api/studio/outputs');
-    const data = await res.json();
-    const files = data.files || [];
+    const [outRes, mlRes] = await Promise.all([
+      fetch('/api/studio/outputs'),
+      fetch('/api/studio/motlab-projects'),
+    ]);
+    const outData = await outRes.json();
+    const mlData = await mlRes.json();
+    const mlProjects = mlData.projects || [];
+    if (motlabSelect) {
+      motlabSelect.innerHTML = mlProjects.length
+        ? mlProjects.map((p) => `<option value="${escHtml(p.slug)}" data-marks="${p.marksCount || 0}">${escHtml(p.slug)}${p.marksCount ? ` (${p.marksCount} catatan)` : ''}</option>`).join('')
+        : '<option value="">Belum ada proyek Motlab</option>';
+      const syncMarksBtn = () => {
+        if (!motlabReviseBtn) return;
+        const opt = motlabSelect.options[motlabSelect.selectedIndex];
+        const cnt = Number(opt?.dataset?.marks || 0);
+        motlabReviseBtn.hidden = cnt <= 0;
+        motlabReviseBtn.textContent = `Kerjakan ${cnt} Catatan via Meja 6 ▶`;
+      };
+      syncMarksBtn();
+      motlabSelect.onchange = syncMarksBtn;
+    }
+    const files = outData.files || [];
     if (!files.length) {
       previewSelect.innerHTML = '';
       previewVideo.hidden = true;
@@ -723,6 +794,61 @@ body.lapang .cards { opacity: .92; }
     previewSelect.innerHTML = files.map((f) => `<option value="${escHtml(f.url)}">${escHtml(f.name)}</option>`).join('');
     previewVideo.src = files[0].url;
   }
+
+  motlabOpenBtn?.addEventListener('click', async () => {
+    motlabOpenBtn.disabled = true;
+    try {
+      await openMotlabViewer(motlabSelect?.value);
+    } finally {
+      motlabOpenBtn.disabled = false;
+    }
+  });
+
+  motlabReviseBtn?.addEventListener('click', async () => {
+    const slug = motlabSelect?.value;
+    if (!slug) return;
+    motlabReviseBtn.disabled = true;
+    try {
+      const res = await fetch('/api/studio/motlab-revise', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slug }),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        previewModal?.classList.remove('open');
+        showToast(`${data.marksCount || ''} Catatan Motlab dikirim ke Meja 6!`.trim(), 'success');
+      } else {
+        showToast(data.error || 'Gagal mengirim catatan ke Meja 6', 'error');
+      }
+    } finally {
+      motlabReviseBtn.disabled = false;
+    }
+  });
+
+  motlabExportBtn?.addEventListener('click', async () => {
+    const slug = motlabSelect?.value;
+    if (!slug) {
+      showToast('Pilih proyek Motlab terlebih dahulu', 'info');
+      return;
+    }
+    motlabExportBtn.disabled = true;
+    try {
+      const res = await fetch('/api/studio/export', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slug }),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        showToast(`Export MP4 "${slug}" dikirim ke Meja 5!`, 'success');
+      } else {
+        showToast(data.error || 'Gagal memulai export MP4', 'error');
+      }
+    } finally {
+      motlabExportBtn.disabled = false;
+    }
+  });
 
   previewBtn?.addEventListener('click', async () => {
     previewModal?.classList.add('open');
@@ -749,7 +875,7 @@ body.lapang .cards { opacity: .92; }
         body: JSON.stringify({
           projectId: 'editor-revisi',
           agentKey: 'editor-revisi',
-          prompt: `Revisi video "${fileLabel}": ${note}. Edit scene terkait dan render ulang versi baru ke studio/output/.`,
+          prompt: `Revisi proyek "${motlabSelect?.value || fileLabel}": ${note}. Edit scene terkait di motlab/ agar bisa langsung dipreview di Motlab Viewer (jangan render MP4 dulu kecuali diminta).`,
         }),
       });
       if (res.ok) {
@@ -785,6 +911,33 @@ body.lapang .cards { opacity: .92; }
 })();
 </script>
 {{CONFIG_SCRIPT}}
-<script type="module" src="/kerja/assets/kantor.js?v=102"></script>
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var q = params.get('lite');
+  if (q === '1' || q === '0') {
+    try { localStorage.setItem('kantor.lite', q); } catch (_) {}
+  }
+  var isLite = true;
+  try {
+    var saved = localStorage.getItem('kantor.lite');
+    if (saved === '0') isLite = false;
+  } catch (_) {}
+
+  var btn = document.getElementById('toggleLite');
+  if (btn) {
+    btn.textContent = isLite ? 'Mode: 2D Pixel (Ringan)' : 'Mode: 3D (Berat)';
+    btn.addEventListener('click', function () {
+      try { localStorage.setItem('kantor.lite', isLite ? '0' : '1'); } catch (_) {}
+      location.reload();
+    });
+  }
+
+  var s = document.createElement('script');
+  s.type = 'module';
+  s.src = isLite ? '/kerja/assets/kantor-lite.js?v=3' : '/kerja/assets/kantor.js?v=102';
+  document.body.appendChild(s);
+})();
+</script>
 </body>
 </html>

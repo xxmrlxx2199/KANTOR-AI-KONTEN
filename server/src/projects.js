@@ -1,7 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-export const STUDIO_ROOT = 'C:\\KANTOR AI\\studio';
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+export const WORKSPACE_ROOT = path.resolve(__dirname, '../..');
+export const STUDIO_ROOT = path.join(WORKSPACE_ROOT, 'studio');
 
 /**
  * Video Motion Studio crew desk definitions.
